@@ -45,16 +45,16 @@
       x: { sk: 'Nemčina', en: 'German', flag: '🇩🇪', voice: 'de-DE' },
       who: { me: { sk: 'Ty', en: 'You' }, other: { sk: 'Turista z Mníchova', en: 'Tourist from Munich' } },
       lines: [
-        ['me', 'Prepáčte, myslím, že pijete moje pivo.', 'Excuse me, I think you’re drinking my beer.', 'Entschuldigung, ich glaube, Sie trinken mein Bier.'],
-        ['other', 'Oh nein! Ich dachte schon, heute schmeckt es besonders gut.', 'Ach nie! Už som si myslel, že dnes chutí obzvlášť dobre.', 'Oh no! I was just thinking it tasted especially good today.'],
+        ['me', 'Prepáčte, myslím, že pijete moju limonádu.', 'Excuse me, I think you’re drinking my lemonade.', 'Entschuldigung, ich glaube, Sie trinken meine Limonade.'],
+        ['other', 'Oh nein! Ich dachte schon, heute schmeckt sie besonders gut.', 'Ach nie! Už som si myslel, že dnes chutí obzvlášť dobre.', 'Oh no! I was just thinking it tasted especially good today.'],
         ['me', 'Nevadí, aspoň viem, že som si vybral dobre.', 'No worries, at least I know I chose well.', 'Kein Problem, so weiß ich wenigstens, dass ich gut gewählt habe.'],
-        ['other', 'Die nächste Runde geht auf mich. Zwei Bier, bitte!', 'Ďalšie kolo platím ja. Dve pivá, prosím!', 'The next round is on me. Two beers, please!'],
-        ['other', 'Und diesmal stelle ich meins auf die andere Seite.', 'A tentokrát si to svoje postavím na druhú stranu.', 'And this time I’ll put mine on the other side.'],
+        ['other', 'Die nächste Runde geht auf mich. Zwei Limonaden, bitte!', 'Ďalšie kolo platím ja. Dve limonády, prosím!', 'The next round is on me. Two lemonades, please!'],
+        ['other', 'Und diesmal stelle ich meine auf die andere Seite.', 'A tentokrát si tú svoju postavím na druhú stranu.', 'And this time I’ll put mine on the other side.'],
         ['me', 'Odkiaľ ste?', 'Where are you from?', 'Woher kommen Sie?'],
         ['other', 'Aus München. Und Sie?', 'Z Mníchova. A vy?', 'From Munich. And you?'],
         ['me', 'Z Bratislavy. Je to od vás len kúsok.', 'From Bratislava. It’s not far from you.', 'Aus Bratislava. Das ist gar nicht weit von Ihnen.'],
         ['other', 'Dann trinken wir auf die Nachbarn. Prost!', 'Tak pripime na susedov. Na zdravie!', 'Then let’s drink to the neighbours. Cheers!'],
-        ['me', 'Na zdravie! A toto pivo si už ustrážim.', 'Cheers! And this one I’m keeping an eye on.', 'Prost! Und auf dieses Bier passe ich jetzt auf.']
+        ['me', 'Na zdravie! A túto limonádu si už ustrážim.', 'Cheers! And this one I’m keeping an eye on.', 'Prost! Und auf diese Limonade passe ich jetzt auf.']
       ]
     }
   };

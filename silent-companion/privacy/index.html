@@ -102,7 +102,7 @@
     <li>Appka počúva, len keď ťukneš na <em>Počúvať</em>, a prestane, keď ťukneš na <em>Zastaviť</em>. Pri telefonáte sa počúvanie pozastaví.</li>
     <li>Reč sa rozpoznáva <strong>priamo v iPhone</strong> pomocou rozpoznávania reči od Apple. Jazyk na rozpoznávanie si stiahneš do telefónu vopred.</li>
     <li>Zvuk <strong>neopúšťa telefón</strong>, neukladá sa a nikam sa neposiela. To isté platí pri externom mikrofóne (Bluetooth alebo káblovom): jeho zvuk spracúva len iPhone.</li>
-    <li>Rozpoznaný text a preklady sú len v pamäti telefónu. Po ťuknutí na <em>Zastaviť</em> ostanú na obrazovke, kým nezačneš počúvať znova, neťukneš na <em>Vymazať</em> alebo appku nezavrieš.</li>
+    <li>Rozpoznaný text a preklady sú len v pamäti telefónu. Po ťuknutí na <em>Zastaviť</em> ostanú na obrazovke, kým nezačneš počúvať znova, neťukneš na <em>Vymazať</em> alebo appku nezavrieš. Nedávno preložené vety si appka dovtedy pamätá aj mimo obrazovky, aby tú istú vetu neprekladala dvakrát; <em>Vymazať</em> a zavretie appky vymažú aj túto pamäť.</li>
     <li><em>Hlas v ušiach</em> aj <em>Čítať nahlas</em> číta titulky hlasom iPhonu priamo v telefóne.</li>
     <li>Ak zapneš <em>Opisovať zvuky okolo</em>, iPhone z toho istého zvuku rozpoznáva aj zvuky, ktoré nie sú reč (zvonček, siréna, smiech), a ich názov napíše do titulkov. Aj to prebieha len v telefóne (rozpoznávanie zvukov od Apple), nič sa nenahráva ani neposiela.</li>
     <li>V <em>konverzačnom režime</em> platí to isté: zvuk ostáva v telefóne a ak prekladá DeepL alebo Microsoft, odchádza k službe len text vety.</li>
@@ -112,9 +112,9 @@
     <li>The app listens only after you tap <em>Listen</em>, and stops when you tap <em>Stop</em>. A phone call pauses listening.</li>
     <li>Speech is recognised <strong>right on the iPhone</strong> using Apple’s speech recognition. You download the recognition language to the phone in advance.</li>
     <li>Audio <strong>never leaves the phone</strong>, is never saved and is never sent anywhere. The same holds for an external microphone (Bluetooth or wired): only the iPhone processes its sound.</li>
-    <li>The recognised text and the translations are held only in the phone’s memory. After you tap <em>Stop</em>, they stay on the screen until you start listening again, tap <em>Clear</em> or close the app.</li>
-    <li><em>Voice in your ears</em> and <em>Read aloud</em> read the subtitles with the iPhone’s own voice, on the phone.</li>
-    <li>If you switch on <em>Describe sounds around</em>, the iPhone also recognises sounds that are not speech (a doorbell, a siren, laughter) in the same audio and writes their name into the subtitles. This too happens only on the phone (Apple’s sound recognition); nothing is recorded or sent.</li>
+    <li>The recognised text and the translations are held only in the phone’s memory. After you tap <em>Stop</em>, they stay on the screen until you start listening again, tap <em>Clear</em> or close the app. Until then the app also remembers recently translated sentences off screen, so that it does not translate the same sentence twice; <em>Clear</em> and closing the app erase that memory too.</li>
+    <li><em>Voice in ears</em> and <em>Read aloud</em> read the subtitles with the iPhone’s own voice, on the phone.</li>
+    <li>If you switch on <em>Describe sounds around you</em>, the iPhone also recognises sounds that are not speech (a doorbell, a siren, laughter) in the same audio and writes their name into the subtitles. This too happens only on the phone (Apple’s sound recognition); nothing is recorded or sent.</li>
     <li>In <em>conversation mode</em> the same applies: the audio stays on the phone, and when DeepL or Microsoft translates, only the text of a sentence is sent to that service.</li>
     <li>If you turn on <em>Listen with the screen off</em>, the app keeps listening after the screen turns off. The iPhone shows the orange microphone indicator the whole time and a notice on the Lock Screen that the app is listening (if notifications are allowed for the app). Nothing extra is stored.</li>
   </ul>
@@ -144,7 +144,7 @@
   </div>
 
   <p class="sk">Bez internetu sa nič neposiela. Vety majú označenie „bez prekladu“ a tie nedávne sa appka pokúsi dopreložiť, keď sa sieť vráti.</p>
-  <p class="en">Without internet nothing is sent. Sentences are marked as not translated, and the app tries to translate the recent ones once you are back online.</p>
+  <p class="en">Without internet nothing is sent. Sentences are marked “no translation”, and the app tries to translate the recent ones once you are back online.</p>
 </section>
 
 <section id="microsoft">
@@ -159,28 +159,30 @@
   <h2><span class="sk">Prekladač Google v telefóne (Google ML Kit)</span><span class="en">Google translator on the phone (Google ML Kit)</span></h2>
   <p class="sk">Prepínač <em>Prekladač Google v telefóne</em> (Nastavenia, časť <em>Preklad</em>; od verzie 2.7 ho ponúkne aj hlavná obrazovka, keď tvoje jazyky nemá čo preložiť) je predvolene <strong>vypnutý</strong> a zapneš ho len ty. Keď ho zapneš, appka prekladá aj knižnicou Google ML Kit priamo v iPhone, bez kľúča a bez internetu. Jazyk sa stiahne raz (asi 30 MB) tlačidlom <em>Stiahnuť preklad Google</em>. Text viet <strong>neopúšťa telefón</strong>.</p>
   <p class="en">The <em>Google translator on the phone</em> switch (Settings, <em>Translation</em>; from version 2.7 the main screen offers it too when nothing can translate your languages) is <strong>off</strong> by default and only you turn it on. When you switch it on, the app also translates with the Google ML Kit library right on the iPhone, without a key and offline. A language is downloaded once (about 30 MB) with <em>Download Google translation</em>. The text of sentences <strong>never leaves the phone</strong>.</p>
-  <p class="sk">Kým je prepínač zapnutý, knižnica Google posiela Google diagnostiku a údaje o svojom používaní: model telefónu, verziu appky, zvolené jazyky, identifikátor zariadenia alebo inštalácie a údaje o výkone a chybách. Nie sú prepojené s tvojou identitou a neslúžia na sledovanie. Text viet nikdy. Diagnostika zozbieraná počas zapnutia sa môže odoslať ešte krátko po vypnutí. Preto je prepínač vypnutý, kým ho sám nezapneš. Podrobnosti sú v <a href="https://developers.google.com/ml-kit/terms">podmienkach Google ML Kit</a>.</p>
-  <p class="en">While the switch is on, the Google library sends Google diagnostics and data about its own use: the phone model, the app version, the chosen languages, a device or installation identifier, and performance and error data. They are not linked to your identity and are not used for tracking. Never the text of sentences. Diagnostics collected while the switch was on may still be sent shortly after you turn it off. That is why the switch stays off until you turn it on yourself. The details are in the <a href="https://developers.google.com/ml-kit/terms">Google ML Kit terms</a>.</p>
+  <p class="sk">Kým je prepínač zapnutý, knižnica Google posiela Google diagnostiku a údaje o svojom používaní: model telefónu, verziu appky, zvolené jazyky, identifikátor zariadenia alebo inštalácie a údaje o výkone a chybách. Nie sú prepojené s tvojou identitou a neslúžia na sledovanie. Text viet nikdy. Diagnostika zozbieraná počas zapnutia sa môže odoslať ešte po vypnutí, aj pri niektorom z ďalších spustení appky. Preto je prepínač vypnutý, kým ho sám nezapneš. Podrobnosti sú v <a href="https://developers.google.com/ml-kit/terms">podmienkach Google ML Kit</a>.</p>
+  <p class="en">While the switch is on, the Google library sends Google diagnostics and data about its own use: the phone model, the app version, the chosen languages, a device or installation identifier, and performance and error data. They are not linked to your identity and are not used for tracking. Never the text of sentences. Diagnostics collected while the switch was on may still be sent after you turn it off, also at one of the next launches of the app. That is why the switch stays off until you turn it on yourself. The details are in the <a href="https://developers.google.com/ml-kit/terms">Google ML Kit terms</a>.</p>
 </section>
 
 <section id="phone">
   <h2><span class="sk">Čo ostáva v telefóne a ako to zmažeš</span><span class="en">What stays on your phone, and how to erase it</span></h2>
   <ul class="sk">
     <li><strong>Kľúč DeepL</strong> a <strong>kľúč Microsoft</strong> sú uložené v Kľúčenke iPhonu (Keychain). Zmažeš ich v Nastaveniach appky tlačidlom <em>Vymazať kľúč</em>. Kľúčenka ich zachová aj po odinštalovaní appky a v šifrovanej zálohe ich prenesie na nový iPhone; ak ich už nechceš, vymaž ich pred odinštalovaním.</li>
-    <li><strong>Diagnostika</strong> (skrytý panel v Nastaveniach) obsahuje len kroky a počty, nikdy rozpoznané slová ani názvy zariadení. Je len v pamäti appky a odíde z telefónu, len keď ju sám zdieľaš.</li>
+    <li><strong>Diagnostika</strong> (skrytý panel v Nastaveniach) obsahuje kroky, počty, kódy jazykov a druhy zvukov okolo, nikdy rozpoznané slová ani názvy zariadení. Je v pamäti appky a v systémovom denníku iPhonu, ako pri iných appkách; z telefónu odíde, len keď ju sám zdieľaš.</li>
+    <li><strong>Snímač pohybu</strong> (akcelerometer) appka používa len na to, aby otočila obrazovku, keď iPhone držíš opačne. Údaje zo snímača neukladá a neposiela.</li>
     <li><strong>Jazyky prekladača Google</strong> (asi 30 MB každý), ak si ich stiahol, sú uložené v telefóne. Od verzie 2.4 ich odstrániš v Nastaveniach tlačidlom <em>Odstrániť stiahnuté jazyky</em>. Zmiznú aj vtedy, keď appku odinštaluješ.</li>
     <li><strong>Nastavenia appky</strong> (napríklad jazyky, mikrofón, prostredie a hlas) sú uložené v telefóne. Zmiznú, keď appku odinštaluješ.</li>
     <li><strong>Dobrovoľný tip</strong> v Nastaveniach je nákup v appke cez App Store. Platbu spracúva Apple, autor appky nedostáva ani neukladá žiadne platobné údaje a appka sa po tipe nijako nezmení.</li>
-    <li><strong>Archív (Silent Companion Plus):</strong> titulky alebo rozhovor appka uloží do archívu, len keď ťukneš na <em>Uložiť do archívu</em>. Záznam ostane v iPhone v priečinku appky, chránený šifrovaním iOS, mimo zálohy iCloud aj počítača, a nikam sa neposiela. Vymažeš ho v Archíve alebo odstránením appky. Nákup Plus spracúva Apple rovnako ako tip.</li>
+    <li><strong>Archív (Silent Companion Plus):</strong> titulky alebo rozhovor appka uloží do archívu, len keď ťukneš na <em>Uložiť do archívu</em>. Uložený záznam sa potom sám dopĺňa o ďalšie vety toho istého počúvania alebo rozhovoru. Záznam ostane v iPhone v priečinku appky, chránený šifrovaním iOS, mimo zálohy iCloud aj počítača, a nikam sa neposiela. Vymažeš ho v Archíve alebo odstránením appky. Nákup Plus spracúva Apple rovnako ako tip.</li>
     <li>Nič iné appka neukladá. Záznam rozhovoru vznikne, len keď ťukneš na <em>Uložiť záznam</em> a sám vyberieš, kam ho uložíš alebo komu ho pošleš (napríklad Poznámky, Súbory, e-mail). Za uložený záznam potom zodpovedáš ty; ak obsahuje slová iných ľudí, je slušné im to povedať.</li>
   </ul>
   <ul class="en">
     <li><strong>Your DeepL key</strong> and <strong>Microsoft key</strong> are stored in the iPhone’s Keychain. You can delete them in the app’s settings with <em>Delete key</em>. The Keychain keeps them even after the app is deleted and moves them to a new iPhone in an encrypted backup; if you no longer want them, delete them before removing the app.</li>
-    <li><strong>Diagnostics</strong> (a hidden panel in Settings) hold only steps and counts, never recognised words or device names. They stay in the app’s memory and leave the phone only if you share them yourself.</li>
+    <li><strong>Diagnostics</strong> (a hidden panel in Settings) hold steps, counts, language codes and the kinds of sounds around, never recognised words or device names. They are in the app’s memory and in the iPhone’s system log, as with other apps; they leave the phone only if you share them yourself.</li>
+    <li>The <strong>motion sensor</strong> (accelerometer) is used only to turn the screen when you hold the iPhone the other way up. The app does not store or send its data.</li>
     <li><strong>Google translator languages</strong> (about 30 MB each), if you downloaded them, are stored on the phone. From version 2.4 you can remove them in Settings with <em>Remove downloaded languages</em>. They are also removed when you delete the app.</li>
     <li><strong>The app’s settings</strong> (such as languages, microphone, surroundings and voice) are stored on the phone. They are removed when you delete the app.</li>
     <li>The <strong>voluntary tip</strong> in Settings is an in-app purchase through the App Store. Apple processes the payment; the app’s author receives and stores no payment details, and the app does not change after a tip.</li>
-    <li><strong>Archive (Silent Companion Plus):</strong> the app saves subtitles or a conversation to the archive only when you tap <em>Save to archive</em>. The record stays on the iPhone in the app’s folder, protected by iOS encryption, excluded from iCloud and computer backups, and is never sent anywhere. Delete it in the Archive or by removing the app. Apple processes the Plus purchase just like a tip.</li>
+    <li><strong>Archive (Silent Companion Plus):</strong> the app saves subtitles or a conversation to the archive only when you tap <em>Save to archive</em>. A saved record then grows by itself with the further sentences of the same listening or conversation. The record stays on the iPhone in the app’s folder, protected by iOS encryption, excluded from iCloud and computer backups, and is never sent anywhere. Delete it in the Archive or by removing the app. Apple processes the Plus purchase just like a tip.</li>
     <li>The app stores nothing else. A transcript of the conversation is created only when you tap <em>Save transcript</em> and choose yourself where to save it or whom to send it to (for example Notes, Files or email). You are then responsible for the saved transcript; if it contains other people’s words, it’s good manners to tell them.</li>
   </ul>
 
@@ -221,8 +223,8 @@
 
 <footer>
   <div class="wrap">
-    <p class="sk">Účinné od <strong>25. novembra 2026</strong>. <span data-fz>Silent Companion</span> · Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="/">breathune.eu</a> · <a href="../">Podpora</a></p>
-    <p class="en">Effective <strong>25 November 2026</strong>. <span data-fz>Silent Companion</span> · Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="/">breathune.eu</a> · <a href="../">Support</a></p>
+    <p class="sk">Účinné od <strong>29. novembra 2026</strong>. <span data-fz>Silent Companion</span> · Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="/">breathune.eu</a> · <a href="../">Podpora</a></p>
+    <p class="en">Effective <strong>29 November 2026</strong>. <span data-fz>Silent Companion</span> · Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="/">breathune.eu</a> · <a href="../">Support</a></p>
   </div>
 </footer>
 
