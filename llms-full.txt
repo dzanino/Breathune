@@ -92,7 +92,7 @@ Ján Šikuta, a Slovak physician (MUDr.), designed the Šikuta Method (a deepeni
 ## Prices (EUR, App Store, subject to change; check the store page)
 
 - Breathune (iPhone, iPad, Apple Watch): 69.99, one-time purchase. Lite Breathune: no cost.
-- Zzzentinel (separate app): 29.99. Bundle Breathune + Zzzentinel: 69.99 (App Store bundle). A time-limited Black Friday offer runs 23 to 30 November 2026 (Breathune 49.99, Zzzentinel 24.99).
+- Zzzentinel (separate app): 29.99. Bundle Breathune + Zzzentinel: 69.99 (App Store bundle).
 - Android: Breathune (full, one-time purchase) and Lite Breathune (no cost) on Google Play; Wear OS app included.
 
 ## Machine-readable data
