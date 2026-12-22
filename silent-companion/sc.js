@@ -6,9 +6,21 @@
   function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'sk'; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  /* ---------- Návod sa presťahoval na guide/: staré odkazy (aj z appky a zo starších textov) idú ďalej ---------- */
+  function movedGuide() {
+    if (!document.querySelector('.guide-cards')) return;
+    var h = location.hash;
+    if (/^#(start|deepl|microsoft|controls|help)$/.test(h)) location.replace('guide/' + h);
+    else if (h === '#guide') location.replace('guide/');
+  }
+  movedGuide();
+  window.addEventListener('hashchange', movedGuide);
+
   /* ---------- Ukážka v telefóne: skutočný rozhovor dvoch ľudí ---------- */
   // Každá veta: kto hovorí ('me' = návštevník stránky, 'other' = cudzinec), jeho slová po slovensky (sk),
   // po anglicky (en) a v jazyku cudzinca (x). Moju vetu appka preloží do x, cudzincovu do sk alebo en.
+  // Prednáška (mode 'lecture'): len jeden rečník, [ 'other', originál pre sk, sk, originál pre en, en ].
+  // Prepis bez prekladu (mode 'hearing'): [ 'other' alebo 'sound', sk, en ], zvuk okolo nie je reč.
   var SCENES = {
     restaurant: {
       x: { sk: 'Španielčina', en: 'Spanish', flag: '🇪🇸', voice: 'es-ES' },
@@ -56,6 +68,30 @@
         ['other', 'Dann trinken wir auf die Nachbarn. Prost!', 'Tak pripime na susedov. Na zdravie!', 'Then let’s drink to the neighbours. Cheers!'],
         ['me', 'Na zdravie! A túto limonádu si už ustrážim.', 'Cheers! And this one I’m keeping an eye on.', 'Prost! Und auf diese Limonade passe ich jetzt auf.']
       ]
+    },
+    lecture: {
+      mode: 'lecture',
+      x: { sk: { name: 'Angličtina', flag: '🇬🇧', voice: 'en-GB' }, en: { name: 'German', flag: '🇩🇪', voice: 'de-DE' } },
+      lines: [
+        ['other', 'Good morning. Today we will talk about enzymes.', 'Dobré ráno. Dnes budeme hovoriť o enzýmoch.', 'Guten Morgen. Heute sprechen wir über Enzyme.', 'Good morning. Today we will talk about enzymes.'],
+        ['other', 'An enzyme lowers the activation energy.', 'Enzým znižuje aktivačnú energiu.', 'Ein Enzym senkt die Aktivierungsenergie.', 'An enzyme lowers the activation energy.'],
+        ['other', 'That is why the reaction runs faster, even at body temperature.', 'Preto reakcia prebieha rýchlejšie, aj pri telesnej teplote.', 'Deshalb läuft die Reaktion schneller ab, auch bei Körpertemperatur.', 'That is why the reaction runs faster, even at body temperature.'],
+        ['other', 'Temperature and pH change its activity.', 'Teplota a pH menia jeho aktivitu.', 'Temperatur und pH-Wert verändern seine Aktivität.', 'Temperature and pH change its activity.'],
+        ['other', 'Any questions so far?', 'Máte zatiaľ nejaké otázky?', 'Gibt es bis hierher Fragen?', 'Any questions so far?'],
+        ['other', 'We will test this in the lab on Friday.', 'V piatok si to overíme v laboratóriu.', 'Das überprüfen wir am Freitag im Labor.', 'We will test this in the lab on Friday.']
+      ]
+    },
+    hearing: {
+      mode: 'hearing',
+      lines: [
+        ['other', 'Dáš si ešte polievku?', 'Would you like some more soup?'],
+        ['other', 'Zuzka príde až o druhej, mešká jej vlak.', 'Susie won’t be here until two, her train is late.'],
+        ['sound', 'Zvonček pri dverách', 'Doorbell'],
+        ['other', 'Počkaj, idem otvoriť.', 'Wait, I’ll get the door.'],
+        ['other', 'Dobrý deň, mám tu pre vás balík.', 'Hello, I have a parcel for you.'],
+        ['other', 'A my sme mysleli, že je to Zuzka!', 'And we thought it was Susie!'],
+        ['sound', 'Smiech', 'Laughter']
+      ]
     }
   };
   var MINE = { sk: { name: 'Slovenčina', flag: '🇸🇰', voice: 'sk-SK' }, en: { name: 'English', flag: '🇬🇧', voice: 'en-GB' } };
@@ -74,35 +110,52 @@
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     // What the speaker said (in their language) and what the other person reads (the translation).
-    function original(line) { return line[0] === 'me' ? (lang() === 'en' ? line[2] : line[1]) : line[1]; }
-    function translation(line) { return line[0] === 'me' ? line[3] : (lang() === 'en' ? line[3] : line[2]); }
+    function mode() { return SCENES[scene].mode || 'talk'; }
+    function original(line) {
+      var en = lang() === 'en';
+      if (mode() === 'lecture') return en ? line[3] : line[1];
+      if (mode() === 'hearing') return en ? line[2] : line[1];
+      return line[0] === 'me' ? (en ? line[2] : line[1]) : line[1];
+    }
+    // Pri prepise bez prekladu (hearing) je titulok to isté, čo zaznelo.
+    function translation(line) {
+      var en = lang() === 'en';
+      if (mode() === 'lecture') return en ? line[4] : line[2];
+      if (mode() === 'hearing') return original(line);
+      return line[0] === 'me' ? line[3] : (en ? line[3] : line[2]);
+    }
     function voiceOf(line) { return line[0] === 'me' ? SCENES[scene].x.voice : MINE[lang()].voice; }
     function setBridge() {
-      var s = SCENES[scene], l = lang();
-      fromEl.textContent = MINE[l].flag + ' ' + MINE[l].name;
-      toEl.textContent = s.x.flag + ' ' + s.x[l];
+      var s = SCENES[scene], l = lang(), m = mode();
+      var mine = MINE[l].flag + ' ' + MINE[l].name;
+      phone.classList.toggle('one-way', m !== 'talk');
+      phone.classList.toggle('no-voice', m === 'hearing');
+      document.querySelectorAll('[data-note]').forEach(function (n) { n.hidden = n.dataset.note !== m; });
+      if (m === 'talk') { fromEl.textContent = mine; toEl.textContent = s.x.flag + ' ' + s.x[l]; return; }
+      fromEl.textContent = m === 'hearing' ? mine : s.x[l].flag + ' ' + s.x[l].name;
+      toEl.textContent = mine;
     }
     function render() {
       feed.textContent = '';
       var who = SCENES[scene].who;
-      shown.slice(-4).forEach(function (item, i, arr) {
+      shown.slice(mode() === 'hearing' ? -6 : -4).forEach(function (item, i, arr) {
         var side = item.line[0];
         var card = el('div', 'line ' + side + (i === arr.length - 1 ? ' latest' : ''));
-        card.appendChild(el('div', 'who', who[side][lang()]));
+        if (who) card.appendChild(el('div', 'who', who[side][lang()]));
         if (item.pending) {
           var t = el('span', 'typing'); t.appendChild(el('i')); t.appendChild(el('i')); t.appendChild(el('i'));
           card.appendChild(t);
         } else {
           card.appendChild(el('div', 'tr', translation(item.line)));
         }
-        card.appendChild(el('div', 'or', original(item.line)));
+        if (mode() !== 'hearing') card.appendChild(el('div', 'or', original(item.line)));
         if (reduce || !item.fresh) card.style.animation = 'none';
         item.fresh = false;
         feed.appendChild(card);
       });
     }
     function speak(line) {
-      if (!voice || !('speechSynthesis' in window)) return;
+      if (!voice || mode() === 'hearing' || !('speechSynthesis' in window)) return;
       try {
         var u = new SpeechSynthesisUtterance(translation(line));
         u.lang = voiceOf(line);
@@ -121,6 +174,11 @@
       var words = original(line).split(' ');
       var w = 0;
       phone.classList.toggle('me-speaks', line[0] === 'me');
+      if (line[0] === 'sound') {
+        // Zvuk okolo nemá slová: do titulkov pribudne naraz.
+        later(function () { shown.push({ line: line, pending: false, fresh: true }); render(); idx++; later(step, 1500); }, 700);
+        return;
+      }
       (function typeWord() {
         if (!playing) return;
         w++;
@@ -128,8 +186,9 @@
         if (w < words.length) { later(typeWord, reduce ? 60 : 210); return; }
         later(function () {
           partial.textContent = '';
-          var item = { line: line, pending: true, fresh: true };
+          var item = { line: line, pending: mode() !== 'hearing', fresh: true };
           shown.push(item); render();
+          if (!item.pending) { idx++; later(step, 1300); return; }
           later(function () {
             item.pending = false; render();
             speak(line);
@@ -155,6 +214,18 @@
     }
     sceneBtns.forEach(function (b) { b.addEventListener('click', function () { started = true; choose(b.dataset.scene); }); });
     listenBtn.addEventListener('click', function () { started = true; setPlaying(!playing); });
+    // Karty „Na čo je“: ťuknutie spustí svoju ukážku hore v telefóne.
+    document.querySelectorAll('[data-play]').forEach(function (b) {
+      var aloud = b.hasAttribute('data-aloud');
+      if (aloud && !('speechSynthesis' in window)) { b.hidden = true; return; }
+      b.addEventListener('click', function () {
+        started = true;
+        if (voice !== aloud) { voice = aloud; if (voiceBtn) voiceBtn.setAttribute('aria-pressed', String(voice)); }
+        choose(b.dataset.play);
+        listenBtn.focus({ preventScroll: true });
+        document.getElementById('demo').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
     if (voiceBtn) {
       if (!('speechSynthesis' in window)) voiceBtn.hidden = true;
       voiceBtn.addEventListener('click', function () {
@@ -234,7 +305,7 @@
 
   /* ---------- Hľadanie v archíve (Plus) ---------- */
   var RECORDS = [
-    { t: { sk: 'Biochémia: enzýmy', en: 'Biochemistry: enzymes' }, m: { sk: '12. 11. · Angličtina → Slovenčina · 48 min', en: '12 Nov · English → German · 48 min' },
+    { t: { sk: 'Biochémia: enzýmy', en: 'Biochemistry: enzymes' }, m: { sk: '12. 11. · Angličtina → Slovenčina · 48 min', en: '12 Nov · German → English · 48 min' },
       s: { sk: ['Enzým znižuje aktivačnú energiu.', 'Teplota a pH menia jeho aktivitu.', 'V piatok si to overíme v laboratóriu.'],
            en: ['An enzyme lowers the activation energy.', 'Temperature and pH change its activity.', 'We will test this in the lab on Friday.'] } },
     { t: { sk: 'Lekáreň v Ríme', en: 'Pharmacy in Rome' }, m: { sk: '3. 10. · Konverzácia · Taliančina', en: '3 Oct · Conversation · Italian' },
