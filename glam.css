@@ -178,3 +178,50 @@ footer a:hover{color:var(--gold)!important;}
   body{background-attachment:scroll!important;}
   header.hero{padding-bottom:44px!important;}
 }
+
+/* ---------- Menu stále po ruke ---------- */
+nav{position:sticky;top:0;z-index:20;}
+nav .wrap{align-items:center;gap:15px;scrollbar-width:none;}
+nav a{font-size:14.5px;}
+body.home nav .wrap{max-width:calc(var(--maxw-wide) + 40px);}
+nav .wrap::-webkit-scrollbar{display:none;}
+nav a.nav-cta{
+  position:sticky;right:0;margin-left:auto;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700!important;
+  color:var(--gold-ink)!important;background:linear-gradient(135deg,#ffe2ad,#ffd38a 45%,#f3b965);box-shadow:0 0 0 7px rgba(11,16,45,.92),-22px 0 18px 4px rgba(11,16,45,.85);
+}
+@media (max-width:1000px){nav a.nav-cta{box-shadow:0 0 0 7px #0b102d,24px 0 0 8px #0b102d,-20px 0 16px 4px rgba(11,16,45,.9);}}
+nav a.nav-cta:hover{color:var(--gold-ink)!important;filter:brightness(1.06);}
+section[id],div[id].stores,.card[id]{scroll-margin-top:72px;}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}}
+
+/* ---------- Ďalšie appky ---------- */
+#zzzentinel .card.zzz{max-width:none;margin:18px 0 0;}
+.apps-more{margin:30px 0 14px;}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+#zzzentinel .apps .card.zzz{margin:0;display:flex;flex-direction:column;}
+.apps .card.zzz .center{margin-top:auto!important;padding-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+@media (max-width:760px){.apps{grid-template-columns:minmax(0,1fr);}}
+
+/* ---------- Android: najprv Google Play ---------- */
+.android .stores a[href*="play.google.com"]{order:-1;}
+.android .stores a.store:first-child{background:rgba(255,255,255,.07)!important;color:#fff!important;border-color:var(--line-2)!important;box-shadow:0 10px 28px rgba(0,0,0,.30)!important;}
+.android .stores a.store:first-child strong{color:#fff!important;}
+.android .stores a.store[href$="sk.sikuta.breathune"]{background:linear-gradient(135deg,#ffe2ad,#ffd38a 45%,#f3b965)!important;color:var(--gold-ink)!important;border-color:transparent!important;}
+.android .stores a.store[href$="sk.sikuta.breathune"] strong{color:var(--gold-ink)!important;}
+
+/* ---------- Mobil: kratšia a prehľadnejšia stránka ---------- */
+@media (max-width:640px){
+  .hero .langbar{justify-content:center;gap:7px;margin-bottom:26px;}
+  body.home section{margin-top:42px;}
+  .card.prog p{margin-bottom:0!important;}
+  .card.prog .tier{top:18px;right:16px;bottom:auto;left:auto;}
+  table.cmp th,table.cmp td{padding:9px 6px;}
+  table.cmp th:first-child,table.cmp td:first-child{padding-left:16px;}
+  table.cmp th:not(:first-child),table.cmp td:not(:first-child){width:82px;}
+}
+@media (max-width:370px){
+  .app-id h3{white-space:normal!important;}
+  table.cmp{font-size:14px;}
+  table.cmp th,table.cmp td{padding-left:4px;padding-right:4px;overflow-wrap:anywhere;hyphens:auto;}
+  table.cmp th:not(:first-child),table.cmp td:not(:first-child){width:72px;}
+}

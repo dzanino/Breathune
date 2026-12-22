@@ -1,6 +1,5 @@
 /* breathune.eu - bundle.css: sekcia „Breathune + Zzzentinel v jednom bundli“ (nočný Úsvit).
    Načítava sa za glam.css. Používa farby z glam.css (--gold, --grad, --line, --muted). */
-[data-bf][hidden]{display:none!important}
 
 #bundle .bundle-banner{display:block;margin:22px 0 0;border-radius:24px;overflow:hidden;
   border:1px solid var(--line-2,rgba(255,255,255,.18));
@@ -33,3 +32,5 @@ ul.bundle-list li b{color:#fff}
   .bundle-price{grid-template-columns:1fr}
   .bundle-price b,.bundle-price .bp-lbl,.bundle-price .bp-save{grid-column:1;grid-row:auto}
 }
+/* Na mobile opakuje obrázok to isté, čo karta pod ním. */
+@media (max-width:640px){#bundle .bundle-banner{display:none}}

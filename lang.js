@@ -5,6 +5,8 @@
    Voľba sa pamätá; bez voľby rozhoduje jazyk prehliadača (neznámy jazyk → angličtina, slovenčina → slovenčina). */
 (function () {
   var root = document.documentElement;
+  // Na Androide je prvé tlačidlo Google Play (poradie rieši glam.css).
+  if (/Android/i.test(navigator.userAgent)) root.classList.add('android');
   // Stránky len v slovenčine a angličtine (atribút data-sk-en, napr. Silent Companion) iné jazykové verzie nemajú, nepresmerúvame.
   var OWN = root.hasAttribute('data-sk-en') ? [] : ['cs', 'de', 'fr', 'it', 'pl', 'es', 'pt'];
   var KEY = 'breathune-lang';
