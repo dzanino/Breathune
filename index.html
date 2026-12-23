@@ -27,14 +27,14 @@
 <link rel="alternate" hreflang="pt-BR" href="https://breathune.eu/pt/">
 <link rel="alternate" hreflang="x-default" href="https://breathune.eu/en/">
 <!--HREFLANG:end-->
-<meta name="theme-color" content="#136375">
-<link rel="icon" type="image/png" href="assets/favicon.png?v=20261002">
-<link rel="apple-touch-icon" href="assets/icon.png?v=20261002">
+<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#041818" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=20261002">
+<link rel="apple-touch-icon" href="/assets/icon.png?v=20261002">
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/newsreader.css">
-<link rel="stylesheet" href="style.css?v=20261003b">
-<link rel="stylesheet" href="/glam.css?v=20261222">
-<link rel="stylesheet" href="/bundle.css?v=20261222">
+<link rel="preload" href="/assets/fonts/newsreader-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/novy.css?v=20261223">
+<script src="/novy.js?v=20261223"></script>
 <link rel="me" href="https://orcid.org/0000-0002-4690-0317">
 <script type="application/ld+json">
 {
@@ -269,496 +269,373 @@
 }
 </script>
 </head>
-<body class="home">
+<body>
+<a class="skip sk" href="#obsah">Preskočiť na obsah</a>
 
-<header class="tall hero">
+
+<div class="bar">
   <div class="wrap">
-    <!--LANGBAR:start-->
-<div class="langbar" role="group" aria-label="Language">
-  <a href="/" aria-current="page" lang="sk" title="Slovenčina">SK</a>
-  <a href="/en/" hreflang="en" lang="en" data-lang-link="en" title="English">EN</a>
-  <a href="/cs/" hreflang="cs" lang="cs" data-lang-link="cs" title="Čeština">CS</a>
-  <a href="/de/" hreflang="de" lang="de" data-lang-link="de" title="Deutsch">DE</a>
-  <a href="/fr/" hreflang="fr" lang="fr" data-lang-link="fr" title="Français">FR</a>
-  <a href="/it/" hreflang="it" lang="it" data-lang-link="it" title="Italiano">IT</a>
-  <a href="/pl/" hreflang="pl" lang="pl" data-lang-link="pl" title="Polski">PL</a>
-  <a href="/es/" hreflang="es" lang="es" data-lang-link="es" title="Español">ES</a>
-  <a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt" title="Português (Brasil)">PT</a>
-</div>
-<!--LANGBAR:end-->
-
-    <div class="hero-grid">
-      <img class="appicon" src="assets/icon-320.webp" width="132" height="132" alt="Breathune">
-      <div>
-        <h1>Breathune</h1>
-        <p class="tagline sk">Riadené dýchanie podľa Šikutovej metódy a tichší spánok</p>
+    <a class="brand" href="#top"><img src="/assets/icon-138.webp" width="34" height="34" alt=""><span>Breathune</span></a>
+    <nav class="nav" aria-label="Kapitoly">
+      <a class="sk" href="#breathe">Dýchanie</a>
+      
+      <a class="sk" href="#snore">Noc</a>
+      
+      <a href="#zzzentinel">Zzzentinel</a>
+      <a class="sk" href="#compare">Cena</a>
+      
+      <a class="sk" href="#contact">Autor</a>
+      
+    </nav>
+    <div class="tools">
+      <div class="mood" role="group" aria-label="Vzhľad stránky">
+        <button class="sk" type="button" data-set-mood="dawn" aria-pressed="false" aria-label="Ráno: Úsvit" title="Ráno: Úsvit"><span></span></button>
         
-        <p class="lede-hero sk">Celá obrazovka dýcha s tebou. Nádych ako vlna, výdych do pokoja. A v noci strážca, ktorý zachytí chrápanie a cez hodinky ťa jemne upozorní.</p>
+        <button class="sk" type="button" data-set-mood="book" aria-pressed="false" aria-label="Deň: Tichá kniha" title="Deň: Tichá kniha"><span></span></button>
+        
+        <button class="sk" type="button" data-set-mood="glass" aria-pressed="false" aria-label="Večer: Matné sklo" title="Večer: Matné sklo"><span></span></button>
         
       </div>
+      <!--LANGBAR:start-->
+      <details class="lang langbar">
+        <summary class="sk" aria-label="Jazyk: Slovenčina">SK <span>· jazyk</span></summary>
+        
+        <ul>
+          <li class="sk"><a href="/" aria-current="page" lang="sk">Slovenčina</a></li>
+          
+          <li class="sk"><a href="/en/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+          
+          <li><a href="/cs/" hreflang="cs" lang="cs" data-lang-link="cs">Čeština</a></li>
+          <li><a href="/de/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li>
+          <li><a href="/fr/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li>
+          <li><a href="/it/" hreflang="it" lang="it" data-lang-link="it">Italiano</a></li>
+          <li><a href="/pl/" hreflang="pl" lang="pl" data-lang-link="pl">Polski</a></li>
+          <li><a href="/es/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+          <li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt">Português (Brasil)</a></li>
+        </ul>
+      </details>
+      <!--LANGBAR:end-->
+      <a class="btn small-btn sk" href="#download">Stiahnuť</a>
+      
+    </div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker sk">Riadené dýchanie · Šikutova metóda</p>
+      
+      <h1>Breathune</h1>
+      <p class="statement sk">Nádych ako vlna, výdych do pokoja.</p>
+      
+      <p class="lede sk">Celá obrazovka dýcha s tebou. A v noci strážca, ktorý zachytí chrápanie a cez Apple Watch ťa jemne upozorní.</p>
+      
+      <div class="cta">
+        <a class="btn ios sk" href="https://apps.apple.com/app/breathune/id6782549502" target="_blank" rel="noopener">Breathune v App Store</a>
+        
+        <a class="btn gp sk" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune" target="_blank" rel="noopener">Breathune na Google Play</a>
+        
+      </div>
+      <p class="price sk"><strong>69,99 € jednorazovo.</strong> Bez predplatného, bez reklám a bez registrácie. Appka pre hodinky (Apple Watch, Wear OS) je súčasťou.</p>
+      
+      <p class="lite-link sk">Chceš najprv skúsiť? <a href="#download">Lite Breathune je bez poplatku.</a></p>
+      
     </div>
 
-    <div class="stores" id="download">
-      <a class="store" href="https://apps.apple.com/app/breathune/id6782549502" target="_blank" rel="noopener">
-        <svg class="store-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1.9-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
-        <span><small class="sk">Stiahnuť v App Store</small><strong>Breathune</strong></span>
-      </a>
-      <a class="store" href="https://apps.apple.com/app/lite-breathune/id6786838686" target="_blank" rel="noopener">
-        <svg class="store-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1.9-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
-        <span><small class="sk">Bez poplatku v App Store</small><strong>Lite Breathune</strong></span>
-      </a>
-      <a class="store" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune" target="_blank" rel="noopener">
-        <svg class="store-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M4 3.2v17.6c0 .5.5.8.9.5l9.3-8.8L4.9 2.7c-.4-.3-.9 0-.9.5zm11.4 8.1 2.6-2.5-11.6-6.6 9 9.1zm0 1.4-9 9.1 11.6-6.6-2.6-2.5zm3.9-2.3-3 1.7 3 1.7 1.9-1.1c.5-.3.5-1 0-1.3l-1.9-1z"/></svg>
-        <span><small class="sk">Stiahnuť na Google Play</small><strong>Breathune</strong></span>
-      </a>
-      <a class="store" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune.lite" target="_blank" rel="noopener">
-        <svg class="store-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M4 3.2v17.6c0 .5.5.8.9.5l9.3-8.8L4.9 2.7c-.4-.3-.9 0-.9.5zm11.4 8.1 2.6-2.5-11.6-6.6 9 9.1zm0 1.4-9 9.1 11.6-6.6-2.6-2.5zm3.9-2.3-3 1.7 3 1.7 1.9-1.1c.5-.3.5-1 0-1.3l-1.9-1z"/></svg>
-        <span><small class="sk">Stiahnuť na Google Play</small><strong>Lite Breathune</strong></span>
-      </a>
+    <div class="breath">
+      <div class="orb-stage" aria-hidden="true">
+        <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <div class="orb"></div>
+        <span class="phase p1 sk">Nádych</span>
+        
+        <span class="phase p2 sk">Zadrž</span>
+        
+        <span class="phase p3 sk">Výdych</span>
+        
+      </div>
+      <p class="rhythm-caption sk"><b>4 · 2 · 6</b>Šikutova metóda. Jeden dych trvá dvanásť sekúnd, skús ho s kruhom.</p>
+      
     </div>
-    <p class="store-note sk">Zaplatíš len raz. Bez predplatného, bez reklám a bez registrácie. Appka pre hodinky (Apple Watch, Wear OS) je súčasťou plnej verzie.</p>
-    
   </div>
 </header>
 
-<nav>
+<div class="facts">
   <div class="wrap">
-    <a href="#look"><span class="sk">Ako vyzerá</span></a>
-    <a href="#new"><span class="sk">Novinky</span></a>
-    <a href="#breathe"><span class="sk">Ako dýchať</span></a>
-    <a href="#programs"><span class="sk">Programy</span></a>
-    <a href="#snore">Snore No More</a>
-    <a href="#compare"><span class="sk">Lite vs Full</span></a>
-    <a href="#bundle">Bundle</a>
-    <a href="breathing-for-sleep/"><span class="sk">Dýchanie na spánok</span></a>
-    <a href="support/"><span class="sk">Podpora</span></a>
-    <a class="nav-cta" href="#download"><span class="sk">Stiahnuť</span></a>
+    <ul>
+      <li class="sk"><b>6 programov</b>a vlastné rytmy</li>
+      
+      <li class="sk"><b>9 jazykov</b>hlas aj texty</li>
+      
+      <li class="sk"><b>Telefón aj hodinky</b>iPhone, Android, Apple Watch, Wear OS</li>
+      
+      <li class="sk"><b>Bez účtu</b>bez reklám, funguje offline</li>
+      
+    </ul>
   </div>
-</nav>
+</div>
 
-<main>
+<main id="obsah">
+
+<section class="chapter" id="breathe">
   <div class="wrap">
+    <div class="chapter-head">
+      <span class="no">01</span>
+      <h2 class="sk">Ako sa dýcha</h2>
+      
+      <p class="sk">Šesť vedených programov. K nim si môžeš vytvoriť vlastné rytmy a poslať ich priateľom v správe.</p>
+      
+    </div>
 
-    <!-- ================= AKO VYZERÁ (4.0) ================= -->
-    <section id="look">
-      <h2 class="sk">Ako vyzerá Breathune</h2>
-      <p class="lede sk">Appka sa mení s dennou dobou. Ráno ťa privíta úsvit, cez deň svetlá stránka, večer tlmené farby. Ak ti viac sedí jeden vzhľad, nastavíš si ho natrvalo.</p>
-      <div class="gallery sk">
-        <figure><img src="assets/app/sk/01_vecer.webp?v=20261109" width="600" height="1304" alt="Breathune: Večer · Matné sklo" loading="lazy"><figcaption>Večer · Matné sklo</figcaption></figure>
-        <figure><img src="assets/app/sk/02_rano.webp?v=20261109" width="600" height="1304" alt="Breathune: Ráno · Úsvit" loading="lazy"><figcaption>Ráno · Úsvit</figcaption></figure>
-        <figure><img src="assets/app/sk/03_den.webp?v=20261109" width="600" height="1304" alt="Breathune: Cez deň · Tichá kniha" loading="lazy"><figcaption>Cez deň · Tichá kniha</figcaption></figure>
-        <figure><img src="assets/app/sk/04_pred_cvicenim.webp?v=20261109" width="600" height="1304" alt="Breathune: Pred cvičením" loading="lazy"><figcaption>Pred cvičením</figcaption></figure>
-        <figure><img src="assets/app/sk/05_snore_noc.webp?v=20261109" width="600" height="1304" alt="Breathune: Snore No More" loading="lazy"><figcaption>Snore No More</figcaption></figure>
-        <figure><img src="assets/app/sk/06_priebeh_noci.webp?v=20261109" width="600" height="1304" alt="Breathune: Priebeh noci" loading="lazy"><figcaption>Priebeh noci</figcaption></figure>
-      </div>
-      
-      
-      
-    </section>
-
-    <!-- ================= NOVINKY (5.0 a 5.1) ================= -->
-    <section id="new">
-      <h2 class="sk">Novinky: hlas, tep a pokoj na dosah</h2>
-      
-      <p class="lede sk">Breathune ťa po novom môže viesť pokojným hlasom, ukáže tep z hodiniek a cvičenie spustíš jedným ťuknutím alebo vetou.</p>
-      
-      <div class="cards">
-        <article class="card prog">
-          <span class="pat"><span class="sk">9 jazykov</span></span>
-          <h3 class="sk">Hlasový sprievodca</h3>
-          <p class="sk">Pokojný ženský alebo mužský hlas hovorí počas cvičenia pokyny ako Nádych, Zadrž a Výdych, na začiatku aj podrobnejšie. Je voliteľný a zapneš ho v Možnostiach alebo pred cvičením. Nahrávky sú priamo v appke, nič sa neposiela. Hlas je vytvorený pomocou AI. Hodinky hlas nemajú.</p>
+    <div class="indent">
+      <div class="rhythms" id="programs">
+        <div class="rhythm">
+          <div class="sk"><p class="nums">4 · 2 · 6</p><h3><a href="/sikuta-method/">Šikutova metóda</a></h3><p>Prehlbujúca sa vlna, každý cyklus pomalší a hlbší. Končí pokojným zadržaním v nádychu aj výdychu.</p></div>
           
-          <span class="tier both"><span class="sk">Lite aj Full</span></span>
-        </article>
-        <article class="card prog">
-          <span class="pat">Apple Watch · Wear OS</span>
-          <h3 class="sk">Tep naživo a Pokojný štart</h3>
-          <p class="sk">Pri cvičení s hodinkami vidíš tep aj na telefóne a kruh jemne pulzuje v jeho rytme. Šikutova metóda môže začať, až keď sa tep na chvíľu ustáli (najviac 12 s), v Možnostiach sa to dá vypnúť. Tep merajú hodinky, appka ho len zobrazuje.</p>
-          
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">Apple Watch · Wear OS</span>
-          <h3 class="sk">Pokoj teraz</h3>
-          <p class="sk">Minúta pokojného rovnomerného dýchania (5 s nádych, 5 s výdych) hneď navrchu zoznamu na hodinkách, aj ako komplikácia na ciferník. Na novších Apple Watch ju spustíš aj dvojitým ťuknutím prstov (Double Tap).</p>
-          
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">iPhone</span>
-          <h3 class="sk">Živá aktivita (Live Activity)</h3>
-          <p class="sk">Na zamknutej obrazovke, v Dynamic Islande a v režime StandBy vidíš program, odpočet a priebeh celého cvičenia, s tlačidlom Ukončiť. Údaje ostávajú v telefóne.</p>
-          
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">Android</span>
-          <h3 class="sk">Oznámenie počas cvičenia</h3>
-          <p class="sk">Na zamknutej obrazovke a v lište oznámení vidíš program, aktuálnu fázu, odpočet a tlačidlo Ukončiť. Oznámenie je tiché a nič sa neodosiela.</p>
-          
-          <span class="tier both"><span class="sk">Lite aj Full</span></span>
-        </article>
-        <article class="card prog">
-          <span class="pat">iPhone · Android</span>
-          <h3 class="sk">Siri a skratky</h3>
-          <p class="sk">Na iPhone povedz napríklad „Spusti Šikutovu metódu v Breathune“ alebo si program vyber v Skratkách, na Androide podrž ikonu appky. Otvorí sa obrazovka pred cvičením a štart je na tebe. V Lite je to Šikutova metóda.</p>
-          
-          <span class="tier both"><span class="sk">Lite aj Full</span></span>
-        </article>
-      </div>
-    </section>
-
-
-    <!-- ================= AKO DÝCHAŤ ================= -->
-    <section id="breathe">
-      <h2 class="sk">Ako dýchať podľa Šikutovej metódy</h2>
-      
-      <p class="lede sk">Nič zložité. Dva pohyby, jeden rytmus a niekoľko minút denne. Appka ťa vedie obrazom, zvukom, chvením a ak chceš, aj pokojným hlasom. Ty len dýchaš.</p>
-      
-
-      <figure class="wave" aria-hidden="true">
-        <svg viewBox="0 0 720 200" width="100%" style="height:auto">
-          <defs>
-            <linearGradient id="wg" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="#33b8cc"/><stop offset="1" stop-color="#1a8599"/>
-            </linearGradient>
-            <radialGradient id="dot"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#33b8cc"/></radialGradient>
-          </defs>
-          <path id="wp" d="M20,150 C110,150 150,40 240,40 C330,40 350,150 460,150 C560,150 600,40 700,40"
-                fill="none" stroke="url(#wg)" stroke-width="5" stroke-linecap="round"/>
-          <text x="118" y="188" class="wave-lbl">↑</text>
-          <text x="238" y="30" class="wave-lbl wave-in sk">nádych</text>
-          
-          <text x="350" y="188" class="wave-lbl">↓</text>
-          <text x="455" y="188" class="wave-lbl wave-out sk">výdych</text>
-          
-          <circle r="9" fill="url(#dot)">
-            <animateMotion dur="9s" repeatCount="indefinite" calcMode="spline"
-              keyPoints="0;0.32;0.68;1" keyTimes="0;0.36;0.62;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1">
-              <mpath href="#wp"/>
-            </animateMotion>
-          </circle>
-        </svg>
-      </figure>
-
-      <div class="steps">
-        <div class="step">
-          <span class="num">1</span>
-          <h3 class="sk">Nádych nosom ako vlna</h3>
-          
-          <p class="sk">Najprv sa jemne nadvihne brucho, potom hrudník. Plynulo, bez trhania. Polož si ruku na brucho a cíť, ako sa dvíha.</p>
+          <div class="track" style="width:63%"><i class="in" style="flex:4"></i><i class="hold" style="flex:2"></i><i class="out" style="flex:6"></i></div>
+          <span class="tier both sk">Lite aj Breathune</span>
           
         </div>
-        <div class="step">
-          <span class="num">2</span>
-          <h3 class="sk">Výdych ústami, dlhší a pomalší</h3>
+        <div class="rhythm">
+          <div class="sk"><p class="nums">4 · 7 · 8</p><h3><a href="/4-7-8-breathing/">Relaxácia 4-7-8</a></h3><p>Na upokojenie a ľahšie zaspávanie.</p></div>
           
-          <p class="sk">Všetko uvoľni. Výdych je vždy dlhší než nádych a ide až do konca. Práve tam prichádza pokoj.</p>
-          
+          <div class="track" style="width:100%"><i class="in" style="flex:4"></i><i class="hold" style="flex:7"></i><i class="out" style="flex:8"></i></div>
+          <span class="tier">Breathune</span>
         </div>
-        <div class="step">
-          <span class="num">3</span>
-          <h3 class="sk">Prehlbujúca sa vlna</h3>
+        <div class="rhythm">
+          <div class="sk"><p class="nums">4 · 4 · 4 · 4</p><h3><a href="/box-breathing/">Koncentrácia</a></h3><p>Rovnomerný rytmus, keď sa potrebuješ sústrediť.</p></div>
           
-          <p class="sk">Každý cyklus dýchaš o niečo pomalšie a hlbšie. Nezrýchľuj, nechaj sa vlnou niesť.</p>
-          
+          <div class="track" style="width:84%"><i class="in" style="flex:4"></i><i class="hold" style="flex:4"></i><i class="out" style="flex:4"></i><i class="hold" style="flex:4"></i></div>
+          <span class="tier">Breathune</span>
         </div>
-        <div class="step">
-          <span class="num">4</span>
-          <h3 class="sk">Pokojný záver</h3>
+        <div class="rhythm">
+          <div class="sk"><p class="nums">5 · 5</p><h3><a href="/coherent-breathing/">Koherentné 5-5</a></h3><p>Bez zadržiavania dychu. Päť sekúnd dnu, päť von.</p></div>
           
-          <p class="sk">Cvičenie vyvrcholí zadržaním v plnom nádychu a potom v prázdnych pľúcach. Zadrž, koľko vládzeš, a potom pomaly vydýchni.</p>
+          <div class="track" style="width:53%"><i class="in" style="flex:5"></i><i class="out" style="flex:5"></i></div>
+          <span class="tier">Breathune</span>
+        </div>
+        <div class="rhythm">
+          <div class="sk"><p class="nums">silné dychy · výdrž · nádych</p><h3>Sila dychu</h3><p>Séria silných dychov, výdrž v prázdnych pľúcach, potom zadržanie v nádychu.</p></div>
           
+          <div class="track" style="width:100%"><i class="in" style="flex:1"></i><i class="out" style="flex:1"></i><i class="in" style="flex:1"></i><i class="out" style="flex:1"></i><i class="in" style="flex:1"></i><i class="out" style="flex:1"></i><i class="in" style="flex:1"></i><i class="out" style="flex:1.6"></i><i class="hold" style="flex:8"></i><i class="in" style="flex:1.6"></i><i class="hold" style="flex:3"></i></div>
+          <span class="tier">Breathune</span>
+        </div>
+        <div class="rhythm">
+          <div class="sk"><p class="nums">2× nádych · výdych</p><h3>Cyklické vzdychanie</h3><p>Dva nádychy nosom, dlhý výdych ústami. Jemné cvičenie na päť minút denne.</p></div>
+          
+          <div class="track" style="width:47%"><i class="in" style="flex:1.7"></i><i class="in" style="flex:1.3"></i><i class="out" style="flex:6"></i></div>
+          <span class="tier">Breathune</span>
         </div>
       </div>
+      <p class="legend sk"><span><i class="in"></i>nádych</span><span><i class="hold"></i>zadržanie</span><span><i class="out"></i>výdych</span><span>Šírka pásu zodpovedá dĺžke jedného dychu, Sila dychu je nakreslená schematicky.</span></p>
+      
 
-      <div class="note">
-        <p class="sk"><strong>Bežné pocity pri zadržaní.</strong> Jemné šumenie v ušiach, zmena pocitu tepla alebo tŕpnutie v prstoch sú pri dlhšom zadržaní normálne a neškodné. Len to pokojne pozoruj a dýchaj ďalej. Nadýchnuť sa môžeš kedykoľvek skôr, nič sa nedeje.</p>
+      <div class="trio">
+        <div class="sk"><h3>Živé motívy</h3><p>Kvet, ktorý sa rozvíja s nádychom, orosené a mrznúce sklo, letný podvečer, dúhové vlny so zenovým záverom.</p></div>
+        
+        <div class="sk"><h3>Zvuky z prírody</h3><p>Moje vlastné nahrávky: búrka nad St. Raphaël, ranný oceán na Maldivách, vietor v korunách stromov v San Casciano, Praha o štvrtej ráno.</p></div>
+        
+        <div class="sk"><h3>Hlas, zvuk a chvenie</h3><p>Zvuk dychu trvá presne tak dlho ako fáza. Pokojný hlas ťa prevedie každým dychom, ak chceš. Chvenie vychádza zo skutočnej nahrávky.</p></div>
         
       </div>
+    </div>
+  </div>
+</section>
 
-      <ul class="howapp">
-        <li class="sk">Polož telefón alebo tablet naplocho, obrazovkou nahor. Displej počas cvičenia nezhasne.</li>
+<section class="chapter" id="snore">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="no">02</span>
+      <h2 class="sk">Tichšia noc</h2>
+      
+      <p class="sk">Chrápanie kazí spánok tomu, kto chrápe, aj tomu, kto leží vedľa. Snore No More spája myofunkčné cvičenia, ktoré podľa niektorých štúdií môžu chrápanie zmierniť, s pokojným vedeným dýchaním. Účinok je individuálny.</p>
+      
+    </div>
+
+    <div class="indent two">
+      <ul class="points">
+        <li class="sk"><h3>8-týždňový tréning</h3><p>Posilňuješ svaly jazyka, podnebia a hltana, ktoré s chrápaním súvisia. Asi 9 minút denne, na záver nosové dýchanie.</p></li>
         
-        <li class="sk">Ťuknutím kdekoľvek preskočíš do ďalšej fázy; podržaním stredu predĺžiš zadržanie.</li>
+        <li class="sk"><h3>Night Guard</h3><p>Nočné rozpoznávanie chrápania priamo v telefóne. Zvuk sa nikdy nenahráva ani nikam neposiela, zapíše sa len čas, dĺžka a sila.</p></li>
         
-        <li class="sk">V tichom režime ťa vedie len chvenie, na telefóne aj na zápästí.</li>
+        <li class="sk"><h3>Jemný zásah cez Apple Watch</h3><p>Keď chrápanie neprestáva, hodinky ťa jemne ťuknú. Stačí zmeniť polohu, zobudiť ťa nemajú.</p></li>
+        
+        <li class="sk"><h3>Rozbor noci a export</h3><p>Hodinu po hodine uvidíš, čo sa v izbe dialo. Súhrn môžeš poslať ako text alebo tabuľku, napríklad lekárovi.</p></li>
         
       </ul>
-    </section>
 
-    <!-- ================= PROGRAMY ================= -->
-    <section id="programs">
-      <h2 class="sk">Dychové programy</h2>
-      
-      <p class="lede sk">Šesť vedených programov. K nim si môžeš vytvoriť vlastné rytmy a poslať ich priateľom v správe.</p>
-      
-
-      <div class="cards">
-        <article class="card prog">
-          <span class="pat">4 · 2 · 6</span>
-          <h3 class="sk"><a href="sikuta-method/" style="color:inherit">Šikutova metóda</a></h3>
-          <p class="sk">Prehlbujúca sa vlna, každý cyklus pomalší a hlbší. Končí pokojným zadržaním v nádychu aj výdychu.</p>
-          
-          <span class="tier both"><span class="sk">Lite aj Full</span></span>
-        </article>
-        <article class="card prog">
-          <span class="pat">4 · 7 · 8</span>
-          <h3 class="sk"><a href="4-7-8-breathing/" style="color:inherit">Relaxácia 4-7-8</a></h3>
-          <p class="sk">Na upokojenie a ľahšie zaspávanie.</p>
-          
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">4 · 4 · 4 · 4</span>
-          <h3 class="sk"><a href="box-breathing/" style="color:inherit">Koncentrácia</a></h3>
-          <p class="sk">Rovnomerný rytmus, keď sa potrebuješ sústrediť.</p>
-          
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">5 · 5</span>
-          <h3 class="sk">Koherentné 5-5</h3>
-          <p class="sk">Bez zadržiavania dychu. Päť sekúnd dnu, päť von.</p>
-          
-          <p style="margin:-22px 0 30px;font-size:14px"><a class="more" href="/coherent-breathing/">Prečo práve šesť dychov za minútu →</a></p>
-          
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">⚡</span>
-          <h3 class="sk">Sila dychu</h3>
-          <p class="sk">Séria silných dychov, výdrž v prázdnych pľúcach, potom zadržanie v nádychu.</p>
-          
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">2× ↑ · ↓</span>
-          <h3 class="sk">Cyklické vzdychanie</h3>
-          <p class="sk">Dva nádychy nosom, dlhý výdych ústami. Jemné cvičenie na päť minút denne, ktoré skúmala aj štúdia zo Stanfordu (2023): pri nálade účastníkov vyšlo medzi dychovými cvičeniami najlepšie. Pokojný hlas ťa prevedie každým dychom.</p>
-          
-          <span class="tier full">Full</span>
-        </article>
-      </div>
-
-      <div class="features">
-        <div><strong class="sk">Živé motívy</strong><p class="sk">Kvet, ktorý sa rozvíja s nádychom, orosené a mrznúce sklo, letný podvečer, dúhové vlny so zenovým záverom.</p></div>
-        <div><strong class="sk">Zvuky z prírody</strong><p class="sk">Pod dych si môžeš pustiť moje vlastné nahrávky: búrku nad St. Raphaël, ranný oceán na Maldivách, vietor v korunách stromov v San Casciano, Prahu o štvrtej ráno, jarné ráno alebo potôčik pri Zuberci.</p></div>
-        <div><strong class="sk">Zvuk a chvenie</strong><p class="sk">Zvuk dychu trvá presne tak dlho ako fáza a pozadie hrá tichšie, aby ho neprekrylo. Keď cvičenie skončí, môžeš pozadie nechať hrať ďalej. Chvenie pri nádychu vychádza zo skutočnej nahrávky.</p></div>
-        <div><strong>Apple Watch / Wear OS</strong><p class="sk">Tie isté programy na zápästí, s tepom z hodiniek, ktorý vidíš aj na telefóne, a s minútou Pokoj teraz, aj ako komplikáciou na ciferník. Hodinky a telefón vedú cvičenie spolu v režime Combo. Wear OS je súčasťou verzie pre Android.</p></div>
-        <div><strong class="sk">Pokrok a súkromie</strong><p class="sk">História, série dní a minúty všímavosti v Apple Health alebo Health Connect. Bez účtu a bez cloudu, všetko ostáva v zariadení.</p></div>
-      </div>
-    </section>
-
-    <!-- ================= SNORE NO MORE ================= -->
-    <section id="snore">
-      <h2>Snore No More</h2>
-      <p class="lede sk">Chrápanie kazí spánok tomu, kto chrápe, aj tomu, kto leží vedľa. Preto som myofunkčné cvičenia, ktoré podľa niektorých štúdií môžu chrápanie zmierniť, spojil s tým, v čom je Breathune najsilnejší: s pokojným, vedeným dýchaním. Účinok je individuálny.</p>
-      
-
-      <div class="snore-grid">
-        <div class="snore-text">
-          <div class="feat">
-            <h3><span class="sk">8-týždňový tréning</span></h3>
-            <p class="sk">Osem týždňov posilňuješ svaly jazyka, podnebia a hltana, ktoré s chrápaním súvisia. Asi 9 minút denne, na záver nosové dýchanie.</p>
-            
-          </div>
-          <div class="feat">
-            <h3>Night Guard</h3>
-            <p class="sk">Nočné rozpoznávanie chrápania priamo v telefóne. Zvuk sa nikdy nenahráva ani nikam neposiela. Appka si zapíše len to, kedy chrápanie začalo, ako dlho trvalo a aké bolo silné. Ráno ukáže aj dychovú frekvenciu a ak chceš, spánok z hodiniek cez Apple Zdravie.</p>
-            
-          </div>
-          <div class="feat">
-            <h3 class="sk">Jemný zásah cez Apple Watch</h3>
-            <p class="sk">Keď chrápanie neprestáva, hodinky ťa jemne ťuknú a postupne pridávajú. Stačí, keď zmeníš polohu, zobudiť ťa nemajú. Ráno uvidíš, či to pomohlo.</p>
-            
-          </div>
-          <div class="feat">
-            <h3 class="sk">Rozbor noci a export</h3>
-            <p class="sk">Hodinu po hodine uvidíš, čo sa v izbe dialo: chrápanie, reč, kašeľ, hudba či televízor, doprava, ticho. Súhrn môžeš poslať ako text alebo tabuľku CSV, napríklad lekárovi.</p>
-            
-          </div>
-          <div class="feat">
-            <h3 class="sk">Faktory večera</h3>
-            <p class="sk">Alkohol, neskorá večera, upchatý nos? Po pár nociach uvidíš na vlastných číslach, čo ti chrápanie naozaj zhoršuje.</p>
-            
-          </div>
+      <figure class="night">
+        <figcaption class="sk">Ilustračná ukážka · priebeh noci</figcaption>
+        
+        <div class="nudges"><i style="left:26%"></i><i style="left:41%"></i><i style="left:59%"></i></div>
+        <div class="strip">
+          <i class="q" style="left:9%;width:3%"></i><i class="m" style="left:21%;width:6%"></i><i style="left:38%;width:3.5%"></i>
+          <i class="m" style="left:55%;width:5%"></i><i class="q" style="left:72%;width:2%"></i><i class="q" style="left:86%;width:3%"></i>
         </div>
-        <div class="shots">
-          <img class="sk" src="assets/app/sk/05_snore_noc.webp?v=20261109" width="300" height="652" alt="Breathune: Snore No More" loading="lazy">
-          <img class="sk" src="assets/app/sk/06_priebeh_noci.webp?v=20261109" width="300" height="652" alt="Breathune: Priebeh noci" loading="lazy">
+        <div class="hours"><span>23:00</span><span>1:00</span><span>3:00</span><span>5:00</span><span>6:30</span></div>
+        <div class="stats">
+          <div class="sk"><b>82</b><span>skóre noci</span></div>
           
+          <div class="sk"><b>38 min</b><span>chrápanie spolu</span></div>
+          
+          <div class="sk"><b>3</b><span>zásahy hodiniek</span></div>
+          
+        </div>
+      </figure>
+    </div>
+    <p class="note indent sk">Snore No More je wellness prevencia, nie liečba. Ak v noci prestávaš dýchať alebo sa budíš s lapaním po dychu, vyhľadaj lekára.</p>
+    
+  </div>
+</section>
+
+<section class="chapter" id="zzzentinel">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="no">03</span>
+      <h2 class="sk">Dve appky, jedna noc</h2>
+      
+      <p class="sk">Breathune noc počíta a zvuk nikdy neukladá. Zzzentinel ju aj nahrá, aby sa dala ráno vypočuť. Keď máš v iPhone obe, pracujú spolu.</p>
+      
+    </div>
+
+    <div class="indent">
+      <div class="flow">
+        <div class="sk"><p class="when">Večer</p><h3>Dýchanie odovzdá noc</h3><p>Po večernom dýchaní v Breathune sa môže otvoriť Zzzentinel. Nahrávanie v ňom potvrdíš jedným ťuknutím.</p></div>
+        
+        <div class="sk"><p class="when">Noc</p><h3>Mikrofón má len jedna</h3><p>Appky o sebe vedia. Keď jedna noc sleduje, druhá ťa na to upozorní, aby si mikrofón nebrali navzájom.</p></div>
+        
+        <div class="sk"><p class="when">Ráno</p><h3>Jedna história</h3><p>Noc zo Zzzentinelu nájdeš ráno v Breathune so skóre a závermi. Jedným ťuknutím si ju v Zzzentineli vypočuješ.</p></div>
+        
+      </div>
+
+      <div class="pair">
+        <div class="apps">
+          <div class="app sk"><img src="/assets/icon-138.webp" width="56" height="56" alt="" loading="lazy"><div><h3>Breathune</h3><p>Riadené dýchanie podľa Šikutovej metódy, tréning Snore No More a nočné skóre. Vedenie dychu aj na Apple Watch.</p></div></div>
+          
+          <div class="app sk"><img src="/assets/zzzentinel-icon-132.webp" width="56" height="56" alt="" loading="lazy"><div><h3>Zzzentinel</h3><p>Počas noci počúva a triedi chrápanie, reč zo sna a kašeľ. Ráno prehľadná časová os s epizódami na prehratie. <a href="https://dzanino.github.io/Zzzentinel/" target="_blank" rel="noopener">Pozrieť Zzzentinel</a></p></div></div>
+          
+          <p class="small muted sk">V telefóne si appky vymieňajú len krátke súhrny nocí, nikdy nie zvuk ani reč. Bez účtu a bez reklám. Obe slúžia na relaxáciu a wellness a nie sú zdravotníckou pomôckou.</p>
+          
+        </div>
+
+        <div class="bundle" id="bundle">
+          <p class="label sk">Obe appky spolu</p>
+          
+          <p class="sum sk">69,99 €</p>
+          
+          <p class="sk">Ušetríš 29,99 € oproti bežným cenám. Samostatne stojí Breathune 69,99 € a Zzzentinel 29,99 €.</p>
+          
+          <a class="btn sk" href="https://apps.apple.com/app-bundle/id6824159791" target="_blank" rel="noopener">Bundle v App Store</a>
+          
+          <p class="small sk">Len v App Store (iPhone a Apple Watch). Ak už jednu z appiek máš, App Store ti započíta, čo si už zaplatil(a). Ceny pre Slovensko, inde sa môžu líšiť.</p>
           
         </div>
       </div>
-      <p class="disclaimer sk">Snore No More je wellness prevencia, nie liečba. Ak v noci prestávaš dýchať alebo sa budíš s lapaním po dychu, vyhľadaj lekára.</p>
-      
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- ================= LITE vs FULL ================= -->
-    <section id="compare">
-      <h2 class="sk">Lite alebo Full?</h2>
+<section class="chapter" id="compare">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="no">04</span>
+      <h2 class="sk">Lite alebo Breathune</h2>
       
-      <p class="lede sk">Lite je bez poplatku a navždy bez reklám, vyskúšaš si v nej metódu aj tréning. Full odomkne všetko za jednu platbu.</p>
+      <p class="sk">Lite Breathune je bez poplatku a navždy bez reklám, vyskúšaš si v nej metódu aj tréning. Breathune odomkne všetko za jednu platbu.</p>
       
+    </div>
 
-      <div class="tablewrap">
+    <div class="indent">
       <table class="cmp">
-        <thead><tr><th></th><th>Lite</th><th>Full</th></tr></thead>
+        <thead>
+          <tr class="sk"><th scope="col"><span class="muted small">Čo dostaneš</span></th><th scope="col">Lite Breathune<small>bez poplatku</small></th><th scope="col">Breathune<small>69,99 € jednorazovo</small></th></tr>
+          
+        </thead>
         <tbody>
-          <tr><td><span class="sk">Šikutova metóda</span></td><td>✓</td><td>✓</td></tr>
-          <tr><td><span class="sk">Ďalších 5 programov</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="sk">Vlastné programy + Breath Share</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="sk">Hlasový sprievodca</span></td><td>✓</td><td>✓</td></tr>
-          <tr><td><span class="sk">Motívy</span></td><td>2</td><td><span class="sk">6 + Dúhové vlny</span></td></tr>
-          <tr><td><span class="sk">Denný tréning proti chrápaniu</span></td><td><span class="sk">2 cviky denne (iPhone)</span></td><td><span class="sk">celý program</span></td></tr>
-          <tr><td>Night Guard</td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="sk">Rozbor noci a export</span></td><td>-</td><td>✓</td></tr>
-          <tr><td>Apple Watch / Wear OS</td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="sk">Tep naživo a Pokojný štart</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="sk">Pokoj teraz na hodinkách</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="sk">Widget (iPhone)</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="sk">Živá aktivita (iPhone)</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="sk">Oznámenie počas cvičenia (Android)</span></td><td>✓</td><td>✓</td></tr>
-          <tr><td><span class="sk">Siri a skratky</span></td><td><span class="sk">Šikutova metóda</span></td><td>✓</td></tr>
-          <tr><td><span class="sk">História</span></td><td><span class="sk">7 dní</span></td><td><span class="sk">neobmedzene</span></td></tr>
-          <tr><td><span class="sk">Reklamy · účet · cloud</span></td><td><span class="sk">žiadne</span></td><td><span class="sk">žiadne</span></td></tr>
-          <tr><td><span class="sk">Cena</span></td><td><span class="sk">bez poplatku</span></td><td><span class="sk">jednorazovo</span></td></tr>
+          <tr class="sk"><th scope="row">Šikutova metóda a hlasový sprievodca</th><td class="yes">áno</td><td class="yes">áno</td></tr>
+          
+          <tr class="sk"><th scope="row">Ďalších 5 programov a vlastné rytmy</th><td>nie</td><td class="yes">áno</td></tr>
+          
+          <tr class="sk"><th scope="row">Motívy</th><td>2</td><td class="yes">6 a Dúhové vlny</td></tr>
+          
+          <tr class="sk"><th scope="row">Tréning proti chrápaniu</th><td>2 cviky denne (iPhone)</td><td class="yes">celý program</td></tr>
+          
+          <tr class="sk"><th scope="row">Night Guard, rozbor noci a export</th><td>nie</td><td class="yes">áno</td></tr>
+          
+          <tr class="sk"><th scope="row">Apple Watch a Wear OS</th><td>nie</td><td class="yes">áno</td></tr>
+          
+          <tr class="sk"><th scope="row">História</th><td>7 dní</td><td class="yes">neobmedzene</td></tr>
+          
+          <tr class="sk"><th scope="row">Reklamy, účet, cloud</th><td>žiadne</td><td>žiadne</td></tr>
+          
         </tbody>
       </table>
-      </div>
-      <p class="center"><a class="btn" href="#download"><span class="sk">Stiahnuť</span> ↑</a></p>
-    </section>
 
-    <!-- ================= BUNDLE (zverejniť až po schválení bundlu v App Store) ================= -->
-    <section id="bundle">
-      <h2 class="sk">Breathune + Zzzentinel v jednom bundli</h2>
-      
-      <p class="lede sk">Pokojnejšie dýchanie cez deň, jasnejší obraz o noci. Obe moje appky v jednom balíku v App Store.</p>
-      
-
-      <a class="bundle-banner" href="https://apps.apple.com/app-bundle/id6824159791" target="_blank" rel="noopener">
-        <picture class="sk"><source media="(max-width:700px)" srcset="/assets/bundle/bz_bezne_stvorec_sk.webp?v=20261109"><img src="/assets/bundle/bz_bezne_web_sk.webp?v=20261109" width="1600" height="600" loading="lazy" alt="Ikony appiek Breathune a Zzzentinel, bundle v App Store za 69,99 €, ušetríš 29,99 € oproti samostatnému nákupu"></picture>
+      <div class="get" id="download">
+        <a class="store main sk" href="https://apps.apple.com/app/breathune/id6782549502" target="_blank" rel="noopener"><small>App Store · iPhone, iPad, Apple Watch</small><strong>Breathune</strong><em>69,99 € jednorazovo</em></a>
         
-      </a>
-
-      <div class="card bundle-card">
-        <div class="bundle-head">
-          <div class="bundle-icons"><img src="/assets/bundle/breathune-228.webp" width="76" height="76" alt="Breathune" loading="lazy"><img src="/assets/bundle/zzzentinel-228.webp" width="76" height="76" alt="Zzzentinel" loading="lazy"></div>
-          <div class="bundle-price">
-            <span class="bp-lbl sk">Obe appky spolu</span>
-            <b class="sk">69,99 €</b>
-            <span class="bp-save sk">ušetríš 29,99 € oproti bežným cenám oboch appiek</span>
-            
-          </div>
-        </div>
-        <p class="bundle-sep sk">Samostatne stojí Breathune 69,99 € a Zzzentinel 29,99 €. Za cenu samotného Breathune teda dostaneš aj Zzzentinel.</p>
+        <a class="store main sk" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune" target="_blank" rel="noopener"><small>Google Play · Android, Wear OS</small><strong>Breathune</strong><em>jedna platba, bez predplatného</em></a>
         
-        <ul class="bundle-list sk">
-          <li><b>Breathune:</b> riadené dýchanie podľa Šikutovej metódy, 4-7-8, box, koherentné 5-5 a vlastné programy. Tréning Snore No More môže pomôcť zmierniť chrápanie. Vedenie dychu aj na Apple Watch.</li>
-          <li><b>Zzzentinel:</b> počas noci počúva a triedi chrápanie, rozprávanie zo sna a kašeľ. Ráno report s nočnou mapou a epizódami na prehratie. Voliteľne siréna Guard Extra Plus.</li>
-          <li><b>Spolu:</b> noci zo Zzzentinelu uvidíš v štatistikách Breathune. Bez účtu, bez reklám, v telefóne si appky vymieňajú len krátke súhrny, nikdy nie zvuk ani reč.</li>
-        </ul>
+        <a class="store sk" href="https://apps.apple.com/app/lite-breathune/id6786838686" target="_blank" rel="noopener"><small>App Store</small><strong>Lite Breathune</strong><em>bez poplatku</em></a>
         
-        <p class="center" style="margin-top:18px"><a class="btn" href="https://apps.apple.com/app-bundle/id6824159791" target="_blank" rel="noopener"><span class="sk">Bundle v App Store</span> ↗</a></p>
-        <p class="muted sk">Bundle je len v App Store (iPhone a Apple Watch). Ak už jednu z appiek máš, App Store ti pri bundli započíta, čo si už zaplatil(a). Ceny v App Store pre Slovensko, v iných krajinách sa môžu líšiť. Obe appky slúžia na relaxáciu a wellness a nie sú zdravotníckou pomôckou.</p>
+        <a class="store sk" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune.lite" target="_blank" rel="noopener"><small>Google Play</small><strong>Lite Breathune</strong><em>bez poplatku</em></a>
         
       </div>
-    </section>
-
-    <!-- ================= ZZZENTINEL ================= -->
-    <section id="zzzentinel">
-      <h2 class="sk">Moje ďalšie appky</h2>
+      <p class="price-note sk">Ceny pre Slovensko, inde sa môžu líšiť.</p>
       
-      <p class="lede sk">Breathune ťa vedie k pokojnému dychu. Na to, čo sa v izbe deje <em>celú</em> noc, nielen na chrápanie, mám samostatnú appku.</p>
-      
-
-      <div class="card zzz">
-        <div class="zzz-head">
-          <span class="app-id" style="display:flex;align-items:center;gap:12px;min-width:0"><img src="/assets/zzzentinel-icon-132.webp" width="44" height="44" alt="" style="border-radius:11px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)" loading="lazy"><h3>Zzzentinel</h3></span>
-          <span class="zzz-price"><span class="sk">29,99 €</span></span>
-        </div>
-        <p class="sk">Súkromný záznamník chrápania a nočných zvukov pre iPhone. Priamo v telefóne rozpozná a zapíše zvuky, ktoré zaradí ako chrápanie, reč zo sna alebo kašeľ. Keď nejaký zvuk nepozná, poctivo to povie. Ráno namiesto hádania vidíš prehľadnú časovú os. Voliteľný režim Guard Extra Plus odrádza zvedavé ruky, nie je to však ochrana pred krádežou. Nahrávky a analýzy vznikajú a zostávajú v iPhone a vývojár nedostáva nič. Nie je to zdravotnícka pomôcka.</p>
-        
-        <p class="muted sk">Samostatná platená appka od rovnakého autora, jednorazový nákup bez predplatného. Keď máš v iPhone obe, noci zo Zzzentinelu uvidíš aj v štatistikách Breathune. Appky si v telefóne vymieňajú len krátke súhrny nocí, nikdy nie zvuk ani reč. iPhone a Apple Watch (hodinky ovládajú strážcu telefónu).</p>
-        
-        <p class="center" style="margin-top:14px">
-          <a class="btn" href="https://dzanino.github.io/Zzzentinel/" target="_blank" rel="noopener"><span class="sk">Pozrieť Zzzentinel</span> ↗</a>
-        </p>
-      </div>
-
-      <p class="lede apps-more sk">Ďalšie dve appky pre iPhone: jedna učí počúvať srdce a pľúca, druhá ti pomôže rozumieť ľuďom okolo.</p>
-      
-      <div class="apps">
-      <div class="card zzz" id="ausculta">
-        <div class="zzz-head">
-          <span class="app-id" style="display:flex;align-items:center;gap:12px;min-width:0"><img src="/assets/ausculta-icon-132.webp" width="44" height="44" alt="" style="border-radius:11px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)" loading="lazy"><h3>Ausculta</h3></span>
-          <span class="zzz-price"><span class="sk">Zadarmo</span></span>
-        </div>
-        <p class="sk">Vzdelávací atlas 53 učebnicových ukážok srdca, pľúc a brucha z otvorených databáz, s mapou miest auskultácie, prípadmi, kvízom, denným tréningom a návodom pre stetoskop. Appka nič nemeria a nie je zdravotnícka pomôcka. Na iPhone a iPade nepoužíva mikrofón, na Androide len na karte Počúvať. Je v slovenčine, angličtine, češtine a nemčine.</p>
-        
-        <p class="center" style="margin-top:14px">
-          <a class="btn" href="ausculta/"><span class="sk">Pozrieť Ausculta</span> →</a> <a class="btn" href="https://apps.apple.com/app/id6819630118" target="_blank" rel="noopener">App Store ↗</a>
-        </p>
-      </div>
-
-      <div class="card zzz" id="silent-companion">
-        <div class="zzz-head">
-          <span class="app-id" style="display:flex;align-items:center;gap:12px;min-width:0"><img src="/assets/silent-companion-icon-132.webp" width="44" height="44" alt="" style="border-radius:11px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)" loading="lazy"><h3 style="white-space:nowrap">Silent Companion</h3></span>
-          <span class="zzz-price"><span class="sk">Zadarmo</span></span>
-        </div>
-        <p class="sk">Živé titulky k reči ľudí okolo teba: v cudzine, u lekára aj na prednáške. Reč rozpoznáva priamo iPhone a zvuk ho neopúšťa, prekladá iPhone alebo DeepL. Zadarmo, archív a počúvanie pri zhasnutom displeji pridá jednorazový nákup Plus.</p>
-        <p class="center" style="margin-top:14px">
-          <a class="btn" href="/silent-companion/?lang=sk"><span class="sk">Pozrieť Silent Companion</span> →</a> <a class="btn" href="https://apps.apple.com/app/id6832844850" target="_blank" rel="noopener">App Store ↗</a>
-        </p>
-      </div>
-      </div>
-    </section>
-
-    <!-- ================= SÚKROMIE / PODPORA ================= -->
-    <section id="more">
-      <div class="cards two">
-        <a class="card link" href="privacy-policy/">
-          <h3 class="sk">Ochrana súkromia</h3>
-          <p class="sk">Čo appka zbiera (nič), ako funguje mikrofón pri nočnom sledovaní a ako zmažeš svoje údaje.</p>
-          
-          <span class="more"><span class="sk">Čítať →</span></span>
-        </a>
-        <a class="card link" href="support/">
-          <h3 class="sk">Podpora</h3>
-          <p class="sk">Časté otázky, riešenie problémov s nočným režimom a priamy kontakt na autora.</p>
-          
-          <span class="more"><span class="sk">Otvoriť →</span></span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ================= KONTAKT ================= -->
-    <section id="contact">
-      <h2 class="sk">Kontakt</h2>
-      
-      <p class="sk" style="margin:0">Ján Šikuta · <a class="mail" href="mailto:admin@breathune.eu">admin@breathune.eu</a><br>
-        <span class="muted">Autor aplikácie. Odpovedám osobne.</span></p>
-      
-      <blockquote class="quote">
-        <span class="sk">„Najväčšou zbraňou proti stresu je uvoľnené dýchanie.“</span>
-        
-        <cite>- Amit Ray</cite>
-      </blockquote>
-    </section>
-
+    </div>
   </div>
+</section>
+
+<section class="chapter" id="contact">
+  <div class="wrap">
+    <div class="author">
+      <span class="no">05</span>
+      <div>
+        <h2 class="sk">Kto za tým stojí</h2>
+        
+        <p class="strong sk">Breathune je appka pre vedené dýchanie od slovenského lekára MUDr. Jána Šikutu.</p>
+        
+        <p class="sk">Otázky, chyby aj nápady: <a href="mailto:admin@breathune.eu">admin@breathune.eu</a>. Odpovedám osobne.</p>
+        
+        <p class="small sk">Breathune je wellness appka, nie zdravotnícka pomôcka. Appka nezbiera osobné údaje a zvuk z mikrofónu sa nikdy neukladá.</p>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap">
+    <nav aria-label="Ďalšie stránky">
+      <a class="sk" href="/sikuta-method/">Šikutova metóda</a>
+      
+      <a class="sk" href="/breathing-for-sleep/">Dýchanie na spánok</a>
+      
+      <a class="sk" href="/coherent-breathing/">Koherentné dýchanie</a>
+      
+      <a class="sk" href="/changelog/">Čo je nové</a>
+      
+      <a class="sk" href="/support/">Podpora</a>
+      
+      <a class="sk" href="/privacy-policy/">Ochrana súkromia</a>
+      
+      <a class="sk" href="/press/">Pre médiá</a>
+      
+      <a class="sk" href="/ausculta/">Ausculta</a>
+      
+      <a class="sk" href="/silent-companion/?lang=sk">Silent Companion</a>
+      
+    </nav>
     <p class="sk">Breathune slúži na relaxáciu, všímavé dýchanie a wellness prevenciu chrápania. Nie je zdravotníckou pomôckou, nestanovuje diagnózu ani nelieči.</p>
     
-    <p class="fine"><span data-fz>©</span> <span id="y">2026</span> Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="privacy-policy/"><span class="sk">Súkromie</span></a> · <a href="support/"><span class="sk">Podpora</span></a> · <a href="/changelog/"><span class="sk">Čo je nové</span></a> · <a href="/press/"><span class="sk">Pre médiá</span></a> · <a href="/coherent-breathing/"><span class="sk">Koherentné dýchanie</span></a> · Apple, App Store, Apple Watch · Apple Inc. · Google Play · Google LLC</p>
+    <p class="fine"><span data-fz>©</span> <span id="y">2026</span> Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · Apple, App Store, Apple Watch · Apple Inc. · Google Play · Google LLC</p>
   </div>
 </footer>
 
-<script src="lang.js?v=20261222"></script>
+<script src="/lang.js?v=20261222"></script>
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 <script src="/site.js" defer></script>
 </body>

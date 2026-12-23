@@ -27,14 +27,14 @@
 <link rel="alternate" hreflang="pt-BR" href="https://breathune.eu/pt/">
 <link rel="alternate" hreflang="x-default" href="https://breathune.eu/en/">
 <!--HREFLANG:end-->
-<meta name="theme-color" content="#136375">
+<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#041818" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261002">
 <link rel="apple-touch-icon" href="/assets/icon.png?v=20261002">
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/newsreader.css">
-<link rel="stylesheet" href="/style.css?v=20261003b">
-<link rel="stylesheet" href="/glam.css?v=20261222">
-<link rel="stylesheet" href="/bundle.css?v=20261222">
+<link rel="preload" href="/assets/fonts/newsreader-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/novy.css?v=20261223">
+<script src="/novy.js?v=20261223"></script>
 <link rel="me" href="https://orcid.org/0000-0002-4690-0317">
 <script type="application/ld+json">
 {
@@ -269,491 +269,369 @@
 }
 </script>
 </head>
-<body class="home">
+<body>
 
-<header class="tall hero">
+<a class="skip en" href="#obsah">Skip to content</a>
+
+<div class="bar">
   <div class="wrap">
-    <!--LANGBAR:start-->
-<div class="langbar" role="group" aria-label="Language">
-  <a href="/?lang=sk" hreflang="sk" lang="sk" data-lang-link="sk" title="Slovenčina">SK</a>
-  <a href="/en/" aria-current="page" lang="en" title="English">EN</a>
-  <a href="/cs/" hreflang="cs" lang="cs" data-lang-link="cs" title="Čeština">CS</a>
-  <a href="/de/" hreflang="de" lang="de" data-lang-link="de" title="Deutsch">DE</a>
-  <a href="/fr/" hreflang="fr" lang="fr" data-lang-link="fr" title="Français">FR</a>
-  <a href="/it/" hreflang="it" lang="it" data-lang-link="it" title="Italiano">IT</a>
-  <a href="/pl/" hreflang="pl" lang="pl" data-lang-link="pl" title="Polski">PL</a>
-  <a href="/es/" hreflang="es" lang="es" data-lang-link="es" title="Español">ES</a>
-  <a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt" title="Português (Brasil)">PT</a>
-</div>
-<!--LANGBAR:end-->
-
-    <div class="hero-grid">
-      <img class="appicon" src="/assets/icon-320.webp" width="132" height="132" alt="Breathune">
-      <div>
-        <h1>Breathune</h1>
+    <a class="brand" href="#top"><img src="/assets/icon-138.webp" width="34" height="34" alt=""><span>Breathune</span></a>
+    <nav class="nav" aria-label="Chapters">
+      
+      <a class="en" href="#breathe">Breathing</a>
+      
+      <a class="en" href="#snore">Night</a>
+      <a href="#zzzentinel">Zzzentinel</a>
+      
+      <a class="en" href="#compare">Price</a>
+      
+      <a class="en" href="#contact">Author</a>
+    </nav>
+    <div class="tools">
+      <div class="mood" role="group" aria-label="Page look">
         
-        <p class="tagline en">Guided breathing the Šikuta way, and quieter nights</p>
+        <button class="en" type="button" data-set-mood="dawn" aria-pressed="false" aria-label="Morning: Dawn" title="Morning: Dawn"><span></span></button>
         
-        <p class="lede-hero en">The whole screen breathes with you. Breathe in like a wave, breathe out into calm. And at night, a guard that notices snoring and gives you a gentle tap on the wrist.</p>
+        <button class="en" type="button" data-set-mood="book" aria-pressed="false" aria-label="Daytime: Quiet book" title="Daytime: Quiet book"><span></span></button>
+        
+        <button class="en" type="button" data-set-mood="glass" aria-pressed="false" aria-label="Evening: Frosted glass" title="Evening: Frosted glass"><span></span></button>
       </div>
+      <!--LANGBAR:start-->
+      <details class="lang langbar">
+        
+        <summary class="en" aria-label="Language: English">EN <span>· language</span></summary>
+        <ul>
+          
+          <li class="en"><a href="/?lang=sk" hreflang="sk" lang="sk" data-lang-link="sk">Slovenčina</a></li>
+          
+          <li class="en"><a href="/en/" aria-current="page" lang="en">English</a></li>
+          <li><a href="/cs/" hreflang="cs" lang="cs" data-lang-link="cs">Čeština</a></li>
+          <li><a href="/de/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li>
+          <li><a href="/fr/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li>
+          <li><a href="/it/" hreflang="it" lang="it" data-lang-link="it">Italiano</a></li>
+          <li><a href="/pl/" hreflang="pl" lang="pl" data-lang-link="pl">Polski</a></li>
+          <li><a href="/es/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+          <li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt">Português (Brasil)</a></li>
+        </ul>
+      </details>
+      <!--LANGBAR:end-->
+      
+      <a class="btn small-btn en" href="#download">Download</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      
+      <p class="kicker en">Guided breathing · Šikuta Method</p>
+      <h1>Breathune</h1>
+      
+      <p class="statement en">Breathe in like a wave, breathe out into calm.</p>
+      
+      <p class="lede en">The whole screen breathes with you. And at night, a guard that notices snoring and gives you a gentle tap on the wrist through Apple Watch.</p>
+      <div class="cta">
+        
+        <a class="btn ios en" href="https://apps.apple.com/app/breathune/id6782549502" target="_blank" rel="noopener">Breathune on the App Store</a>
+        
+        <a class="btn gp en" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune" target="_blank" rel="noopener">Breathune on Google Play</a>
+      </div>
+      
+      <p class="price en"><strong>€69.99, one-time.</strong> No subscription, no ads, no sign-up. The watch app (Apple Watch, Wear OS) is included.</p>
+      
+      <p class="lite-link en">Want to try it first? <a href="#download">Lite Breathune costs nothing.</a></p>
     </div>
 
-    <div class="stores" id="download">
-      <a class="store" href="https://apps.apple.com/app/breathune/id6782549502" target="_blank" rel="noopener">
-        <svg class="store-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1.9-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
-        <span><small class="en">Download on the App Store</small><strong>Breathune</strong></span>
-      </a>
-      <a class="store" href="https://apps.apple.com/app/lite-breathune/id6786838686" target="_blank" rel="noopener">
-        <svg class="store-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1.9-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.6-3.9zM14 5.4c.7-.8 1.1-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
-        <span><small class="en">No cost on the App Store</small><strong>Lite Breathune</strong></span>
-      </a>
-      <a class="store" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune" target="_blank" rel="noopener">
-        <svg class="store-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M4 3.2v17.6c0 .5.5.8.9.5l9.3-8.8L4.9 2.7c-.4-.3-.9 0-.9.5zm11.4 8.1 2.6-2.5-11.6-6.6 9 9.1zm0 1.4-9 9.1 11.6-6.6-2.6-2.5zm3.9-2.3-3 1.7 3 1.7 1.9-1.1c.5-.3.5-1 0-1.3l-1.9-1z"/></svg>
-        <span><small class="en">Get it on Google Play</small><strong>Breathune</strong></span>
-      </a>
-      <a class="store" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune.lite" target="_blank" rel="noopener">
-        <svg class="store-glyph" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M4 3.2v17.6c0 .5.5.8.9.5l9.3-8.8L4.9 2.7c-.4-.3-.9 0-.9.5zm11.4 8.1 2.6-2.5-11.6-6.6 9 9.1zm0 1.4-9 9.1 11.6-6.6-2.6-2.5zm3.9-2.3-3 1.7 3 1.7 1.9-1.1c.5-.3.5-1 0-1.3l-1.9-1z"/></svg>
-        <span><small class="en">Get it on Google Play</small><strong>Lite Breathune</strong></span>
-      </a>
+    <div class="breath">
+      <div class="orb-stage" aria-hidden="true">
+        <span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <div class="orb"></div>
+        
+        <span class="phase p1 en">Inhale</span>
+        
+        <span class="phase p2 en">Hold</span>
+        
+        <span class="phase p3 en">Exhale</span>
+      </div>
+      
+      <p class="rhythm-caption en"><b>4 · 2 · 6</b>Šikuta Method. One breath takes twelve seconds, try it with the circle.</p>
     </div>
-    
-    <p class="store-note en">Pay once. No subscription, no ads, no sign-up. The watch app (Apple Watch, Wear OS) is part of the full version.</p>
   </div>
 </header>
 
-<nav>
+<div class="facts">
   <div class="wrap">
-    <a href="#look"><span class="en">A look inside</span></a>
-    <a href="#new"><span class="en">What’s new</span></a>
-    <a href="#breathe"><span class="en">How to breathe</span></a>
-    <a href="#programs"><span class="en">Programs</span></a>
-    <a href="#snore">Snore No More</a>
-    <a href="#compare"><span class="en">Lite vs Full</span></a>
-    <a href="#bundle">Bundle</a>
-    <a href="/en/breathing-for-sleep/"><span class="en">Breathing for sleep</span></a>
-    <a href="/support/"><span class="en">Support</span></a>
-    <a class="nav-cta" href="#download"><span class="en">Download</span></a>
+    <ul>
+      
+      <li class="en"><b>6 programs</b>plus your own rhythms</li>
+      
+      <li class="en"><b>9 languages</b>voice and text</li>
+      
+      <li class="en"><b>Phone and watch</b>iPhone, Android, Apple Watch, Wear OS</li>
+      
+      <li class="en"><b>No account</b>no ads, works offline</li>
+    </ul>
   </div>
-</nav>
+</div>
 
-<main>
+<main id="obsah">
+
+<section class="chapter" id="breathe">
   <div class="wrap">
+    <div class="chapter-head">
+      <span class="no">01</span>
+      
+      <h2 class="en">How you breathe</h2>
+      
+      <p class="en">Six guided programs, plus rhythms of your own that you can send to friends in a message.</p>
+    </div>
 
-    <!-- ================= AKO VYZERÁ (4.0) ================= -->
-    <section id="look">
-      
-      
-      
-      <h2 class="en">A look inside</h2>
-      <p class="lede en">The app follows the time of day: a soft dawn in the morning, a light page by day, calm colours in the evening. Prefer one look? Keep it for good.</p>
-      <div class="gallery en">
-        <figure><img src="/assets/app/en/01_vecer.webp?v=20261109" width="600" height="1304" alt="Breathune: Evening · Frosted glass" loading="lazy"><figcaption>Evening · Frosted glass</figcaption></figure>
-        <figure><img src="/assets/app/en/02_rano.webp?v=20261109" width="600" height="1304" alt="Breathune: Morning · Dawn" loading="lazy"><figcaption>Morning · Dawn</figcaption></figure>
-        <figure><img src="/assets/app/en/03_den.webp?v=20261109" width="600" height="1304" alt="Breathune: Daytime · Quiet book" loading="lazy"><figcaption>Daytime · Quiet book</figcaption></figure>
-        <figure><img src="/assets/app/en/04_pred_cvicenim.webp?v=20261109" width="600" height="1304" alt="Breathune: Before a session" loading="lazy"><figcaption>Before a session</figcaption></figure>
-        <figure><img src="/assets/app/en/05_snore_noc.webp?v=20261109" width="600" height="1304" alt="Breathune: Snore No More" loading="lazy"><figcaption>Snore No More</figcaption></figure>
-        <figure><img src="/assets/app/en/06_priebeh_noci.webp?v=20261109" width="600" height="1304" alt="Breathune: Night timeline" loading="lazy"><figcaption>Night timeline</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- ================= NOVINKY (5.0 a 5.1) ================= -->
-    <section id="new">
-      
-      <h2 class="en">What’s new: voice, heart rate and calm within reach</h2>
-      
-      <p class="lede en">Breathune can now guide you with a calm voice, show your heart rate from the watch, and start a session with a single tap or a sentence.</p>
-      <div class="cards">
-        <article class="card prog">
-          <span class="pat"><span class="en">9 languages</span></span>
-          <h3 class="en">Voice guide</h3>
+    <div class="indent">
+      <div class="rhythms" id="programs">
+        <div class="rhythm">
           
-          <p class="en">A calm female or male voice speaks cues like Breathe in, Hold and Breathe out during your session, with more detail at the start. It is optional: turn it on in Options or before a session. The recordings are built into the app and nothing is sent. The voice is created with AI. The watch has no voice.</p>
-          <span class="tier both"><span class="en">Lite &amp; Full</span></span>
-        </article>
-        <article class="card prog">
-          <span class="pat">Apple Watch · Wear OS</span>
-          <h3 class="en">Live heart rate and Calm start</h3>
+          <div class="en"><p class="nums">4 · 2 · 6</p><h3><a href="/en/sikuta-method/">Šikuta Method</a></h3><p>A deepening wave: each cycle slower and deeper than the last, ending with calm holds after the in-breath and the out-breath.</p></div>
+          <div class="track" style="width:63%"><i class="in" style="flex:4"></i><i class="hold" style="flex:2"></i><i class="out" style="flex:6"></i></div>
           
-          <p class="en">During a session with your watch you see your heart rate on the phone too, and the circle gently pulses with it. The Šikuta Method can wait until your heart rate settles for a moment (12 s at most); you can turn this off in Options. The watch measures the heart rate, the app only displays it.</p>
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">Apple Watch · Wear OS</span>
-          <h3 class="en">Calm now</h3>
-          
-          <p class="en">One minute of calm, even breathing (5 s in, 5 s out) right at the top of the list on your watch, also as a watch-face complication. On newer Apple Watch models you can also start it with a double tap of your fingers (Double Tap).</p>
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">iPhone</span>
-          <h3 class="en">Live Activity</h3>
-          
-          <p class="en">On the Lock Screen, in the Dynamic Island and in StandBy you see the program, the time left and the progress of the whole session, with an End button. The data stays on your phone.</p>
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">Android</span>
-          <h3 class="en">Notification during a session</h3>
-          
-          <p class="en">On the lock screen and in the notification shade you see the program, the current phase, the countdown and an End button. The notification is silent and nothing is sent.</p>
-          <span class="tier both"><span class="en">Lite &amp; Full</span></span>
-        </article>
-        <article class="card prog">
-          <span class="pat">iPhone · Android</span>
-          <h3 class="en">Siri and shortcuts</h3>
-          
-          <p class="en">On iPhone, say for example “Start Sikuta Method in Breathune” or pick a program in Shortcuts; on Android, touch and hold the app icon. The pre-session screen opens and you start when you are ready. In Lite it is the Šikuta Method.</p>
-          <span class="tier both"><span class="en">Lite &amp; Full</span></span>
-        </article>
-      </div>
-    </section>
-
-
-    <!-- ================= AKO DÝCHAŤ ================= -->
-    <section id="breathe">
-      
-      <h2 class="en">How to breathe the Šikuta way</h2>
-      
-      <p class="lede en">Nothing complicated. Two movements, one rhythm, a few minutes a day. The app guides you with visuals, sound, vibration and, if you like, a calm voice. All you do is breathe.</p>
-
-      <figure class="wave" aria-hidden="true">
-        <svg viewBox="0 0 720 200" width="100%" style="height:auto">
-          <defs>
-            <linearGradient id="wg" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="#33b8cc"/><stop offset="1" stop-color="#1a8599"/>
-            </linearGradient>
-            <radialGradient id="dot"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#33b8cc"/></radialGradient>
-          </defs>
-          <path id="wp" d="M20,150 C110,150 150,40 240,40 C330,40 350,150 460,150 C560,150 600,40 700,40"
-                fill="none" stroke="url(#wg)" stroke-width="5" stroke-linecap="round"/>
-          <text x="118" y="188" class="wave-lbl">↑</text>
-          
-          <text x="238" y="30" class="wave-lbl wave-in en">inhale</text>
-          <text x="350" y="188" class="wave-lbl">↓</text>
-          
-          <text x="455" y="188" class="wave-lbl wave-out en">exhale</text>
-          <circle r="9" fill="url(#dot)">
-            <animateMotion dur="9s" repeatCount="indefinite" calcMode="spline"
-              keyPoints="0;0.32;0.68;1" keyTimes="0;0.36;0.62;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1">
-              <mpath href="#wp"/>
-            </animateMotion>
-          </circle>
-        </svg>
-      </figure>
-
-      <div class="steps">
-        <div class="step">
-          <span class="num">1</span>
-          
-          <h3 class="en">Breathe in through your nose, like a wave</h3>
-          
-          <p class="en">First the belly gently rises, then the chest. Smoothly, without forcing it. Put a hand on your belly and feel it lift.</p>
+          <span class="tier both en">Lite &amp; Breathune</span>
         </div>
-        <div class="step">
-          <span class="num">2</span>
+        <div class="rhythm">
           
-          <h3 class="en">Breathe out through your mouth, longer and slower</h3>
-          
-          <p class="en">Let everything go. The out-breath is always longer than the in-breath and goes all the way out. That is where the calm comes in.</p>
+          <div class="en"><p class="nums">4 · 7 · 8</p><h3><a href="/en/4-7-8-breathing/">Relaxation 4-7-8</a></h3><p>To wind down and fall asleep more easily.</p></div>
+          <div class="track" style="width:100%"><i class="in" style="flex:4"></i><i class="hold" style="flex:7"></i><i class="out" style="flex:8"></i></div>
+          <span class="tier">Breathune</span>
         </div>
-        <div class="step">
-          <span class="num">3</span>
+        <div class="rhythm">
           
-          <h3 class="en">A deepening wave</h3>
-          
-          <p class="en">Each cycle you breathe a little slower and deeper. Don't rush. Let the wave carry you.</p>
+          <div class="en"><p class="nums">4 · 4 · 4 · 4</p><h3><a href="/en/box-breathing/">Focus</a></h3><p>An even rhythm for when you need to concentrate.</p></div>
+          <div class="track" style="width:84%"><i class="in" style="flex:4"></i><i class="hold" style="flex:4"></i><i class="out" style="flex:4"></i><i class="hold" style="flex:4"></i></div>
+          <span class="tier">Breathune</span>
         </div>
-        <div class="step">
-          <span class="num">4</span>
+        <div class="rhythm">
           
-          <h3 class="en">A calm finish</h3>
+          <div class="en"><p class="nums">5 · 5</p><h3><a href="/en/coherent-breathing/">Coherent 5-5</a></h3><p>No breath holds. Five seconds in, five seconds out.</p></div>
+          <div class="track" style="width:53%"><i class="in" style="flex:5"></i><i class="out" style="flex:5"></i></div>
+          <span class="tier">Breathune</span>
+        </div>
+        <div class="rhythm">
           
-          <p class="en">The session ends with a hold on full lungs, then on empty lungs. Hold for as long as feels comfortable, then breathe out slowly.</p>
+          <div class="en"><p class="nums">strong breaths · hold · inhale</p><h3>Power Breath</h3><p>A series of strong breaths, an empty-lungs hold, then a full-lungs hold.</p></div>
+          <div class="track" style="width:100%"><i class="in" style="flex:1"></i><i class="out" style="flex:1"></i><i class="in" style="flex:1"></i><i class="out" style="flex:1"></i><i class="in" style="flex:1"></i><i class="out" style="flex:1"></i><i class="in" style="flex:1"></i><i class="out" style="flex:1.6"></i><i class="hold" style="flex:8"></i><i class="in" style="flex:1.6"></i><i class="hold" style="flex:3"></i></div>
+          <span class="tier">Breathune</span>
+        </div>
+        <div class="rhythm">
+          
+          <div class="en"><p class="nums">2× inhale · exhale</p><h3>Cyclic Sighing</h3><p>Two breaths in through the nose, one long breath out through the mouth. A gentle five-minute daily practice.</p></div>
+          <div class="track" style="width:47%"><i class="in" style="flex:1.7"></i><i class="in" style="flex:1.3"></i><i class="out" style="flex:6"></i></div>
+          <span class="tier">Breathune</span>
         </div>
       </div>
+      
+      <p class="legend en"><span><i class="in"></i>inhale</span><span><i class="hold"></i>hold</span><span><i class="out"></i>exhale</span><span>The width of each bar matches the length of one breath; Power Breath is drawn schematically.</span></p>
 
-      <div class="note">
+      <div class="trio">
         
-        <p class="en"><strong>Normal sensations during holds.</strong> A gentle ringing in the ears, a shift in body warmth or tingling in the fingers are normal and harmless during longer holds. Just notice them and carry on. You can always take a breath sooner, and that's perfectly fine.</p>
+        <div class="en"><h3>Living themes</h3><p>A flower that unfolds with the inhale, misting and freezing glass, a summer evening, rainbow waves with a Zen finale.</p></div>
+        
+        <div class="en"><h3>Sounds from nature</h3><p>My own recordings: a storm over St. Raphaël, the ocean at dawn in the Maldives, wind in the trees at San Casciano, Prague at four in the morning.</p></div>
+        
+        <div class="en"><h3>Voice, sound and touch</h3><p>The breathing sound lasts exactly as long as each phase. A calm voice guides every breath, if you like. The vibration is modeled on a real recording.</p></div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <ul class="howapp">
+<section class="chapter" id="snore">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="no">02</span>
+      
+      <h2 class="en">A quieter night</h2>
+      
+      <p class="en">Snoring ruins sleep, both for the person snoring and for whoever lies next to them. Snore No More pairs myofunctional exercises, which some studies suggest may reduce snoring, with calm, guided breathing. Results vary from person to person.</p>
+    </div>
+
+    <div class="indent two">
+      <ul class="points">
         
-        <li class="en">Lay your phone or tablet flat, screen up. The display stays on during the session.</li>
+        <li class="en"><h3>8-week training</h3><p>You strengthen the tongue, palate and throat muscles that play a part in snoring. About 9 minutes a day, ending with nasal breathing.</p></li>
         
-        <li class="en">Tap anywhere to skip to the next phase; press and hold the center to extend a hold.</li>
+        <li class="en"><h3>Night Guard</h3><p>Recognizes snoring through the night, right on your phone. Audio is never recorded or sent anywhere; the app only notes the time, length and loudness.</p></li>
         
-        <li class="en">In silent mode, vibration alone guides you, on your phone and on your wrist.</li>
+        <li class="en"><h3>A gentle nudge through Apple Watch</h3><p>If snoring keeps going, Apple Watch gently taps your wrist. The idea is to get you to shift position, not to wake you.</p></li>
+        
+        <li class="en"><h3>Night breakdown and export</h3><p>See what went on in the room, hour by hour. You can send a summary as text or a table, to your doctor for example.</p></li>
       </ul>
-    </section>
 
-    <!-- ================= PROGRAMY ================= -->
-    <section id="programs">
-      
-      <h2 class="en">Breathing programs</h2>
-      
-      <p class="lede en">Six guided programs, plus rhythms of your own that you can send to friends in a message.</p>
-
-      <div class="cards">
-        <article class="card prog">
-          <span class="pat">4 · 2 · 6</span>
-          <h3 class="en"><a href="/en/sikuta-method/" style="color:inherit">Šikuta Method</a></h3>
-          
-          <p class="en">A deepening wave: each cycle slower and deeper than the last, ending with calm holds after the in-breath and the out-breath.</p>
-          <span class="tier both"><span class="en">Lite &amp; Full</span></span>
-        </article>
-        <article class="card prog">
-          <span class="pat">4 · 7 · 8</span>
-          <h3 class="en"><a href="/en/4-7-8-breathing/" style="color:inherit">Relaxation 4-7-8</a></h3>
-          
-          <p class="en">To wind down and fall asleep more easily.</p>
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">4 · 4 · 4 · 4</span>
-          <h3 class="en"><a href="/en/box-breathing/" style="color:inherit">Focus</a></h3>
-          
-          <p class="en">An even rhythm for when you need to concentrate.</p>
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">5 · 5</span>
-          <h3 class="en">Coherent 5-5</h3>
-          
-          <p class="en">No breath holds. Five seconds in, five seconds out.</p>
-          <p style="margin:-22px 0 30px;font-size:14px"><a class="more" href="/en/coherent-breathing/">Why six breaths a minute →</a></p>
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">⚡</span>
-          <h3 class="en">Power Breath</h3>
-          
-          <p class="en">A series of strong breaths, an empty-lungs hold, then a full-lungs hold.</p>
-          <span class="tier full">Full</span>
-        </article>
-        <article class="card prog">
-          <span class="pat">2× ↑ · ↓</span>
-          <h3 class="en">Cyclic Sighing</h3>
-          
-          <p class="en">Two breaths in through the nose, one long breath out through the mouth. A gentle five-minute daily practice, also examined in a 2023 Stanford study, where it came out best for participants' mood among the breathing exercises. A calm voice guides every breath.</p>
-          <span class="tier full">Full</span>
-        </article>
-      </div>
-
-      <div class="features">
-        <div><strong class="en">Living themes</strong><p class="en">A flower that unfolds with the inhale, misting and freezing glass, a summer evening, rainbow waves with a Zen finale.</p></div>
-        <div><strong class="en">Sounds from nature</strong><p class="en">Under your breathing you can play my own recordings: a storm over St. Raphaël, the ocean at dawn in the Maldives, wind in the trees at San Casciano, Prague at four in the morning, a spring morning, or a brook near Zuberec.</p></div>
-        <div><strong class="en">Sound and touch</strong><p class="en">The breathing sound lasts exactly as long as each phase, and the background plays underneath it. When the session ends, you can leave the background running. The vibration on the in-breath is modeled on a real recording.</p></div>
-        <div><strong>Apple Watch / Wear OS</strong><p class="en">The same programs on your wrist, with heart rate from the watch that you also see on the phone, and the one-minute Calm now, also as a watch-face complication. Watch and phone guide the session together in Combo mode. Wear OS is part of the Android version.</p></div>
-        <div><strong class="en">Progress and privacy</strong><p class="en">History, day streaks and mindful minutes in Apple Health or Health Connect. No account and no cloud: everything stays on your device.</p></div>
-      </div>
-    </section>
-
-    <!-- ================= SNORE NO MORE ================= -->
-    <section id="snore">
-      <h2>Snore No More</h2>
-      
-      <p class="lede en">Snoring ruins sleep, both for the person snoring and for whoever lies next to them. So I paired myofunctional exercises, which some studies suggest may reduce snoring, with what Breathune is best at: calm, guided breathing. Results vary from person to person.</p>
-
-      <div class="snore-grid">
-        <div class="snore-text">
-          <div class="feat">
-            <h3><span class="en">8-week training</span></h3>
-            
-            <p class="en">For eight weeks you strengthen the tongue, palate and throat muscles that play a part in snoring. About 9 minutes a day, ending with nasal breathing.</p>
-          </div>
-          <div class="feat">
-            <h3>Night Guard</h3>
-            
-            <p class="en">Recognizes snoring through the night, right on your phone. Audio is never recorded or sent anywhere. The app only notes when snoring started, how long it lasted and how loud it was. In the morning it also shows your breathing rate and, if you like, your sleep from the watch via Apple Health.</p>
-          </div>
-          <div class="feat">
-            <h3 class="en">A gentle nudge through Apple Watch</h3>
-            
-            <p class="en">If snoring keeps going, Apple Watch taps your wrist, a little firmer each time. The idea is to get you to shift position, not to wake you. In the morning you can see whether it worked.</p>
-          </div>
-          <div class="feat">
-            <h3 class="en">Night breakdown and export</h3>
-            
-            <p class="en">See what went on in the room, hour by hour: snoring, talking, coughing, music or TV, traffic, silence. You can send a summary as text or a CSV table, to your doctor for example.</p>
-          </div>
-          <div class="feat">
-            <h3 class="en">Evening factors</h3>
-            
-            <p class="en">Alcohol, a late dinner, a blocked nose? After a few nights, your own data will show what really makes your snoring worse.</p>
-          </div>
+      <figure class="night">
+        
+        <figcaption class="en">Illustrative example · night timeline</figcaption>
+        <div class="nudges"><i style="left:26%"></i><i style="left:41%"></i><i style="left:59%"></i></div>
+        <div class="strip">
+          <i class="q" style="left:9%;width:3%"></i><i class="m" style="left:21%;width:6%"></i><i style="left:38%;width:3.5%"></i>
+          <i class="m" style="left:55%;width:5%"></i><i class="q" style="left:72%;width:2%"></i><i class="q" style="left:86%;width:3%"></i>
         </div>
-        <div class="shots">
+        <div class="hours"><span>23:00</span><span>1:00</span><span>3:00</span><span>5:00</span><span>6:30</span></div>
+        <div class="stats">
           
+          <div class="en"><b>82</b><span>night score</span></div>
           
-          <img class="en" src="/assets/app/en/05_snore_noc.webp?v=20261109" width="300" height="652" alt="Breathune: Snore No More" loading="lazy">
-          <img class="en" src="/assets/app/en/06_priebeh_noci.webp?v=20261109" width="300" height="652" alt="Breathune: Night timeline" loading="lazy">
+          <div class="en"><b>38 min</b><span>snoring in total</span></div>
+          
+          <div class="en"><b>3</b><span>watch nudges</span></div>
+        </div>
+      </figure>
+    </div>
+    
+    <p class="note indent en">Snore No More is wellness prevention, not treatment. If you stop breathing at night or wake up gasping for air, please see a doctor.</p>
+  </div>
+</section>
+
+<section class="chapter" id="zzzentinel">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="no">03</span>
+      
+      <h2 class="en">Two apps, one night</h2>
+      
+      <p class="en">Breathune counts the night and never stores audio. Zzzentinel also records it, so you can listen back in the morning. If you have both on your iPhone, they work together.</p>
+    </div>
+
+    <div class="indent">
+      <div class="flow">
+        
+        <div class="en"><p class="when">Evening</p><h3>Breathing hands over the night</h3><p>After your evening breathing in Breathune, Zzzentinel can open. You confirm recording there with a single tap.</p></div>
+        
+        <div class="en"><p class="when">Night</p><h3>Only one has the microphone</h3><p>The apps know about each other. When one is tracking the night, the other lets you know, so they don’t take the microphone from each other.</p></div>
+        
+        <div class="en"><p class="when">Morning</p><h3>One history</h3><p>In the morning you find the night from Zzzentinel in Breathune, with its score and findings. One tap and you listen to it in Zzzentinel.</p></div>
+      </div>
+
+      <div class="pair">
+        <div class="apps">
+          
+          <div class="app en"><img src="/assets/icon-138.webp" width="56" height="56" alt="" loading="lazy"><div><h3>Breathune</h3><p>Guided breathing with the Šikuta Method, the Snore No More training and a night score. Breathing guidance on Apple Watch too.</p></div></div>
+          
+          <div class="app en"><img src="/assets/zzzentinel-icon-132.webp" width="56" height="56" alt="" loading="lazy"><div><h3>Zzzentinel</h3><p>Listens through the night and sorts snoring, sleep talking and coughing. In the morning, a clear timeline with episodes to play back. <a href="https://dzanino.github.io/Zzzentinel/" target="_blank" rel="noopener">See Zzzentinel</a></p></div></div>
+          
+          <p class="small muted en">On the phone the two apps share only short night summaries, never audio or speech. No account, no ads. Both are meant for relaxation and wellness and are not medical devices.</p>
+        </div>
+
+        <div class="bundle" id="bundle">
+          
+          <p class="label en">Both apps together</p>
+          
+          <p class="sum en">€69.99</p>
+          
+          <p class="en">Save €29.99 compared with the regular prices. Separately, Breathune is €69.99 and Zzzentinel €29.99.</p>
+          
+          <a class="btn en" href="https://apps.apple.com/app-bundle/id6824159791" target="_blank" rel="noopener">Bundle on the App Store</a>
+          
+          <p class="small en">App Store only (iPhone and Apple Watch). If you already own one of the apps, the App Store counts what you have paid. Prices for Slovakia, they may vary elsewhere.</p>
         </div>
       </div>
-      
-      <p class="disclaimer en">Snore No More is wellness prevention, not treatment. If you stop breathing at night or wake up gasping for air, please see a doctor.</p>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- ================= LITE vs FULL ================= -->
-    <section id="compare">
+<section class="chapter" id="compare">
+  <div class="wrap">
+    <div class="chapter-head">
+      <span class="no">04</span>
       
-      <h2 class="en">Lite or Full?</h2>
+      <h2 class="en">Lite or Breathune</h2>
       
-      <p class="lede en">Lite costs nothing and will never show ads. It lets you try the method and the training. Full unlocks everything for a single payment.</p>
+      <p class="en">Lite Breathune costs nothing and will never show ads. It lets you try the method and the training. Breathune unlocks everything for a single payment.</p>
+    </div>
 
-      <div class="tablewrap">
+    <div class="indent">
       <table class="cmp">
-        <thead><tr><th></th><th>Lite</th><th>Full</th></tr></thead>
+        <thead>
+          
+          <tr class="en"><th scope="col"><span class="muted small">What you get</span></th><th scope="col">Lite Breathune<small>no cost</small></th><th scope="col">Breathune<small>€69.99 one-time</small></th></tr>
+        </thead>
         <tbody>
-          <tr><td><span class="en">Šikuta Method</span></td><td>✓</td><td>✓</td></tr>
-          <tr><td><span class="en">5 more programs</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="en">Custom programs + Breath Share</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="en">Voice guide</span></td><td>✓</td><td>✓</td></tr>
-          <tr><td><span class="en">Themes</span></td><td>2</td><td><span class="en">6 + Rainbow Waves</span></td></tr>
-          <tr><td><span class="en">Daily anti-snoring training</span></td><td><span class="en">2 exercises a day (iPhone)</span></td><td><span class="en">full program</span></td></tr>
-          <tr><td>Night Guard</td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="en">Night breakdown and export</span></td><td>-</td><td>✓</td></tr>
-          <tr><td>Apple Watch / Wear OS</td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="en">Live heart rate and Calm start</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="en">Calm now on the watch</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="en">Widget (iPhone)</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="en">Live Activity (iPhone)</span></td><td>-</td><td>✓</td></tr>
-          <tr><td><span class="en">Session notification (Android)</span></td><td>✓</td><td>✓</td></tr>
-          <tr><td><span class="en">Siri and shortcuts</span></td><td><span class="en">Šikuta Method</span></td><td>✓</td></tr>
-          <tr><td><span class="en">History</span></td><td><span class="en">7 days</span></td><td><span class="en">unlimited</span></td></tr>
-          <tr><td><span class="en">Ads · account · cloud</span></td><td><span class="en">none</span></td><td><span class="en">none</span></td></tr>
-          <tr><td><span class="en">Price</span></td><td><span class="en">no cost</span></td><td><span class="en">one-time</span></td></tr>
+          
+          <tr class="en"><th scope="row">Šikuta Method and voice guide</th><td class="yes">yes</td><td class="yes">yes</td></tr>
+          
+          <tr class="en"><th scope="row">5 more programs and custom rhythms</th><td>no</td><td class="yes">yes</td></tr>
+          
+          <tr class="en"><th scope="row">Themes</th><td>2</td><td class="yes">6 and Rainbow Waves</td></tr>
+          
+          <tr class="en"><th scope="row">Anti-snoring training</th><td>2 exercises a day (iPhone)</td><td class="yes">full program</td></tr>
+          
+          <tr class="en"><th scope="row">Night Guard, night breakdown and export</th><td>no</td><td class="yes">yes</td></tr>
+          
+          <tr class="en"><th scope="row">Apple Watch and Wear OS</th><td>no</td><td class="yes">yes</td></tr>
+          
+          <tr class="en"><th scope="row">History</th><td>7 days</td><td class="yes">unlimited</td></tr>
+          
+          <tr class="en"><th scope="row">Ads, account, cloud</th><td>none</td><td>none</td></tr>
         </tbody>
       </table>
+
+      <div class="get" id="download">
+        
+        <a class="store main en" href="https://apps.apple.com/app/breathune/id6782549502" target="_blank" rel="noopener"><small>App Store · iPhone, iPad, Apple Watch</small><strong>Breathune</strong><em>€69.99 one-time</em></a>
+        
+        <a class="store main en" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune" target="_blank" rel="noopener"><small>Google Play · Android, Wear OS</small><strong>Breathune</strong><em>one payment, no subscription</em></a>
+        
+        <a class="store en" href="https://apps.apple.com/app/lite-breathune/id6786838686" target="_blank" rel="noopener"><small>App Store</small><strong>Lite Breathune</strong><em>no cost</em></a>
+        
+        <a class="store en" href="https://play.google.com/store/apps/details?id=sk.sikuta.breathune.lite" target="_blank" rel="noopener"><small>Google Play</small><strong>Lite Breathune</strong><em>no cost</em></a>
       </div>
-      <p class="center"><a class="btn" href="#download"><span class="en">Download</span> ↑</a></p>
-    </section>
-
-    <!-- ================= BUNDLE (zverejniť až po schválení bundlu v App Store) ================= -->
-    <section id="bundle">
       
-      <h2 class="en">Breathune + Zzzentinel in one bundle</h2>
-      
-      <p class="lede en">Breathe calmer by day, see your night more clearly. Both of my apps in one App Store bundle.</p>
-
-      <a class="bundle-banner" href="https://apps.apple.com/app-bundle/id6824159791" target="_blank" rel="noopener">
-        
-        <picture class="en"><source media="(max-width:700px)" srcset="/assets/bundle/bz_bezne_stvorec_en.webp?v=20261109"><img src="/assets/bundle/bz_bezne_web_en.webp?v=20261109" width="1600" height="600" loading="lazy" alt="Breathune and Zzzentinel app icons, App Store bundle for €69.99, save €29.99 compared with buying separately"></picture>
-      </a>
-
-      <div class="card bundle-card">
-        <div class="bundle-head">
-          <div class="bundle-icons"><img src="/assets/bundle/breathune-228.webp" width="76" height="76" alt="Breathune" loading="lazy"><img src="/assets/bundle/zzzentinel-228.webp" width="76" height="76" alt="Zzzentinel" loading="lazy"></div>
-          <div class="bundle-price">
-            <span class="bp-lbl en">Both apps</span>
-            <b class="en">€69.99</b>
-            
-            <span class="bp-save en">save €29.99 compared with the regular prices of both apps</span>
-          </div>
-        </div>
-        
-        <p class="bundle-sep en">Separately, Breathune is €69.99 and Zzzentinel €29.99. So you get Zzzentinel included for the price of Breathune alone.</p>
-        
-        <ul class="bundle-list en">
-          <li><b>Breathune:</b> guided breathing with the Šikuta method, 4-7-8, box, coherent 5-5 and your own programs. The Snore No More training can help reduce snoring. Breathing guidance on Apple Watch too.</li>
-          <li><b>Zzzentinel:</b> listens through the night and sorts snoring, sleep talking and coughing. A morning report with a night map and episodes to play back. Optional Guard Extra Plus siren.</li>
-          <li><b>Together:</b> nights recorded by Zzzentinel appear in the Breathune statistics. No account, no ads; on the phone the two apps share only short summaries, never audio or speech.</li>
-        </ul>
-        <p class="center" style="margin-top:18px"><a class="btn" href="https://apps.apple.com/app-bundle/id6824159791" target="_blank" rel="noopener"><span class="en">Bundle on the App Store</span> ↗</a></p>
-        
-        <p class="muted en">The bundle is available on the App Store only (iPhone and Apple Watch). If you already own one of the apps, the App Store counts what you have paid. Prices on the Slovak App Store, they may vary by country. Both apps are meant for relaxation and wellness and are not medical devices.</p>
-      </div>
-    </section>
-
-    <!-- ================= ZZZENTINEL ================= -->
-    <section id="zzzentinel">
-      
-      <h2 class="en">My other apps</h2>
-      
-      <p class="lede en">Breathune helps you breathe calmly. For everything that happens in the room <em>all night long</em>, not just snoring, I made a separate app.</p>
-
-      <div class="card zzz">
-        <div class="zzz-head">
-          <span class="app-id" style="display:flex;align-items:center;gap:12px;min-width:0"><img src="/assets/zzzentinel-icon-132.webp" width="44" height="44" alt="" style="border-radius:11px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)" loading="lazy"><h3>Zzzentinel</h3></span>
-          <span class="zzz-price"><span class="en">€29.99</span></span>
-        </div>
-        
-        <p class="en">A private snore and sleep sound recorder for iPhone. Right on the phone it recognizes and logs sounds it classifies as snoring, sleep talking or coughing. When it hears something it can't identify, it says so. In the morning you get a clear timeline instead of guesswork. An optional Guard Extra Plus mode also deters curious hands, though it is not theft protection. Recordings and analyses are made and kept on the iPhone, and the developer receives nothing. Not a medical device.</p>
-        
-        <p class="muted en">A separate paid app from the same author, a one-time purchase with no subscription. If you have both on your iPhone, nights recorded in Zzzentinel also show up in Breathune's statistics. The two apps share only short night summaries on your phone, never audio or speech. iPhone and Apple Watch (the watch controls the phone's guard).</p>
-        <p class="center" style="margin-top:14px">
-          <a class="btn" href="https://dzanino.github.io/Zzzentinel/" target="_blank" rel="noopener"><span class="en">See Zzzentinel</span> ↗</a>
-        </p>
-      </div>
-
-      
-      <p class="lede apps-more en">Two more apps for iPhone: one teaches you to listen to the heart and lungs, the other helps you understand the people around you.</p>
-      <div class="apps">
-      <div class="card zzz" id="ausculta">
-        <div class="zzz-head">
-          <span class="app-id" style="display:flex;align-items:center;gap:12px;min-width:0"><img src="/assets/ausculta-icon-132.webp" width="44" height="44" alt="" style="border-radius:11px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)" loading="lazy"><h3>Ausculta</h3></span>
-          <span class="zzz-price"><span class="en">Free</span></span>
-        </div>
-        
-        <p class="en">An educational atlas of 53 textbook heart, lung and bowel sounds from open databases, with a map of the auscultation sites, cases, a quiz, daily practice and a stethoscope guide. The app measures nothing and is not a medical device. On iPhone and iPad it does not use the microphone, on Android only in the Listen tab. It is in Slovak, English, Czech and German.</p>
-        <p class="center" style="margin-top:14px">
-          <a class="btn" href="/en/ausculta/"><span class="en">See Ausculta</span> →</a> <a class="btn" href="https://apps.apple.com/app/id6819630118" target="_blank" rel="noopener">App Store ↗</a>
-        </p>
-      </div>
-
-      <div class="card zzz" id="silent-companion">
-        <div class="zzz-head">
-          <span class="app-id" style="display:flex;align-items:center;gap:12px;min-width:0"><img src="/assets/silent-companion-icon-132.webp" width="44" height="44" alt="" style="border-radius:11px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.35)" loading="lazy"><h3 style="white-space:nowrap">Silent Companion</h3></span>
-          <span class="zzz-price"><span class="en">Free</span></span>
-        </div>
-        <p class="en">Live subtitles for the people talking around you: abroad, at the doctor’s or in a lecture. Speech is recognised right on the iPhone and the audio never leaves it; the iPhone or DeepL translates. Free; the archive and listening with the screen off come with the one-time Plus purchase.</p>
-        <p class="center" style="margin-top:14px">
-          <a class="btn" href="/silent-companion/?lang=en"><span class="en">See Silent Companion</span> →</a> <a class="btn" href="https://apps.apple.com/app/id6832844850" target="_blank" rel="noopener">App Store ↗</a>
-        </p>
-      </div>
-      </div>
-    </section>
-
-    <!-- ================= SÚKROMIE / PODPORA ================= -->
-    <section id="more">
-      <div class="cards two">
-        <a class="card link" href="/privacy-policy/">
-          <h3 class="en">Privacy policy</h3>
-          
-          <p class="en">What the app collects (nothing), how the microphone works during night tracking and how to delete your data.</p>
-          <span class="more"><span class="en">Read →</span></span>
-        </a>
-        <a class="card link" href="/support/">
-          <h3 class="en">Support</h3>
-          
-          <p class="en">FAQ, troubleshooting for night mode and a direct line to the author.</p>
-          <span class="more"><span class="en">Open →</span></span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ================= KONTAKT ================= -->
-    <section id="contact">
-      
-      <h2 class="en">Contact</h2>
-      
-      <p class="en" style="margin:0">Ján Šikuta · <a class="mail" href="mailto:admin@breathune.eu">admin@breathune.eu</a><br>
-        <span class="muted">Author of the app. I reply personally.</span></p>
-      <blockquote class="quote">
-        
-        <span class="en">“The greatest weapon against stress is relaxed breathing.”</span>
-        <cite>- Amit Ray</cite>
-      </blockquote>
-    </section>
-
+      <p class="price-note en">Prices for Slovakia, they may vary elsewhere.</p>
+    </div>
   </div>
+</section>
+
+<section class="chapter" id="contact">
+  <div class="wrap">
+    <div class="author">
+      <span class="no">05</span>
+      <div>
+        
+        <h2 class="en">Who is behind it</h2>
+        
+        <p class="strong en">Breathune is a guided breathing app by the Slovak physician Ján Šikuta, MUDr.</p>
+        
+        <p class="en">Questions, bugs and ideas: <a href="mailto:admin@breathune.eu">admin@breathune.eu</a>. I reply personally.</p>
+        
+        <p class="small en">Breathune is a wellness app, not a medical device. The app collects no personal data and audio from the microphone is never stored.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap">
+    <nav aria-label="More pages">
+      
+      <a class="en" href="/en/sikuta-method/">Šikuta Method</a>
+      
+      <a class="en" href="/en/breathing-for-sleep/">Breathing for sleep</a>
+      
+      <a class="en" href="/en/coherent-breathing/">Coherent breathing</a>
+      
+      <a class="en" href="/en/changelog/">What’s new</a>
+      
+      <a class="en" href="/support/">Support</a>
+      
+      <a class="en" href="/privacy-policy/">Privacy policy</a>
+      
+      <a class="en" href="/en/press/">Press</a>
+      
+      <a class="en" href="/en/ausculta/">Ausculta</a>
+      
+      <a class="en" href="/silent-companion/?lang=en">Silent Companion</a>
+    </nav>
     
     <p class="en">Breathune is for relaxation, mindful breathing and wellness snoring prevention. It is not a medical device and does not diagnose or treat any condition.</p>
-    <p class="fine"><span data-fz>©</span> <span id="y">2026</span> Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="/privacy-policy/"><span class="en">Privacy</span></a> · <a href="/support/"><span class="en">Support</span></a> · <a href="/en/changelog/"><span class="en">What's new</span></a> · <a href="/en/press/"><span class="en">Press</span></a> · <a href="/en/coherent-breathing/"><span class="en">Coherent breathing</span></a> · Apple, App Store, Apple Watch · Apple Inc. · Google Play · Google LLC</p>
+    <p class="fine"><span data-fz>©</span> <span id="y">2026</span> Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · Apple, App Store, Apple Watch · Apple Inc. · Google Play · Google LLC</p>
   </div>
 </footer>
 
