@@ -6,10 +6,13 @@
 <title>Silent Companion: titulky k reči okolo teba</title>
 <meta name="description" content="Titulky k reči ľudí okolo teba v iPhone, predvolene po slovensky. Návod, preklad a podpora. Live subtitles for iPhone: guide and support.">
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/newsreader.css">
-<link rel="stylesheet" href="/style.css?v=20261003b">
-<link rel="stylesheet" href="/glam.css?v=20261222">
-<link rel="stylesheet" href="sc.css?v=20261222b">
+<link rel="preload" href="/assets/fonts/newsreader-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#041818" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/novy.css?v=20261223b">
+<link rel="stylesheet" href="/podstranky.css?v=20261223b">
+<script src="/novy.js?v=20261223b"></script>
+<link rel="stylesheet" href="sc.css?v=20261223b">
 <link rel="canonical" href="https://breathune.eu/silent-companion/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Silent Companion: titulky k reči okolo teba / Subtitles for the speech around you">
@@ -27,11 +30,6 @@
 <link rel="alternate" hreflang="x-default" href="https://breathune.eu/silent-companion/">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261002">
 <link rel="apple-touch-icon" href="/assets/silent-companion-icon.png">
-<style>
-  .brand picture{display:flex;flex:none}
-  main ol{padding-left:22px}
-  main ol li{margin:6px 0}
-</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Silent Companion","operatingSystem":"iOS 26 or later","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Silent Companion Plus","price":"7.99","priceCurrency":"EUR"}],"inLanguage":["sk","cs","en","de","pl","hu","fr","uk","zh-Hans","th","vi"],"description":"Silent Companion pre iPhone počúva ľudí okolo teba a ukazuje ich reč ako titulky, predvolene po slovensky (alebo v jednom z 34 jazykov) a vie ich aj prečítať nahlas. Reč rozpoznáva priamo iPhone. Prekladá prekladač iPhonu alebo voliteľný prekladač Google priamo v telefóne, alebo sa text dokončenej vety pošle službe DeepL či Microsoft Translator pod vlastným kľúčom používateľa. Od verzie 2.7 vie reč aj len prepísať, bez prekladu, pre ľudí, ktorí zle počujú. Záznam sa uloží len na želanie používateľa, do iPhonu. Archív, počúvanie pri zhasnutom displeji a Plán miestnosti pridá jednorazový nákup Silent Companion Plus.","downloadUrl":"https://apps.apple.com/app/id6832844850","image":"https://breathune.eu/assets/silent-companion-icon.png","author":{"@type":"Person","name":"Ján Šikuta","sameAs":"https://orcid.org/0000-0002-4690-0317"},"url":"https://breathune.eu/silent-companion/"}
 </script>
@@ -39,16 +37,33 @@
 </head>
 <body class="sc">
 
-<header class="hero sc-hero">
-  <div class="wide">
-    <div class="sc-top">
-      <a class="back" href="/">← Breathune</a>
-      <a class="top-guide" href="guide/"><span class="sk">Návod a pomoc</span><span class="en">Guide and help</span></a>
-      <div class="langbar" role="group" aria-label="Language">
-        <button type="button" data-set="sk" aria-pressed="true" title="Slovenčina">SK</button>
-        <button type="button" data-set="en" aria-pressed="false" title="English">EN</button>
+<a class="skip" href="#obsah"><span class="sk">Preskočiť na obsah</span><span class="en">Skip to content</span></a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-138.webp" width="34" height="34" alt="Breathune"><span>Breathune</span></a>
+    <div class="tools">
+      <div class="mood" role="group" aria-label="Vzhľad stránky / Page look">
+        <button type="button" data-set-mood="dawn" aria-pressed="false" aria-label="Ráno: Úsvit / Morning: Dawn" title="Ráno: Úsvit / Morning: Dawn"><span></span></button>
+        <button type="button" data-set-mood="book" aria-pressed="false" aria-label="Deň: Tichá kniha / Daytime: Quiet book" title="Deň: Tichá kniha / Daytime: Quiet book"><span></span></button>
+        <button type="button" data-set-mood="glass" aria-pressed="false" aria-label="Večer: Matné sklo / Evening: Frosted glass" title="Večer: Matné sklo / Evening: Frosted glass"><span></span></button>
       </div>
+      <!--LANGBAR:start-->
+      <details class="lang langbar">
+        <summary aria-label="Jazyk / Language"><b class="sk">SK</b><b class="en">EN</b> <span>· jazyk / language</span></summary>
+        <ul>
+          <li><button type="button" data-set="sk" aria-pressed="true">Slovenčina</button></li>
+          <li><button type="button" data-set="en" aria-pressed="false">English</button></li>
+        </ul>
+      </details>
+      <!--LANGBAR:end-->
+      <a class="btn small-btn" href="https://apps.apple.com/app/id6832844850" target="_blank" rel="noopener"><span class="sk">Stiahnuť</span><span class="en">Download</span></a>
     </div>
+  </div>
+</div>
+
+<header class="sc-hero">
+  <div class="wide">
 
     <div class="hero-grid">
       <div>
@@ -125,7 +140,7 @@
   </div>
 </header>
 
-<nav>
+<nav class="chapters">
   <div class="wrap">
     <a href="#uses"><span class="sk">Na čo je</span><span class="en">What it’s for</span></a>
     <a href="#how"><span class="sk">Ako to funguje</span><span class="en">How it works</span></a>
@@ -137,12 +152,11 @@
   </div>
 </nav>
 
-<div class="wide">
+<div class="wide" id="obsah">
 
 <section class="band story" id="story">
   <div class="story-in">
     <div>
-      <p class="eyebrow"><span class="sk">Prečo vznikla</span><span class="en">Why it exists</span></p>
       <h2><span class="sk">Aby sa ľudia nielen dorozumeli, ale aj porozumeli.</span><span class="en">So that people don’t just get by, but truly understand each other.</span></h2>
     </div>
     <div class="story-text">
@@ -157,7 +171,6 @@
 
 <section class="band" id="uses">
   <div class="band-head">
-    <p class="eyebrow"><span class="sk">Na čo je</span><span class="en">What it’s for</span></p>
     <h2><span class="sk">Keď nerozumieš, nemusíš len prikyvovať.</span><span class="en">When you don’t understand, you don’t have to just nod.</span></h2>
   </div>
   <div class="uses">
@@ -171,7 +184,6 @@
 
 <section class="band" id="how">
   <div class="band-head">
-    <p class="eyebrow"><span class="sk">Ako to funguje</span><span class="en">How it works</span></p>
     <h2><span class="sk">Tri kroky, jedno ťuknutie.</span><span class="en">Three steps, one tap.</span></h2>
   </div>
   <div class="steps">
@@ -189,7 +201,6 @@
 <section class="band" id="conversation">
   <div class="talk">
     <div>
-      <p class="eyebrow"><span class="sk">Konverzácia dvoch ľudí</span><span class="en">Two-person conversation</span></p>
       <h2><span class="sk">Tlmočník na stole medzi vami.</span><span class="en">An interpreter on the table between you.</span></h2>
       <p class="sk">Polož telefón medzi vás a ťukni na <em>Konverzácia dvoch ľudí</em>. Kto hovorí, ťukne na svoje tlačidlo. Appka jeho vetu preloží tomu druhému, ukáže ju ako bublinu a prečíta nahlas v jeho jazyku. Celý rozhovor si potom môžeš uložiť. Keď sa preklad vety nepodarí, je pri nej tlačidlo <em>Skúsiť znova</em> (od verzie 2.8).</p>
       <p class="en">Put the phone between you and tap <em>Two-person conversation</em>. Whoever speaks taps their button. The app translates the sentence for the other person, shows it as a bubble and reads it aloud in their language. Afterwards you can save the whole conversation. When a sentence fails to translate, there is a <em>Try again</em> button next to it (from version 2.8).</p>
@@ -208,7 +219,6 @@
 
 <section class="band" id="mikrofon">
   <div class="band-head">
-    <p class="eyebrow"><span class="sk">Mikrofón a vzdialenosť</span><span class="en">Microphone and distance</span></p>
     <h2><span class="sk">Keď hovorí niekto ďalej od telefónu.</span><span class="en">When someone speaks further from the phone.</span></h2>
     <p class="sk">iPhone má tri mikrofóny. Appka vie vybrať, ktorý z nich počúva, a jemne upraviť zvuk. Nevie však mieriť na ľubovoľné miesto v miestnosti a hlas z televízora, ktorý je tiež reč, žiadny filter neoddelí. Takto dostaneš z iPhonu najviac.</p>
     <p class="en">The iPhone has three microphones. The app can choose which one listens and gently clean up the sound. It cannot aim at any spot in the room, though, and no filter can separate a voice from a TV, because that is speech too. This is how to get the most out of the iPhone.</p>
@@ -252,7 +262,6 @@
 
 <section class="band" id="plus">
   <div class="band-head">
-    <p class="eyebrow">Silent Companion Plus</p>
     <h2><span class="sk">Zadarmo na každý deň. Plus na to, čo si chceš pamätať.</span><span class="en">Free for every day. Plus for what you want to keep.</span></h2>
     <p class="sk">Titulky, preklad, čítanie nahlas aj rozhovor dvoch ľudí sú zadarmo a bez obmedzení. Kto appku používa často, dokúpi si jednorazovo Plus. Žiadne predplatné.</p>
     <p class="en">Subtitles, translation, reading aloud and the two-person conversation are free, with no limits. If you use the app often, buy Plus once. No subscription.</p>
@@ -332,7 +341,6 @@
 
 <section class="band" id="privacy">
   <div class="band-head">
-    <p class="eyebrow"><span class="sk">Súkromie</span><span class="en">Privacy</span></p>
     <h2><span class="sk">Tvoj rozhovor patrí tebe.</span><span class="en">Your conversation is yours.</span></h2>
   </div>
   <div class="trust">

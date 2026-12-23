@@ -29,17 +29,15 @@
 <meta name="twitter:image" content="https://breathune.eu/img/og/ausculta.png">
 <meta property="og:url" content="https://breathune.eu/en/ausculta/">
 <meta property="og:locale" content="en_US">
-<meta name="theme-color" content="#136375">
 <link rel="icon" type="image/png" href="../../assets/favicon.png?v=20261002">
 <link rel="apple-touch-icon" href="../../assets/ausculta-icon.png">
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/newsreader.css">
-<link rel="stylesheet" href="../../style.css?v=20261003b">
-<link rel="stylesheet" href="/glam.css?v=20261222">
-<style>
-  .crumbs{font-size:13px;color:var(--muted);margin:14px 0 0}
-  .crumbs a{color:var(--teal)}
-</style>
+<link rel="preload" href="/assets/fonts/newsreader-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#041818" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/novy.css?v=20261223b">
+<link rel="stylesheet" href="/podstranky.css?v=20261223b">
+<script src="/novy.js?v=20261223b"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Ausculta","applicationCategory":"EducationalApplication","operatingSystem":"iOS","softwareVersion":"2.5","description":"Ausculta is an educational iPhone app: 53 textbook heart, lung and bowel sound examples from open databases, a map of the auscultation sites, cases, a quiz, daily practice and a stethoscope guide. On iPhone and iPad it does not use the microphone, on Android only in the Listen tab. It is not a medical device.","author":{"@type":"Person","name":"Ján Šikuta","sameAs":"https://orcid.org/0000-0002-4690-0317"},"url":"https://breathune.eu/en/ausculta/"}
 </script>
@@ -50,32 +48,58 @@
 </head>
 <body>
 
-<header>
-  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-    <div style="flex:1;min-width:220px">
-      <a class="back" href="/en/">← Breathune</a>
-      <div class="brand">
-        <img class="mark" src="/assets/ausculta-icon-138.webp" width="46" height="46" alt="">
-        <div>
-          <h1>Ausculta<span class="zzz-price" style="display:inline-block;margin-left:10px;vertical-align:middle;font:800 13px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.3px">Free</span></h1>
-          <p>Auscultation atlas: learn to listen to heart, lung and bowel sounds</p>
-        </div>
+<a class="skip" href="#obsah">Skip to content</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="/en/"><img src="/assets/icon-138.webp" width="34" height="34" alt="Breathune"><span>Breathune</span></a>
+    <div class="tools">
+      <div class="mood" role="group" aria-label="Page look">
+        <button type="button" data-set-mood="dawn" aria-pressed="false" aria-label="Morning: Dawn" title="Morning: Dawn"><span></span></button>
+        <button type="button" data-set-mood="book" aria-pressed="false" aria-label="Daytime: Quiet book" title="Daytime: Quiet book"><span></span></button>
+        <button type="button" data-set-mood="glass" aria-pressed="false" aria-label="Evening: Frosted glass" title="Evening: Frosted glass"><span></span></button>
       </div>
+      <!--LANGBAR:start-->
+      <details class="lang langbar">
+        <summary aria-label="Language: English">EN <span>· language</span></summary>
+        <ul>
+          <li><a href="/ausculta/" lang="sk" hreflang="sk">Slovenčina</a></li>
+          <li><a href="/en/ausculta/" aria-current="page" lang="en" hreflang="en">English</a></li>
+          <li><a href="/cs/ausculta/" lang="cs" hreflang="cs">Čeština</a></li>
+          <li><a href="/de/ausculta/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="/fr/ausculta/" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="/it/ausculta/" lang="it" hreflang="it">Italiano</a></li>
+          <li><a href="/pl/ausculta/" lang="pl" hreflang="pl">Polski</a></li>
+          <li><a href="/es/ausculta/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/pt/ausculta/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+        </ul>
+      </details>
+      <!--LANGBAR:end-->
+      <a class="btn small-btn" href="https://apps.apple.com/app/id6819630118" target="_blank" rel="noopener">Download</a>
     </div>
-    <!--LANGBAR:start-->
-<div class="langbar" role="group" aria-label="Language"><a href="/ausculta/" lang="sk" hreflang="sk" title="Slovenčina">SK</a><a href="/en/ausculta/" aria-current="page" lang="en" hreflang="en" title="English">EN</a><a href="/cs/ausculta/" lang="cs" hreflang="cs" title="Čeština">CS</a><a href="/de/ausculta/" lang="de" hreflang="de" title="Deutsch">DE</a><a href="/fr/ausculta/" lang="fr" hreflang="fr" title="Français">FR</a><a href="/it/ausculta/" lang="it" hreflang="it" title="Italiano">IT</a><a href="/pl/ausculta/" lang="pl" hreflang="pl" title="Polski">PL</a><a href="/es/ausculta/" lang="es" hreflang="es" title="Español">ES</a><a href="/pt/ausculta/" lang="pt-BR" hreflang="pt-BR" title="Português (Brasil)">PT</a></div>
-<!--LANGBAR:end-->
+  </div>
+</div>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/en/">Breathune</a> › Ausculta</p>
+    <img class="icon" src="/assets/ausculta-icon-138.webp" width="46" height="46" alt="">
+    <h1>Ausculta<span class="free">Free</span></h1>
+    <p class="lead">Auscultation atlas: learn to listen to heart, lung and bowel sounds</p>
   </div>
 </header>
 
-<nav>
+<nav class="chapters">
   <div class="wrap">
-    <p class="crumbs" style="margin:0"><a href="/en/">Breathune</a> › Ausculta</p>
-    <a href="#what">What Ausculta is</a><a href="#features">What is in the app</a><a href="#pro">No cost and Pro</a><a href="#faq">FAQ</a><a href="#collaboration">Collaboration</a>
+    <a href="#what">What Ausculta is</a>
+    <a href="#features">What is in the app</a>
+    <a href="#pro">No cost and Pro</a>
+    <a href="#faq">FAQ</a>
+    <a href="#collaboration">Collaboration</a>
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="obsah">
 
 <section id="what">
   <h2>What Ausculta is</h2>

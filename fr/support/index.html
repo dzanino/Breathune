@@ -28,40 +28,64 @@
 <link rel="alternate" hreflang="x-default" href="https://breathune.eu/support/">
 <!--HREFLANG:end-->
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/newsreader.css">
-<link rel="stylesheet" href="/style.css?v=20261003b">
-<link rel="stylesheet" href="/glam.css?v=20261222">
+<link rel="preload" href="/assets/fonts/newsreader-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#041818" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/novy.css?v=20261223b">
+<link rel="stylesheet" href="/podstranky.css?v=20261223b">
+<script src="/novy.js?v=20261223b"></script>
 <link rel="me" href="https://orcid.org/0000-0002-4690-0317">
 </head>
 <body>
 
-<header>
+<a class="skip" href="#obsah">Aller au contenu</a>
+
+<div class="bar">
   <div class="wrap">
-    <a class="back" href="/fr/">← Breathune</a>
-    <div class="brand">
-      <img class="mark" src="/assets/icon-138.webp" width="46" height="46" alt="">
-      <div>
-        <h1>Assistance</h1>
-        <p>Breathune et Lite Breathune sur téléphone, tablette et montre (iPhone, Apple Watch, Android, Wear OS)</p>
+    <a class="brand" href="/fr/"><img src="/assets/icon-138.webp" width="34" height="34" alt="Breathune"><span>Breathune</span></a>
+    <nav class="nav" aria-label="Chapitres">
+      <a href="/fr/#breathe">Respiration</a>
+      <a href="/fr/#snore">Nuit</a>
+      <a href="/fr/#zzzentinel">Zzzentinel</a>
+      <a href="/fr/#compare">Prix</a>
+      <a href="/fr/#contact">Auteur</a>
+    </nav>
+    <div class="tools">
+      <div class="mood" role="group" aria-label="Apparence de la page">
+        <button type="button" data-set-mood="dawn" aria-pressed="false" aria-label="Le matin : Aube" title="Le matin : Aube"><span></span></button>
+        <button type="button" data-set-mood="book" aria-pressed="false" aria-label="En journée : Livre calme" title="En journée : Livre calme"><span></span></button>
+        <button type="button" data-set-mood="glass" aria-pressed="false" aria-label="Le soir : Verre dépoli" title="Le soir : Verre dépoli"><span></span></button>
       </div>
+      <!--LANGBAR:start-->
+      <details class="lang langbar">
+        <summary aria-label="Langue: Français">FR <span>· langue</span></summary>
+        <ul>
+          <li><a href="/support/?lang=sk" hreflang="sk" lang="sk" data-lang-link="sk">Slovenčina</a></li>
+          <li><a href="/support/?lang=en" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+          <li><a href="/cs/support/" hreflang="cs" lang="cs" data-lang-link="cs">Čeština</a></li>
+          <li><a href="/de/support/" hreflang="de" lang="de" data-lang-link="de">Deutsch</a></li>
+          <li><a href="/fr/support/" aria-current="page" lang="fr">Français</a></li>
+          <li><a href="/it/support/" hreflang="it" lang="it" data-lang-link="it">Italiano</a></li>
+          <li><a href="/pl/support/" hreflang="pl" lang="pl" data-lang-link="pl">Polski</a></li>
+          <li><a href="/es/support/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+          <li><a href="/pt/support/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt">Português (Brasil)</a></li>
+        </ul>
+      </details>
+      <!--LANGBAR:end-->
+      <a class="btn small-btn" href="/fr/#download">Télécharger</a>
     </div>
-    <!--LANGBAR:start-->
-<div class="langbar" role="group" aria-label="Language">
-  <a href="/support/?lang=sk" hreflang="sk" lang="sk" data-lang-link="sk" title="Slovenčina">SK</a>
-  <a href="/support/?lang=en" hreflang="en" lang="en" data-lang-link="en" title="English">EN</a>
-  <a href="/cs/support/" hreflang="cs" lang="cs" data-lang-link="cs" title="Čeština">CS</a>
-  <a href="/de/support/" hreflang="de" lang="de" data-lang-link="de" title="Deutsch">DE</a>
-  <a href="/fr/support/" aria-current="page" lang="fr" title="Français">FR</a>
-  <a href="/it/support/" hreflang="it" lang="it" data-lang-link="it" title="Italiano">IT</a>
-  <a href="/pl/support/" hreflang="pl" lang="pl" data-lang-link="pl" title="Polski">PL</a>
-  <a href="/es/support/" hreflang="es" lang="es" data-lang-link="es" title="Español">ES</a>
-  <a href="/pt/support/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt" title="Português (Brasil)">PT</a>
+  </div>
 </div>
-<!--LANGBAR:end-->
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/fr/">Breathune</a> › Assistance</p>
+    <h1>Assistance</h1>
+    <p class="lead">Breathune et Lite Breathune sur téléphone, tablette et montre (iPhone, Apple Watch, Android, Wear OS)</p>
   </div>
 </header>
 
-<nav>
+<nav class="chapters">
   <div class="wrap">
     <a href="#contact">M’écrire</a>
     <a href="#night">Mode nuit</a>
@@ -71,7 +95,7 @@
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="obsah">
 
 <section id="contact">
   <p class="lede">Écris-moi à <a class="mail" href="mailto:admin@breathune.eu">admin@breathune.eu</a>. Je réponds personnellement, en général sous quelques jours.</p>

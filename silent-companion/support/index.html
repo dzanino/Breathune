@@ -6,9 +6,12 @@
 <title>Silent Companion: Podpora / Support</title>
 <meta name="description" content="Podpora aplikácie Silent Companion pre iPhone: kontakt, návod a pomoc. Silent Companion support: contact, guide and help.">
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/newsreader.css">
-<link rel="stylesheet" href="/style.css?v=20261003b">
-<link rel="stylesheet" href="/glam.css?v=20261222">
+<link rel="preload" href="/assets/fonts/newsreader-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#041818" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/novy.css?v=20261223b">
+<link rel="stylesheet" href="/podstranky.css?v=20261223b">
+<script src="/novy.js?v=20261223b"></script>
 <link rel="canonical" href="https://breathune.eu/silent-companion/support/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Silent Companion: Podpora / Support">
@@ -24,36 +27,47 @@
 <link rel="alternate" hreflang="x-default" href="https://breathune.eu/silent-companion/support/">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261002">
 <link rel="apple-touch-icon" href="/assets/silent-companion-icon.png">
-<style>
-  .brand picture{display:flex;flex:none}
-</style>
 <link rel="me" href="https://orcid.org/0000-0002-4690-0317">
 </head>
 <body>
 
-<header>
+<a class="skip" href="#obsah"><span class="sk">Preskočiť na obsah</span><span class="en">Skip to content</span></a>
+
+<div class="bar">
   <div class="wrap">
-    <a class="back" href="../">← Silent Companion</a>
-    <div class="brand">
-      <picture>
-        <source srcset="/assets/silent-companion-icon.webp" type="image/webp">
-        <img class="mark" src="/assets/silent-companion-icon-174.webp" width="46" height="46" alt="">
-      </picture>
-      <div>
-        <h1 class="sk">Podpora</h1>
-        <h1 class="en">Support</h1>
-        <p class="sk">Silent Companion pre iPhone</p>
-        <p class="en">Silent Companion for iPhone</p>
+    <a class="brand" href="/"><img src="/assets/icon-138.webp" width="34" height="34" alt="Breathune"><span>Breathune</span></a>
+    <div class="tools">
+      <div class="mood" role="group" aria-label="Vzhľad stránky / Page look">
+        <button type="button" data-set-mood="dawn" aria-pressed="false" aria-label="Ráno: Úsvit / Morning: Dawn" title="Ráno: Úsvit / Morning: Dawn"><span></span></button>
+        <button type="button" data-set-mood="book" aria-pressed="false" aria-label="Deň: Tichá kniha / Daytime: Quiet book" title="Deň: Tichá kniha / Daytime: Quiet book"><span></span></button>
+        <button type="button" data-set-mood="glass" aria-pressed="false" aria-label="Večer: Matné sklo / Evening: Frosted glass" title="Večer: Matné sklo / Evening: Frosted glass"><span></span></button>
       </div>
+      <!--LANGBAR:start-->
+      <details class="lang langbar">
+        <summary aria-label="Jazyk / Language"><b class="sk">SK</b><b class="en">EN</b> <span>· jazyk / language</span></summary>
+        <ul>
+          <li><button type="button" data-set="sk" aria-pressed="true">Slovenčina</button></li>
+          <li><button type="button" data-set="en" aria-pressed="false">English</button></li>
+        </ul>
+      </details>
+      <!--LANGBAR:end-->
+      <a class="btn small-btn" href="https://apps.apple.com/app/id6832844850" target="_blank" rel="noopener"><span class="sk">Stiahnuť</span><span class="en">Download</span></a>
     </div>
-    <div class="langbar" role="group" aria-label="Language">
-      <button type="button" data-set="sk" aria-pressed="true" title="Slovenčina">SK</button>
-      <button type="button" data-set="en" aria-pressed="false" title="English">EN</button>
-    </div>
+  </div>
+</div>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Breathune</a> › <a href="/silent-companion/">Silent Companion</a> › <span class="sk">Podpora</span><span class="en">Support</span></p>
+    <picture><source srcset="/assets/silent-companion-icon.webp" type="image/webp"><img class="icon" src="/assets/silent-companion-icon-174.webp" width="46" height="46" alt=""></picture>
+    <h1 class="sk">Podpora</h1>
+    <h1 class="en">Support</h1>
+    <p class="lead sk">Silent Companion pre iPhone</p>
+    <p class="lead en">Silent Companion for iPhone</p>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="obsah">
 
 <section id="contact">
   <div class="card key">

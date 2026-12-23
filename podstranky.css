@@ -1,0 +1,116 @@
+/* Breathune, podstránky: články, podpora, súkromie, čo je nové, pre médiá, Ausculta a Silent Companion.
+   Farby, písmo a horná lišta sú v novy.css, tu je len rozloženie textu. */
+
+/* Stránky v dvoch jazykoch naraz (podpora, súkromie, Silent Companion): vidno len zvolený. */
+html[data-lang="sk"] .en,html[data-lang="en"] .sk{display:none!important}
+
+.bar .brand+.tools{margin-left:auto}
+.lang li button{display:block;width:100%;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.lang li button:hover,.lang li button[aria-pressed="true"]{background:var(--soft)}
+.lang li button[aria-pressed="true"]{font-weight:600}
+
+/* Nadpis stránky */
+.page-head{padding:44px 0 36px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--ink)}
+.page-head .icon{width:64px;height:64px;border-radius:15px;margin-top:22px}
+.page-head h1{font-size:clamp(34px,4.8vw,56px);line-height:1.06;letter-spacing:-.02em;margin-top:16px;max-width:18em;text-wrap:balance;overflow-wrap:break-word}
+.page-head .lead{font-size:19px;line-height:1.5;color:var(--muted);max-width:40em;margin-top:14px}
+.free{display:inline-block;font:700 14px/1 var(--sans);letter-spacing:.01em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:7px 12px;margin-left:14px;vertical-align:middle}
+
+/* Obsah stránky */
+.chapters{border-top:1px solid var(--line)}
+.chapters>div{display:flex;flex-wrap:wrap;gap:0 24px;padding-top:10px;padding-bottom:10px}
+.chapters a{color:var(--muted);text-decoration:none;font-size:15px;padding:8px 0}
+.chapters a:hover{color:var(--ink);text-decoration:underline}
+
+/* Text: nadpis kapitoly vľavo, obsah vpravo */
+main section{scroll-margin-top:72px}
+main.wrap>section{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);column-gap:56px;padding:44px 0;border-top:1px solid var(--line)}
+main.wrap>section>*{grid-column:2;min-width:0}
+main.wrap>section>h2{grid-column:1;grid-row:1/span 60;font-size:28px;line-height:1.16;text-wrap:balance;overflow-wrap:break-word}
+main h3{font-size:21px;line-height:1.25;margin:30px 0 8px}
+main h2+h3,main h2+p,main h2+ul{margin-top:0}
+main p{margin:0 0 16px}
+main ul,main ol{margin:0 0 16px;padding-left:22px}
+main li{margin:7px 0}
+main .lede{font-size:19px;margin:0 0 18px;max-width:none;color:var(--ink)}
+main .muted,main .fine{color:var(--muted);font-size:15px}
+main code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+main .note{font-size:16px;margin:22px 0;max-width:none}
+main .note p:last-child,main .card p:last-child,main .card ul:last-child{margin-bottom:0}
+.mail{font-weight:600}
+.zdroje{font-size:15px;line-height:1.5;color:var(--muted)}
+.ver-date{font-size:15px;color:var(--muted)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:0 0 18px}
+.card.key{border-color:var(--accent)}
+.card h3{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:18px 0}
+.cards .card{margin:0}
+.card.link{display:block;color:inherit;text-decoration:none}
+.card.link:hover,.tile:hover{border-color:var(--accent)}
+.card.link p,.tile p{font-size:15px;color:var(--muted);margin:0}
+.more,.tile .arrow{display:inline-block;margin-top:12px;color:var(--accent);font-weight:600;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.tile{display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.tile h3{margin:0 0 6px}
+
+/* Kroky */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:18px 0}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);border-top:1px solid var(--line);padding:18px 0}
+.step>*{grid-column:2}
+.step .num{grid-column:1;grid-row:1/span 9;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;color:var(--accent)}
+.step h3{margin:0 0 6px;font-size:19px}
+.step p{margin:0;font-size:15px;color:var(--muted)}
+.wave{margin:8px 0 18px}
+.wave #wp{stroke:var(--accent)}
+.wave circle{fill:var(--orb-a)}
+.wave-lbl{font:600 15px var(--sans);fill:var(--muted)}
+
+/* Obchody */
+.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.stores .store{display:flex;align-items:center;gap:14px}
+.stores .store small,.stores .store strong{display:block}
+.store-glyph{flex:none}
+.stores .store:first-child{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.android .stores .store[href*="play.google.com"]{order:-1}
+.android .stores:has([href*="play.google.com"]) .store:first-child{background:var(--card);color:var(--ink);border-color:var(--line)}
+.android .stores .store[href$="sk.sikuta.breathune"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* Otázky */
+main details{border-bottom:1px solid var(--line)}
+main details:first-of-type{border-top:1px solid var(--line)}
+main summary{cursor:pointer;list-style:none;font-weight:600;padding:16px 34px 16px 0;position:relative}
+main summary::-webkit-details-marker{display:none}
+main summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:22px;font-weight:400;line-height:1.4;color:var(--accent)}
+main details[open]>summary::after{content:"–"}
+main details>:not(summary){color:var(--muted)}
+
+main table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;font-size:15px;margin:0 0 18px}
+main th,main td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+main th{font-weight:600;border-bottom-color:var(--accent)}
+.plat{display:inline-block;font:600 13px/1 var(--sans);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 10px;margin-right:8px;vertical-align:3px}
+
+/* Pre médiá */
+dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 28px;margin:0;border-bottom:0}
+dl.facts dt{font-weight:600;padding:12px 0;border-bottom:1px solid var(--line)}
+dl.facts dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:12px 0}
+.shots img{border-radius:18px;border:1px solid var(--line)}
+
+@media (max-width:900px){
+  .page-head{padding:30px 0 28px}
+  main.wrap>section{display:block;padding:34px 0}
+  main.wrap>section>h2{margin-bottom:14px}
+  .step:nth-child(-n+1){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .steps,.tiles{grid-template-columns:1fr}
+  .free{margin-left:0;display:table;margin-top:14px}
+  .chapters>div{gap:0 18px}
+  dl.facts{grid-template-columns:1fr}
+  dl.facts dt{border-bottom:0;padding-bottom:0}
+  dl.facts dd{padding-top:2px}
+}

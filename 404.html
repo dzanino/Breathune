@@ -7,42 +7,68 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<style>
-:root{--bg:#060b14;--ink:#eef2fa;--muted:#9fb0c5;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.05)}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;line-height:1.55;min-height:100vh;
-background:radial-gradient(700px 420px at 10% 0%,rgba(95,224,207,.18),transparent 62%),radial-gradient(700px 460px at 95% 5%,rgba(156,147,245,.22),transparent 62%),var(--bg)}
-.wrap{max-width:760px;margin:0 auto;padding:56px 16px 48px}
-.logo{font-weight:700;font-size:22px;text-decoration:none;color:#fff}.logo span{background:linear-gradient(90deg,#4FCBBB,#66B0E8 55%,#8E86EC);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1{font-family:"Iowan Old Style","New York",Georgia,serif;font-weight:600;font-size:clamp(30px,7vw,46px);line-height:1.1;margin:36px 0 8px}
-.code{color:#E8D3A6;font-family:"Iowan Old Style","New York",Georgia,serif;font-style:italic;font-size:20px}
-p{color:var(--muted);margin:10px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px}
-a.card{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:#fff;text-decoration:none}
-a.card:hover{border-color:rgba(255,255,255,.3)}a.card small{display:block;color:var(--muted);font-size:13px}
-.langs{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}.langs a{color:#cfe0f4;border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px}
-footer{margin-top:40px;color:var(--muted);font-size:13px}footer a{color:#cfe0f4}
-</style>
+<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#041818" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/novy.css?v=20261223b">
+<link rel="stylesheet" href="/podstranky.css?v=20261223b">
+<script src="/novy.js?v=20261223b"></script>
 <link rel="me" href="https://orcid.org/0000-0002-4690-0317">
 </head>
 <body>
-<div class="wrap">
-<a class="logo" href="/"><span>Breathune</span></a>
-<div class="code" style="margin-top:28px">404</div>
-<h1>Táto stránka tu nie je</h1>
-<p>Adresa mohla byť zmenená alebo zle napísaná. Pokračujte na niektorú zo stránok nižšie.</p>
-<p lang="en">This page does not exist. It may have moved or the address may be mistyped. · <span lang="de">Diese Seite gibt es nicht. Sie wurde verschoben oder die Adresse ist falsch.</span></p>
-<div class="grid">
-<a class="card" href="/">Breathune<small>riadené dýchanie · guided breathing</small></a>
-<a class="card" href="/box-breathing/">Box breathing 4-4-4-4<small>sústredenie · focus</small></a>
-<a class="card" href="/4-7-8-breathing/">Dýchanie 4-7-8<small>upokojenie · calm</small></a>
-<a class="card" href="/breathing-for-sleep/">Dýchanie na spánok<small>breathing for sleep</small></a>
-<a class="card" href="/ausculta/">Ausculta<small>atlas auskultácie · auscultation atlas</small></a>
-<a class="card" href="/silent-companion/">Silent Companion<small>titulky k reči okolo teba · live subtitles</small></a>
-<a class="card" href="/support/">Podpora<small>support</small></a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-138.webp" width="34" height="34" alt=""><span>Breathune</span></a>
+    <div class="tools">
+      <div class="mood" role="group" aria-label="Vzhľad stránky">
+        <button class="sk" type="button" data-set-mood="dawn" aria-pressed="false" aria-label="Ráno: Úsvit" title="Ráno: Úsvit"><span></span></button>
+        
+        <button class="sk" type="button" data-set-mood="book" aria-pressed="false" aria-label="Deň: Tichá kniha" title="Deň: Tichá kniha"><span></span></button>
+        
+        <button class="sk" type="button" data-set-mood="glass" aria-pressed="false" aria-label="Večer: Matné sklo" title="Večer: Matné sklo"><span></span></button>
+        
+      </div>
+    </div>
+  </div>
 </div>
-<div class="langs"><a href="/">Slovensky</a><a href="/cs/">Česky</a><a href="/de/">Deutsch</a><a href="/fr/">Français</a><a href="/it/">Italiano</a><a href="/pl/">Polski</a><a href="/es/">Español</a><a href="/pt/">Português</a></div>
-<footer>© 2026 Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="mailto:admin@breathune.eu">admin@breathune.eu</a></footer>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumbs">404</p>
+    <h1>Táto stránka tu nie je</h1>
+    <p class="lead">Adresa mohla byť zmenená alebo zle napísaná. Pokračuj na niektorú zo stránok nižšie.</p>
+    <p class="lead" lang="en">This page does not exist. It may have moved or the address may be mistyped.</p>
+    <p class="lead" lang="de">Diese Seite gibt es nicht. Sie wurde verschoben oder die Adresse ist falsch.</p>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="cards">
+  <a class="card link" href="/"><h3>Breathune</h3><p>riadené dýchanie · guided breathing</p></a>
+  <a class="card link" href="/box-breathing/"><h3>Box breathing 4-4-4-4</h3><p>sústredenie · focus</p></a>
+  <a class="card link" href="/4-7-8-breathing/"><h3>Dýchanie 4-7-8</h3><p>upokojenie · calm</p></a>
+  <a class="card link" href="/breathing-for-sleep/"><h3>Dýchanie na spánok</h3><p>breathing for sleep</p></a>
+  <a class="card link" href="/ausculta/"><h3>Ausculta</h3><p>atlas auskultácie · auscultation atlas</p></a>
+  <a class="card link" href="/silent-companion/"><h3>Silent Companion</h3><p>titulky k reči okolo teba · live subtitles</p></a>
+  <a class="card link" href="/support/"><h3>Podpora</h3><p>support</p></a>
 </div>
+<nav class="chapters"><div>
+<a href="/">Slovensky</a>
+<a href="/en/">English</a>
+<a href="/cs/">Česky</a>
+<a href="/de/">Deutsch</a>
+<a href="/fr/">Français</a>
+<a href="/it/">Italiano</a>
+<a href="/pl/">Polski</a>
+<a href="/es/">Español</a>
+<a href="/pt/">Português</a>
+</div></nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fine">© 2026 Ján Šikuta · <a href="https://orcid.org/0000-0002-4690-0317" rel="me noopener" target="_blank">ORCID</a> · <a href="mailto:admin@breathune.eu">admin@breathune.eu</a></p>
+  </div>
+</footer>
 </body>
 </html>

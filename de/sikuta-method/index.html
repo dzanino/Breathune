@@ -33,17 +33,15 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="pt_BR">
-<meta name="theme-color" content="#136375">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261002">
 <link rel="apple-touch-icon" href="/assets/icon.png?v=20261002">
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/newsreader.css">
-<link rel="stylesheet" href="/style.css?v=20261003b">
-<link rel="stylesheet" href="/glam.css?v=20261222">
-<style>
-  .crumbs{font-size:13px;color:var(--muted);margin:14px 0 0}
-  .crumbs a{color:var(--teal)}
-</style>
+<link rel="preload" href="/assets/fonts/newsreader-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#041818" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/novy.css?v=20261223b">
+<link rel="stylesheet" href="/podstranky.css?v=20261223b">
+<script src="/novy.js?v=20261223b"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,37 +91,55 @@
 </head>
 <body>
 
-<header>
-  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-    <div style="flex:1;min-width:220px">
-      <a class="back" href="/de/">← Breathune</a>
-      <div class="brand">
-        <img class="mark" src="/assets/icon-138.webp" width="46" height="46" alt="">
-        <div>
-          <h1>Die Šikuta-Methode: Atmen in einer tiefer werdenden Welle</h1>
-          <p>Das Hauptprogramm der App Breathune, in Lite ohne Kosten</p>
-        </div>
+<a class="skip" href="#obsah">Zum Inhalt springen</a>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="/de/"><img src="/assets/icon-138.webp" width="34" height="34" alt="Breathune"><span>Breathune</span></a>
+    <nav class="nav" aria-label="Kapitel">
+      <a href="/de/#breathe">Atmen</a>
+      <a href="/de/#snore">Nacht</a>
+      <a href="/de/#zzzentinel">Zzzentinel</a>
+      <a href="/de/#compare">Preis</a>
+      <a href="/de/#contact">Autor</a>
+    </nav>
+    <div class="tools">
+      <div class="mood" role="group" aria-label="Aussehen der Seite">
+        <button type="button" data-set-mood="dawn" aria-pressed="false" aria-label="Morgens: Morgenrot" title="Morgens: Morgenrot"><span></span></button>
+        <button type="button" data-set-mood="book" aria-pressed="false" aria-label="Tagsüber: Stilles Buch" title="Tagsüber: Stilles Buch"><span></span></button>
+        <button type="button" data-set-mood="glass" aria-pressed="false" aria-label="Abends: Mattglas" title="Abends: Mattglas"><span></span></button>
       </div>
+      <!--LANGBAR:start-->
+      <details class="lang langbar">
+        <summary aria-label="Sprache: Deutsch">DE <span>· Sprache</span></summary>
+        <ul>
+          <li><a href="/sikuta-method/" hreflang="sk" lang="sk" data-lang-link="sk">Slovenčina</a></li>
+          <li><a href="/en/sikuta-method/" hreflang="en" lang="en" data-lang-link="en">English</a></li>
+          <li><a href="/cs/sikuta-method/" hreflang="cs" lang="cs" data-lang-link="cs">Čeština</a></li>
+          <li><a href="/de/sikuta-method/" aria-current="page" lang="de">Deutsch</a></li>
+          <li><a href="/fr/sikuta-method/" hreflang="fr" lang="fr" data-lang-link="fr">Français</a></li>
+          <li><a href="/it/sikuta-method/" hreflang="it" lang="it" data-lang-link="it">Italiano</a></li>
+          <li><a href="/pl/sikuta-method/" hreflang="pl" lang="pl" data-lang-link="pl">Polski</a></li>
+          <li><a href="/es/sikuta-method/" hreflang="es" lang="es" data-lang-link="es">Español</a></li>
+          <li><a href="/pt/sikuta-method/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt">Português (Brasil)</a></li>
+        </ul>
+      </details>
+      <!--LANGBAR:end-->
+      <a class="btn small-btn" href="/de/#download">Laden</a>
     </div>
-    <!--LANGBAR:start-->
-<div class="langbar" role="group" aria-label="Language">
-  <a href="/sikuta-method/" hreflang="sk" lang="sk" data-lang-link="sk" title="Slovenčina">SK</a>
-  <a href="/en/sikuta-method/" hreflang="en" lang="en" data-lang-link="en" title="English">EN</a>
-  <a href="/cs/sikuta-method/" hreflang="cs" lang="cs" data-lang-link="cs" title="Čeština">CS</a>
-  <a href="/de/sikuta-method/" aria-current="page" lang="de" title="Deutsch">DE</a>
-  <a href="/fr/sikuta-method/" hreflang="fr" lang="fr" data-lang-link="fr" title="Français">FR</a>
-  <a href="/it/sikuta-method/" hreflang="it" lang="it" data-lang-link="it" title="Italiano">IT</a>
-  <a href="/pl/sikuta-method/" hreflang="pl" lang="pl" data-lang-link="pl" title="Polski">PL</a>
-  <a href="/es/sikuta-method/" hreflang="es" lang="es" data-lang-link="es" title="Español">ES</a>
-  <a href="/pt/sikuta-method/" hreflang="pt-BR" lang="pt-BR" data-lang-link="pt" title="Português (Brasil)">PT</a>
+  </div>
 </div>
-<!--LANGBAR:end-->
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="/de/">Breathune</a> › Šikuta-Methode</p>
+    <h1>Die Šikuta-Methode: Atmen in einer tiefer werdenden Welle</h1>
+    <p class="lead">Das Hauptprogramm der App Breathune, in Lite ohne Kosten</p>
   </div>
 </header>
 
-<nav>
+<nav class="chapters">
   <div class="wrap">
-    <p class="crumbs" style="margin:0"><a href="/de/">Breathune</a> › Šikuta-Methode</p>
     <a href="#what">Was es ist</a>
     <a href="#how">Anleitung</a>
     <a href="#feel">Was du spüren kannst</a>
@@ -132,7 +148,7 @@
   </div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="obsah">
 
 <section id="what">
   <h2>Was die Šikuta-Methode ist</h2>
@@ -212,7 +228,7 @@
   <h2>Die Šikuta-Methode in der App Breathune</h2>
   <p>Die App führt dich mit Bild, Atemgeräusch, sanfter Vibration und, wenn du willst, mit einer ruhigen Stimme. Leg dein Telefon flach hin, das Display bleibt während der Übung an. Ein Tippen irgendwo springt zur nächsten Phase, und wenn du die Mitte gedrückt hältst, verlängerst du das Anhalten. In der Vollversion mit Apple Watch oder Wear OS siehst du auch deinen Puls, und die Übung kann warten, bis er sich kurz beruhigt. Auf dem iPhone sagst du einfach „Starte die Šikuta-Methode in Breathune“.</p>
   <div class="tiles">
-    <a class="tile" href="/de/#programs">
+    <a class="tile" href="/de/#breathe">
       <h3>Weitere Atemprogramme</h3>
       <p>Entspannung 4-7-8, Fokus 4-4-4-4, Kohärenz 5-5, Atemkraft und Zyklisches Seufzen.</p>
       <span class="arrow">Programme ansehen →</span>

@@ -1,4 +1,4 @@
-/* Nálada úvodnej stránky podľa dennej doby, rovnako ako v appke: ráno Úsvit, cez deň Tichá kniha,
+/* Nálada stránky podľa dennej doby, rovnako ako v appke: ráno Úsvit, cez deň Tichá kniha,
    večer Matné sklo. Voľba návštevníka sa pamätá len v jeho prehliadači, nič sa neodosiela.
    Tri bodky v hlavičke náladu pripnú, druhé ťuknutie na tú istú ju vráti na dennú dobu. */
 (function () {
@@ -35,9 +35,10 @@
         apply(pick);
         return;
       }
-      // Zoznam jazykov sa zavrie ťuknutím mimo neho.
+      // Zoznam jazykov sa zavrie ťuknutím mimo neho alebo po výbere jazyka.
       var open = document.querySelectorAll('details.lang[open]');
-      for (var i = 0; i < open.length; i++) if (!open[i].contains(t)) open[i].removeAttribute('open');
+      var jazyk = t.closest && t.closest('[data-set]');
+      for (var i = 0; i < open.length; i++) if (jazyk || !open[i].contains(t)) open[i].removeAttribute('open');
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
