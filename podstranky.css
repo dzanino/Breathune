@@ -29,6 +29,7 @@ html[data-lang="sk"] .en,html[data-lang="en"] .sk{display:none!important}
 main section{scroll-margin-top:72px}
 main.wrap>section{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);column-gap:56px;padding:44px 0;border-top:1px solid var(--line)}
 main.wrap>section>*{grid-column:2;min-width:0}
+main.wrap>section:last-child{padding-bottom:0} /* pod poslednou kapitolou nasleduje pás „Moje ďalšie appky“ s vlastným odstupom */
 main.wrap>section>h2{grid-column:1;grid-row:1/span 60;font-size:28px;line-height:1.16;text-wrap:balance;overflow-wrap:break-word}
 main h3{font-size:21px;line-height:1.25;margin:30px 0 8px}
 main h2+h3,main h2+p,main h2+ul{margin-top:0}

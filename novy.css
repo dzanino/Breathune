@@ -247,15 +247,38 @@ footer p{max-width:60em}
 footer .fine{font-size:13px}
 [data-fz]{cursor:default}
 
+/* Rodina appiek: pás nad pätičkou každej stránky, v lište stránok Ausculta a Silent Companion prepínač appiek */
+.family{padding:84px 0 0}
+.family,#apps{scroll-margin-top:72px}
+.family h2{font-size:clamp(24px,3vw,32px)}
+.kin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.kin a{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:14px;padding:20px 20px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.kin a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.kin a:focus-visible{border-radius:var(--radius)}
+.kin img{border-radius:12px}
+.kin b{align-self:center;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.15;padding-right:24px}
+.kin span{grid-column:1/-1;font-size:15px;line-height:1.5;color:var(--muted);margin-top:14px}
+.kin small{grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+.kin a::after{content:"→";position:absolute;top:37px;right:20px;font-size:17px;line-height:1;color:var(--accent)}
+.kin a[target]::after{content:"↗"}
+.nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+
 /* Menšie obrazovky */
-@media (max-width:1020px){
+@media (max-width:1060px){
   .nav{display:none}
   .tools{margin-left:auto}
+}
+@media (min-width:901px) and (max-width:1060px){
+  .kin a{padding:18px 16px 14px;column-gap:12px}
+  .kin b{font-size:19px;padding-right:22px}
+  .kin a::after{top:35px;right:16px}
 }
 @media (max-width:900px){
   .hero{padding:44px 0 40px}
   .hero .wrap,.two,.pair{grid-template-columns:1fr;gap:36px}
   .pair.solo .apps{grid-template-columns:1fr}
+  .kin{grid-template-columns:1fr}
+  .family{padding-top:64px}
   .breath{order:-1}
   .orb-stage{width:min(240px,62vw)}
   .facts ul{grid-template-columns:repeat(2,1fr)}
@@ -292,9 +315,12 @@ footer .fine{font-size:13px}
 }
 @media (max-width:349px){
   .bar .small-btn{display:none}
+  .kin b{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .kin a{transition:none}
+  .kin a:hover{transform:none}
   .orb{animation:none;transform:scale(.78)}
   .phase{animation:none}
   .phase.p1{opacity:1}

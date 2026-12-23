@@ -35,9 +35,9 @@
 <link rel="preload" href="/assets/fonts/newsreader-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#041818" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="/novy.css?v=20261223b">
-<link rel="stylesheet" href="/podstranky.css?v=20261223b">
-<script src="/novy.js?v=20261223b"></script>
+<link rel="stylesheet" href="/novy.css?v=20261223c">
+<link rel="stylesheet" href="/podstranky.css?v=20261223c">
+<script src="/novy.js?v=20261223c"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Ausculta","applicationCategory":"EducationalApplication","operatingSystem":"iOS","softwareVersion":"2.5","description":"Ausculta to edukacyjna aplikacja na iPhone'a: 53 podręcznikowe próbki dźwięków serca, płuc i brzucha z otwartych baz danych, mapa miejsc osłuchiwania, przypadki, quiz, codzienny trening i poradnik stetoskopu. Na iPhonie i iPadzie nie używa mikrofonu, na Androidzie tylko na karcie Listen. Nie jest wyrobem medycznym.","author":{"@type":"Person","name":"Ján Šikuta","sameAs":"https://orcid.org/0000-0002-4690-0317"},"url":"https://breathune.eu/pl/ausculta/"}
 </script>
@@ -53,6 +53,11 @@
 <div class="bar">
   <div class="wrap">
     <a class="brand" href="/pl/"><img src="/assets/icon-138.webp" width="34" height="34" alt="Breathune"><span>Breathune</span></a>
+    <nav class="nav" aria-label="Aplikacje">
+      <a href="https://dzanino.github.io/Zzzentinel/" target="_blank" rel="noopener">Zzzentinel</a>
+      <a href="/pl/ausculta/" aria-current="true">Ausculta</a>
+      <a href="/silent-companion/?lang=en">Silent Companion</a>
+    </nav>
     <div class="tools">
       <div class="mood" role="group" aria-label="Wygląd strony">
         <button type="button" data-set-mood="dawn" aria-pressed="false" aria-label="Rano: Świt" title="Rano: Świt"><span></span></button>
@@ -137,6 +142,19 @@
 </section>
 
 </main>
+
+<!--RODINA:start-->
+<section class="family" id="apps" aria-labelledby="apps-h">
+  <div class="wrap">
+    <h2 id="apps-h">Moje inne aplikacje</h2>
+    <div class="kin">
+      <a href="/pl/"><img src="/assets/icon-138.webp" width="52" height="52" alt="" loading="lazy"><b>Breathune</b><span>Prowadzone oddychanie Metodą Šikuty, trening Snore No More i wynik nocy.</span><small>iPhone, Android, Apple Watch, Wear OS</small></a>
+      <a href="https://dzanino.github.io/Zzzentinel/" target="_blank" rel="noopener"><img src="/assets/zzzentinel-icon-132.webp" width="52" height="52" alt="" loading="lazy"><b>Zzzentinel</b><span>Prywatny rejestrator chrapania i nocnych dźwięków na iPhone’a.</span><small>29,99 € · iPhone i Apple Watch</small></a>
+      <a href="/silent-companion/?lang=en"><img src="/assets/silent-companion-icon-132.webp" width="52" height="52" alt="" loading="lazy"><b>Silent Companion</b><span>Napisy na żywo do mowy ludzi wokół ciebie: za granicą, u lekarza czy na wykładzie.</span><small>Bez opłat · iPhone</small></a>
+    </div>
+  </div>
+</section>
+<!--RODINA:end-->
 
 <footer>
   <div class="wrap">
