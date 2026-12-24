@@ -325,3 +325,13 @@ footer .fine{font-size:13px}
   .phase{animation:none}
   .phase.p1{opacity:1}
 }
+
+/* Časté otázky na úvode a riadok o balíku (len mimo Androidu) */
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:18px;padding:18px 40px 18px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:13px;font-size:24px;font-weight:400;line-height:1.4;color:var(--accent)}
+.faq details[open]>summary::after{content:"–"}
+.faq details p{color:var(--muted);max-width:42em;padding-bottom:20px}
+.android .only-ios{display:none}
