@@ -1,0 +1,20 @@
+/* Ukážka na stránkach Ausculta: EKG a zvuk srdca. Vyrába _nastroje/breathune.eu/ausculta_ukazka.py */
+.ozvy{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin:0 0 18px;overflow:hidden}
+.ozvy-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 18px 8px}
+.ozvy-btn{display:none;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:600 16px/1 var(--sans);cursor:pointer}
+.ozvy-ok .ozvy-btn{display:inline-flex}
+.ozvy-btn::before{content:"";width:12px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.ozvy-btn[aria-pressed="true"]::before{clip-path:none;height:12px}
+.ozvy-btn:focus-visible,.ozvy-okno:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ozvy-okno:focus-visible{outline-offset:-3px}
+.ozvy-leg{display:flex;gap:16px;font-size:14px;color:var(--muted)}
+.ozvy-leg span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:4px;background:var(--ink)}
+.ozvy-leg span+span::before{background:var(--accent)}
+.ozvy-okno{overflow-x:auto;overscroll-behavior-x:contain}
+.ozvy svg{display:block;max-width:none}
+.ozvy path{fill:none;stroke-linejoin:round;stroke:var(--ink);stroke-width:15}
+.ozvy .z{stroke:var(--accent);stroke-width:10}
+.ozvy text{font:600 12px/1 var(--sans);fill:var(--muted);text-anchor:middle}
+.ozvy .o{fill:var(--ink)}
+.ozvy .k{stroke:var(--ink);stroke-width:2;opacity:0}
+.ozvy[data-hra] .k{opacity:.55}
