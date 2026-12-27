@@ -47,3 +47,33 @@
     });
   });
 })();
+
+/* Úvod: video dychu beží, len keď ho vidno, a nikdy pri zapnutom Obmedziť pohyb. Ťuknutie ho zastaví aj pustí.
+   Ukážky nahrávok sa stiahnu až po ťuknutí a hrá vždy len jedna. */
+document.addEventListener('DOMContentLoaded', function () {
+  var btn = document.querySelector('.vid'), v = btn && btn.querySelector('video');
+  if (v) {
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, stopped = calm;
+    var play = function () { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    v.addEventListener('play', function () { btn.classList.add('on'); });
+    v.addEventListener('pause', function () { btn.classList.remove('on'); });
+    btn.addEventListener('click', function () { if (v.paused) { stopped = false; play(); } else { stopped = true; v.pause(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) v.pause(); else if (!stopped) play();
+    }, { threshold: .35 }).observe(v);
+  }
+  var a = null, cur = null;
+  function off() { if (cur) { cur.setAttribute('aria-pressed', 'false'); cur.style.removeProperty('--p'); } if (a) a.pause(); cur = null; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.snd'); if (!b) return;
+    var same = b === cur; off(); if (same) return;
+    if (!a) {
+      a = new Audio();
+      a.addEventListener('ended', off);
+      a.addEventListener('timeupdate', function () { if (cur && a.duration) cur.style.setProperty('--p', a.currentTime / a.duration); });
+    }
+    cur = b; b.setAttribute('aria-pressed', 'true');
+    a.src = '/assets/zvuk/' + b.getAttribute('data-snd') + '.m4a?v=1';
+    var p = a.play(); if (p && p.catch) p.catch(function () { if (cur === b) off(); });
+  });
+});
