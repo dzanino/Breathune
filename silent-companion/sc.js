@@ -27,13 +27,13 @@
       who: { me: { sk: 'Hosť', en: 'Guest' }, other: { sk: 'Čašník', en: 'Waiter' } },
       lines: [
         ['me', 'Dobrý deň, radi by sme si objednali.', 'Good afternoon, we’d like to order.', 'Buenas tardes, nos gustaría pedir.'],
-        ['other', '¡Buenas tardes! Claro, ahora mismo estoy con ustedes.', 'Dobrý deň! Jasné, hneď som u vás.', 'Good afternoon! Of course, I’ll be right with you.'],
+        ['other', '¡Buenas tardes! Claro, ahora mismo estoy con ustedes.', 'Dobrý deň! Jasné, hneď som u vás.', 'Good afternoon! Of course, I’ll be right with you.'],
         ['other', 'Les escucho, ¿qué les pongo?', 'Počúvam, čo si dáte?', 'I’m listening, what can I get you?'],
-        ['me', 'Poprosíme si dve paelly s morskými plodmi.', 'Two seafood paellas, please.', 'Dos paellas de marisco, por favor.'],
+        ['me', 'Poprosíme si dve paelly s morskými plodmi.', 'Two seafood paellas, please.', 'Dos paellas de marisco, por favor.'],
         ['other', 'Muy bien. La paella tarda unos veinte minutos, ¿les parece bien?', 'Výborne. Paella trvá asi dvadsať minút, vyhovuje vám to?', 'Very good. The paella takes about twenty minutes, is that all right?'],
-        ['me', 'Áno, nevadí. Medzitým si dáme chlieb s olivami.', 'Yes, that’s fine. Meanwhile we’ll have bread with olives.', 'Sí, no pasa nada. Mientras tanto, pan con aceitunas.'],
+        ['me', 'Áno, nevadí. Medzitým si dáme chlieb s olivami.', 'Yes, that’s fine. Meanwhile we’ll have bread with olives.', 'Sí, no pasa nada. Mientras tanto, pan con aceitunas.'],
         ['other', '¿Y para beber? El vino de la casa es muy bueno.', 'A na pitie? Domáce víno je veľmi dobré.', 'And to drink? The house wine is very good.'],
-        ['me', 'Tak dva poháre červeného a džbán vody.', 'Then two glasses of red and a jug of water.', 'Entonces dos copas de tinto y una jarra de agua.'],
+        ['me', 'Tak dva poháre červeného a džbán vody.', 'Then two glasses of red and a jug of water.', 'Entonces dos copas de tinto y una jarra de agua.'],
         ['other', '¡Perfecto! Enseguida se lo traigo.', 'Výborne! Hneď vám to prinesiem.', 'Perfect! I’ll bring it right away.']
       ]
     },
@@ -42,7 +42,7 @@
       who: { me: { sk: 'Pacient', en: 'Patient' }, other: { sk: 'Lekárka', en: 'Doctor' } },
       lines: [
         ['other', 'Buongiorno, si accomodi. Cosa la porta qui?', 'Dobrý deň, posaďte sa. Čo vás trápi?', 'Good morning, have a seat. What brings you here?'],
-        ['me', 'Od včera mám horúčku a bolí ma hrdlo.', 'I’ve had a fever and a sore throat since yesterday.', 'Da ieri ho la febbre e mal di gola.'],
+        ['me', 'Od včera mám horúčku a bolí ma hrdlo.', 'I’ve had a fever and a sore throat since yesterday.', 'Da ieri ho la febbre e mal di gola.'],
         ['other', 'Quanto è alta la febbre?', 'Akú vysokú horúčku máte?', 'How high is the fever?'],
         ['me', 'Ráno som mal 38,5.', 'This morning it was 38.5.', 'Stamattina avevo trentotto e mezzo.'],
         ['other', 'Apra la bocca, per favore. Sì, la gola è molto arrossata.', 'Otvorte, prosím, ústa. Áno, hrdlo je veľmi začervenané.', 'Open your mouth, please. Yes, your throat is very red.'],
@@ -50,12 +50,12 @@
         ['other', 'No, è una faringite. Le prescrivo un antibiotico.', 'Nie, je to zápal hltana. Predpíšem vám antibiotikum.', 'No, it’s pharyngitis. I’ll prescribe an antibiotic.'],
         ['other', 'Una compressa due volte al giorno, per sei giorni.', 'Jedna tableta dvakrát denne, šesť dní.', 'One tablet twice a day, for six days.'],
         ['me', 'V sobotu letím domov. Môžem?', 'I’m flying home on Saturday. Is that all right?', 'Sabato torno a casa in aereo. Posso?'],
-        ['other', 'Sì, se la febbre passa. Beva molto e riposi.', 'Áno, ak horúčka prejde. Veľa pite a oddychujte.', 'Yes, if the fever goes away. Drink plenty and rest.']
+        ['other', 'Sì, se la febbre passa. Beva molto e riposi.', 'Áno, ak horúčka prejde. Veľa pite a oddychujte.', 'Yes, if the fever goes away. Drink plenty and rest.']
       ]
     },
     bar: {
       x: { sk: 'Nemčina', en: 'German', flag: '🇩🇪', voice: 'de-DE' },
-      who: { me: { sk: 'Ty', en: 'You' }, other: { sk: 'Turista z Mníchova', en: 'Tourist from Munich' } },
+      who: { me: { sk: 'Ty', en: 'You' }, other: { sk: 'Turista z Mníchova', en: 'Tourist from Munich' } },
       lines: [
         ['me', 'Prepáčte, myslím, že pijete moju limonádu.', 'Excuse me, I think you’re drinking my lemonade.', 'Entschuldigung, ich glaube, Sie trinken meine Limonade.'],
         ['other', 'Oh nein! Ich dachte schon, heute schmeckt sie besonders gut.', 'Ach nie! Už som si myslel, že dnes chutí obzvlášť dobre.', 'Oh no! I was just thinking it tasted especially good today.'],
@@ -66,14 +66,14 @@
         ['other', 'Aus München. Und Sie?', 'Z Mníchova. A vy?', 'From Munich. And you?'],
         ['me', 'Z Bratislavy. Je to od vás len kúsok.', 'From Bratislava. It’s not far from you.', 'Aus Bratislava. Das ist gar nicht weit von Ihnen.'],
         ['other', 'Dann trinken wir auf die Nachbarn. Prost!', 'Tak pripime na susedov. Na zdravie!', 'Then let’s drink to the neighbours. Cheers!'],
-        ['me', 'Na zdravie! A túto limonádu si už ustrážim.', 'Cheers! And this one I’m keeping an eye on.', 'Prost! Und auf diese Limonade passe ich jetzt auf.']
+        ['me', 'Na zdravie! A túto limonádu si už ustrážim.', 'Cheers! And this one I’m keeping an eye on.', 'Prost! Und auf diese Limonade passe ich jetzt auf.']
       ]
     },
     lecture: {
       mode: 'lecture',
       x: { sk: { name: 'Angličtina', flag: '🇬🇧', voice: 'en-GB' }, en: { name: 'German', flag: '🇩🇪', voice: 'de-DE' } },
       lines: [
-        ['other', 'Good morning. Today we will talk about enzymes.', 'Dobré ráno. Dnes budeme hovoriť o enzýmoch.', 'Guten Morgen. Heute sprechen wir über Enzyme.', 'Good morning. Today we will talk about enzymes.'],
+        ['other', 'Good morning. Today we will talk about enzymes.', 'Dobré ráno. Dnes budeme hovoriť o enzýmoch.', 'Guten Morgen. Heute sprechen wir über Enzyme.', 'Good morning. Today we will talk about enzymes.'],
         ['other', 'An enzyme lowers the activation energy.', 'Enzým znižuje aktivačnú energiu.', 'Ein Enzym senkt die Aktivierungsenergie.', 'An enzyme lowers the activation energy.'],
         ['other', 'That is why the reaction runs faster, even at body temperature.', 'Preto reakcia prebieha rýchlejšie, aj pri telesnej teplote.', 'Deshalb läuft die Reaktion schneller ab, auch bei Körpertemperatur.', 'That is why the reaction runs faster, even at body temperature.'],
         ['other', 'Temperature and pH change its activity.', 'Teplota a pH menia jeho aktivitu.', 'Temperatur und pH-Wert verändern seine Aktivität.', 'Temperature and pH change its activity.'],
@@ -85,7 +85,7 @@
       mode: 'hearing',
       lines: [
         ['other', 'Dáš si ešte polievku?', 'Would you like some more soup?'],
-        ['other', 'Zuzka príde až o druhej, mešká jej vlak.', 'Susie won’t be here until two, her train is late.'],
+        ['other', 'Zuzka príde až o druhej, mešká jej vlak.', 'Susie won’t be here until two, her train is late.'],
         ['sound', 'Zvonček pri dverách', 'Doorbell'],
         ['other', 'Počkaj, idem otvoriť.', 'Wait, I’ll get the door.'],
         ['other', 'Dobrý deň, mám tu pre vás balík.', 'Hello, I have a parcel for you.'],
@@ -256,8 +256,8 @@
   /* ---------- Rozhovor dvoch ľudí ---------- */
   var TALK = [
     ['me', 'Dobrý deň, potrebujem niečo na kašeľ.', 'Buongiorno, mi serve qualcosa per la tosse.', 'Hello, I need something for a cough.'],
-    ['other', 'Tosse secca o con catarro?', 'Suchý kašeľ, alebo s hlienom?', 'A dry cough, or with phlegm?'],
-    ['me', 'Suchý, hlavne v noci.', 'Secca, soprattutto di notte.', 'Dry, mostly at night.'],
+    ['other', 'Tosse secca o con catarro?', 'Suchý kašeľ, alebo s hlienom?', 'A dry cough, or with phlegm?'],
+    ['me', 'Suchý, hlavne v noci.', 'Secca, soprattutto di notte.', 'Dry, mostly at night.'],
     ['other', 'Allora le consiglio questo sciroppo.', 'Tak vám odporúčam tento sirup.', 'Then I recommend this syrup.'],
     ['me', 'Koľkokrát denne?', 'Quante volte al giorno?', 'How many times a day?'],
     ['other', 'Tre volte, dopo i pasti.', 'Trikrát, po jedle.', 'Three times, after meals.']
@@ -306,13 +306,13 @@
   /* ---------- Hľadanie v archíve (Plus) ---------- */
   var RECORDS = [
     { t: { sk: 'Biochémia: enzýmy', en: 'Biochemistry: enzymes' }, m: { sk: '12. 11. · Angličtina → Slovenčina · 48 min', en: '12 Nov · German → English · 48 min' },
-      s: { sk: ['Enzým znižuje aktivačnú energiu.', 'Teplota a pH menia jeho aktivitu.', 'V piatok si to overíme v laboratóriu.'],
+      s: { sk: ['Enzým znižuje aktivačnú energiu.', 'Teplota a pH menia jeho aktivitu.', 'V piatok si to overíme v laboratóriu.'],
            en: ['An enzyme lowers the activation energy.', 'Temperature and pH change its activity.', 'We will test this in the lab on Friday.'] } },
-    { t: { sk: 'Lekáreň v Ríme', en: 'Pharmacy in Rome' }, m: { sk: '3. 10. · Konverzácia · Taliančina', en: '3 Oct · Conversation · Italian' },
-      s: { sk: ['Suchý kašeľ, alebo s hlienom?', 'Tak vám odporúčam tento sirup.', 'Trikrát denne, po jedle.'],
+    { t: { sk: 'Lekáreň v Ríme', en: 'Pharmacy in Rome' }, m: { sk: '3. 10. · Konverzácia · Taliančina', en: '3 Oct · Conversation · Italian' },
+      s: { sk: ['Suchý kašeľ, alebo s hlienom?', 'Tak vám odporúčam tento sirup.', 'Trikrát denne, po jedle.'],
            en: ['A dry cough, or with phlegm?', 'Then I recommend this syrup.', 'Three times a day, after meals.'] } },
-    { t: { sk: 'Porada s dodávateľom', en: 'Meeting with the supplier' }, m: { sk: '28. 9. · Nemčina → Slovenčina · 35 min', en: '28 Sep · German → English · 35 min' },
-      s: { sk: ['Dodávka príde v piatok do obeda.', 'Cena platí do konca roka.', 'Laboratórne výsledky pošleme e-mailom.'],
+    { t: { sk: 'Porada s dodávateľom', en: 'Meeting with the supplier' }, m: { sk: '28. 9. · Nemčina → Slovenčina · 35 min', en: '28 Sep · German → English · 35 min' },
+      s: { sk: ['Dodávka príde v piatok do obeda.', 'Cena platí do konca roka.', 'Laboratórne výsledky pošleme e-mailom.'],
            en: ['The delivery arrives on Friday before noon.', 'The price is valid until the end of the year.', 'We will email the lab results.'] } }
   ];
   var arch = document.querySelector('[data-archive]');

@@ -7,13 +7,13 @@
   var BF = ['2026-11-23T00:00:00+01:00', '2026-12-01T00:00:00+01:00'];
   var ODKAZ = 'https://apps.apple.com/app-bundle/id6824159791';
   var PAS = {
-    sk: 'Black Friday do 30. 11.: Breathune 49,99 € (bežne 69,99 €) · Zzzentinel 24,99 € (bežne 29,99 €) · obe v bundli 69,99 €',
+    sk: 'Black Friday do 30. 11.: Breathune 49,99 € (bežne 69,99 €) · Zzzentinel 24,99 € (bežne 29,99 €) · obe v bundli 69,99 €',
     en: 'Black Friday until Nov 30: Breathune €49.99 (usually €69.99) · Zzzentinel €24.99 (usually €29.99) · both in a bundle €69.99',
-    cs: 'Black Friday do 30. 11.: Breathune 49,99 € (běžně 69,99 €) · Zzzentinel 24,99 € (běžně 29,99 €) · obě v balíčku 69,99 €',
+    cs: 'Black Friday do 30. 11.: Breathune 49,99 € (běžně 69,99 €) · Zzzentinel 24,99 € (běžně 29,99 €) · obě v balíčku 69,99 €',
     de: 'Black Friday bis 30. 11.: Breathune 49,99 € (sonst 69,99 €) · Zzzentinel 24,99 € (sonst 29,99 €) · beide im Bundle 69,99 €',
     fr: 'Black Friday jusqu’au 30/11 : Breathune 49,99 € (au lieu de 69,99 €) · Zzzentinel 24,99 € (au lieu de 29,99 €) · les deux en lot 69,99 €',
     it: 'Black Friday fino al 30/11: Breathune 49,99 € (di solito 69,99 €) · Zzzentinel 24,99 € (di solito 29,99 €) · entrambe nel bundle 69,99 €',
-    pl: 'Black Friday do 30.11: Breathune 49,99 € (zwykle 69,99 €) · Zzzentinel 24,99 € (zwykle 29,99 €) · obie w pakiecie 69,99 €',
+    pl: 'Black Friday do 30.11: Breathune 49,99 € (zwykle 69,99 €) · Zzzentinel 24,99 € (zwykle 29,99 €) · obie w pakiecie 69,99 €',
     es: 'Black Friday hasta el 30/11: Breathune 49,99 € (normalmente 69,99 €) · Zzzentinel 24,99 € (normalmente 29,99 €) · las dos en un pack 69,99 €',
     pt: 'Black Friday até 30/11: Breathune 49,99 € (normalmente 69,99 €) · Zzzentinel 24,99 € (normalmente 29,99 €) · os dois no pacote 69,99 €'
   };
