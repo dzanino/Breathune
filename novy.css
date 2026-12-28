@@ -387,3 +387,5 @@ footer .fine{font-size:13px}
   .snd{padding:10px 11px;gap:10px}
   .snd b{font-size:15px}
 }
+/* Dva stĺpce pod ukážkami zvukov (sprievodca, veľká obrazovka) */
+@media(min-width:901px){.trio.duo{grid-template-columns:repeat(2,1fr)}}
