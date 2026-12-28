@@ -187,7 +187,7 @@ p{margin:0}
 .nudges i{position:absolute;top:2px;width:8px;height:8px;border-radius:50%;border:2px solid var(--ink);opacity:.7}
 .hours{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
-.stats b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1}
+.stats b{display:block;white-space:nowrap;font-family:var(--serif);font-size:clamp(20px,6.4vw,30px);font-weight:600;line-height:1.1}
 .stats span{font-size:13px;color:var(--muted)}
 .note{font-size:14px;color:var(--muted);border-left:2px solid var(--accent);padding:4px 0 4px 14px;margin-top:26px;max-width:46em}
 
@@ -387,5 +387,69 @@ footer .fine{font-size:13px}
   .snd{padding:10px 11px;gap:10px}
   .snd b{font-size:15px}
 }
-/* Dva stĺpce pod ukážkami zvukov (sprievodca, veľká obrazovka) */
-@media(min-width:901px){.trio.duo{grid-template-columns:repeat(2,1fr)}}
+
+/* Novinka nad nadpisom úvodu */
+.news{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;line-height:1.3;text-decoration:none}
+.news b{flex:none;padding:4px 11px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:13px}
+.news span::after{content:" ↓";color:var(--accent)}
+.news:hover{border-color:var(--accent)}
+
+/* Tmavé pásy na celú šírku: majú vlastné farby, nezávisle od nálady stránky */
+.dark{--ink:#EAF0FB;--muted:#A9B5CF;--accent:#8ED8CC;--accent-ink:#06211D;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--soft:rgba(142,216,204,.13);color:var(--ink);color-scheme:dark}
+.cinema{margin-top:84px;padding:88px 0 80px;scroll-margin-top:64px;overflow:hidden;background:#04060D radial-gradient(ellipse 62% 46% at 50% 47%,#12386B 0%,#0A1D3E 42%,rgba(4,6,13,0) 100%)}
+.cin-head{max-width:44em;margin:0 auto;text-align:center}
+.cin-head h2{font-size:clamp(34px,5.2vw,60px);letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
+.cin-head p:last-child{font-size:19px;line-height:1.55;color:var(--muted);margin-top:18px;text-wrap:pretty}
+.stage{position:relative;margin:52px 0 0;padding:0 0 52px}
+.tv{position:relative;width:min(860px,100% - 170px);margin:0 auto;padding:9px;border-radius:14px;background:#0B0D13;box-shadow:0 0 0 1px #2C313D,0 34px 110px rgba(58,130,246,.30)}
+.tv::before{content:"";position:absolute;left:50%;top:100%;width:26%;height:26px;transform:translateX(-50%);background:linear-gradient(180deg,#1B1F29,#0D1018);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.tv .vid{border-radius:7px;overflow:hidden}
+.tv video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05070F}
+.tv .vid::after{top:auto;right:14px;bottom:14px}
+.remote{position:absolute;right:8px;bottom:0;width:130px;border-radius:24px;border:1px solid #3A4152;box-shadow:0 0 0 5px #0B0D13,0 24px 60px rgba(0,0,0,.65)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line)}
+.cols div{padding:22px 24px 0 0}
+.cols div+div{border-left:1px solid var(--line);padding-left:24px}
+.cols h3{font-size:21px;margin-bottom:6px}
+.cols p{font-size:16px;color:var(--muted)}
+.cin-note{margin-top:40px;text-align:center;font-size:15px;color:var(--muted);text-wrap:balance}
+
+/* Šesť motívov */
+.themes{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:52px 0 0;padding:0;text-align:center}
+.themes img{width:100%;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.themes span{display:block;margin-top:10px;font-size:15px;color:var(--muted)}
+.themes+.trio,.themes~.trio{margin-top:36px}
+
+/* „Smie to tak byť“ */
+.way{margin:76px auto 0;max-width:46em;text-align:center}
+.way h3{font-size:clamp(32px,4.6vw,54px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.way p{margin:20px auto 0;max-width:36em;font-size:18px;color:var(--muted);text-wrap:pretty}
+
+/* Nočná kapitola */
+.dusk{margin-top:96px;padding:84px 0;background:linear-gradient(180deg,#141C3C 0%,#0B1129 62%,#080C1F 100%)}
+.side{display:grid;gap:18px}
+.nights3{display:grid;gap:6px;padding:24px;border:1px solid var(--accent);border-radius:var(--radius);background:var(--soft);color:var(--ink);text-decoration:none}
+.nights3 b{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.15}
+.nights3 span{font-size:15px;line-height:1.55;color:var(--muted)}
+.nights3 em{font-style:normal;font-weight:600;font-size:15px;color:var(--accent);margin-top:6px}
+.nights3 em::after{content:" ↓"}
+.nights3 .moons{display:flex;gap:12px;margin-bottom:8px}
+.moons i{width:22px;height:22px;border-radius:50%;box-shadow:inset -7px -2px 0 0 #F4E3B5}
+@media (max-width:900px){
+  .cinema{margin-top:64px;padding:64px 0 60px}
+  .stage{margin-top:36px;padding-bottom:0}
+  .tv{width:auto;padding:5px;border-radius:10px}
+  .tv .vid{border-radius:6px}
+  .tv .vid::after{width:30px;height:30px;right:8px;bottom:8px}
+  .tv::before{display:none}
+  .remote{position:relative;right:auto;margin:22px auto 0;width:118px;border-radius:18px}
+  .cols{grid-template-columns:1fr;margin-top:36px}
+  .cols div{padding:18px 0}
+  .cols div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .cin-note{margin-top:18px}
+  .themes{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}
+  .way{margin-top:56px}
+  .dusk{margin-top:64px;padding:64px 0}
+}
+/* Otázka otvorená priamym odkazom neostane pod hornou lištou */
+details[id]{scroll-margin-top:84px}

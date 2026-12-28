@@ -48,20 +48,27 @@
   });
 })();
 
-/* Úvod: video dychu beží, len keď ho vidno, a nikdy pri zapnutom Obmedziť pohyb. Ťuknutie ho zastaví aj pustí.
+/* Úvod: videá bežia, len keď ich vidno, a nikdy pri zapnutom Obmedziť pohyb. Ťuknutie video zastaví aj pustí.
    Ukážky nahrávok sa stiahnu až po ťuknutí a hrá vždy len jedna. */
 document.addEventListener('DOMContentLoaded', function () {
-  var btn = document.querySelector('.vid'), v = btn && btn.querySelector('video');
-  if (v) {
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, stopped = calm;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.vid'), function (btn) {
+    var v = btn.querySelector('video'), stopped = calm;
+    if (!v) return;
     var play = function () { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     v.addEventListener('play', function () { btn.classList.add('on'); });
     v.addEventListener('pause', function () { btn.classList.remove('on'); });
     btn.addEventListener('click', function () { if (v.paused) { stopped = false; play(); } else { stopped = true; v.pause(); } });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
-      if (!e[0].isIntersecting) v.pause(); else if (!stopped) play();
+      if (!e[e.length - 1].isIntersecting) v.pause(); else if (!stopped) play();
     }, { threshold: .35 }).observe(v);
+  });
+  // Odkaz priamo na otázku (napríklad /support/#tv) ju rovno rozbalí.
+  function otvor() {
+    var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
   }
+  otvor(); window.addEventListener('hashchange', otvor);
   var a = null, cur = null;
   function off() { if (cur) { cur.setAttribute('aria-pressed', 'false'); cur.style.removeProperty('--p'); } if (a) a.pause(); cur = null; }
   document.addEventListener('click', function (e) {

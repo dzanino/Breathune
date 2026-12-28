@@ -33,8 +33,8 @@
 <link rel="apple-touch-icon" href="/assets/icon.png?v=20261002">
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/novy.css?v=20261229">
-<script src="/novy.js?v=20261227d"></script>
+<link rel="stylesheet" href="/novy.css?v=20261230">
+<script src="/novy.js?v=20261230"></script>
 <link rel="me" href="https://orcid.org/0000-0002-4690-0317">
 <script type="application/ld+json">
 {
@@ -284,6 +284,7 @@
       
       <a class="sk" href="#snore">Noc</a>
       
+      <a href="#tv">TV</a>
       <a href="#zzzentinel">Zzzentinel</a>
       <a class="sk" href="#compare">Cena</a>
       
@@ -329,6 +330,11 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
+<!--NOVINKA:start-->
+
+      <a class="news" href="#tv"><b>Nové</b><span>Dych na veľkej obrazovke</span></a>
+
+<!--NOVINKA:end-->
       <p class="kicker sk">Riadené dýchanie · Šikutova metóda</p>
       
       <h1>Breathune</h1>
@@ -376,7 +382,7 @@
       
       <li class="sk"><b>9 jazykov</b>hlas aj texty</li>
       
-      <li class="sk"><b>Telefón aj hodinky</b>iPhone, Android, Apple Watch, Wear OS</li>
+      <li class="sk"><b>Telefón, hodinky aj TV</b>iPhone, iPad, Android, Apple Watch, Wear OS</li>
       
       <li class="sk"><b>Bez účtu</b>bez reklám, funguje offline</li>
       
@@ -403,6 +409,21 @@
 </section>
 
 <!--UKAZKA:end-->
+<!--TV:start-->
+
+<section class="cinema dark" id="tv">
+  <div class="wrap">
+    <div class="cin-head"><p class="kicker">Nové vo verzii 5.2</p><h2>Dych na veľkej obrazovke</h2><p>Na jogu, pre rodinu alebo na pokojný večer. TV či projektor ukáže len dych: motív, odpočet a slová, ktoré plynú ako text piesne.</p></div>
+    <div class="stage">
+      <div class="tv"><button type="button" class="vid" aria-label="Video z TV: kvet sa pri nádychu rozvinie a pri výdychu zavrie, vedľa plynú slová Nádych, Zadrž a Výdych. Zastaviť alebo spustiť video"><video muted loop playsinline preload="none" width="1280" height="720" poster="/assets/video/tv-sk.webp?v=1"><source src="/assets/video/tv-sk.mp4?v=1" type="video/mp4"></video></button></div>
+      <img class="remote" src="/assets/app/sk/08_ovladac.webp?v=1" width="480" height="967" alt="Telefón ako tmavý ovládač s tlačidlami pauza, ďalšia fáza a koniec" loading="lazy">
+    </div>
+    <div class="cols"><div><h3>Telefón ostáva ovládačom</h3><p>Keď zvolíš Len TV, displej stmavne a ostanú na ňom tri tlačidlá: pauza, ďalšia fáza a koniec.</p></div><div><h3>Vyberieš si raz</h3><p>Dych môže bežať na telefóne aj na TV, alebo len na TV. Po pripojení sa appka opýta jedenkrát a viac ťa nevyrušuje.</p></div><div><h3>Vzduchom aj káblom</h3><p>iPhone a iPad pripojíš cez AirPlay alebo káblom, Android bezdrôtovo alebo káblom, ak to telefón vie. <a href="/support/#tv">Ako pripojiť TV</a></p></div></div>
+    <p class="cin-note">Je to v Breathune aj v Lite. Na Androide už teraz, na iPhone a iPade po vydaní verzie 5.2 v App Store. Voľba Len TV príde na Android s najbližšou aktualizáciou.</p>
+  </div>
+</section>
+
+<!--TV:end-->
 <section class="chapter" id="breathe">
   <div class="wrap">
     <div class="chapter-head">
@@ -457,6 +478,11 @@
       <p class="legend sk"><span><i class="in"></i>nádych</span><span><i class="hold"></i>zadržanie</span><span><i class="out"></i>výdych</span><span>Šírka pásu zodpovedá dĺžke jedného dychu, Sila dychu je nakreslená schematicky.</span></p>
       
 
+<!--MOTIVY:start-->
+
+<ul class="themes" aria-label="Šesť motívov"><li><img src="/assets/motivy/jar.webp?v=1" width="320" height="320" alt="" loading="lazy"><span>Jar</span></li><li><img src="/assets/motivy/leto.webp?v=1" width="320" height="320" alt="" loading="lazy"><span>Leto</span></li><li><img src="/assets/motivy/jesen.webp?v=1" width="320" height="320" alt="" loading="lazy"><span>Jeseň</span></li><li><img src="/assets/motivy/zima.webp?v=1" width="320" height="320" alt="" loading="lazy"><span>Zima</span></li><li><img src="/assets/motivy/rosa.webp?v=1" width="320" height="320" alt="" loading="lazy"><span>Kvapky rosy</span></li><li><img src="/assets/motivy/rozkvet.webp?v=1" width="320" height="320" alt="" loading="lazy"><span>Rozkvet</span></li></ul>
+
+<!--MOTIVY:end-->
       <div class="trio">
         <div class="sk"><h3>Živé motívy</h3><p>Kvet, ktorý sa rozvíja s nádychom, orosené a mrznúce sklo, letný podvečer, dúhové vlny so zenovým záverom.</p></div>
         
@@ -470,14 +496,16 @@
 <div class="sounds"><p>Vypočuj si ich, každá ukážka má 18 sekúnd.</p><div><button type="button" class="snd" data-snd="burka" aria-pressed="false" aria-label="Prehrať: Búrka, St. Raphaël"><span><b>Búrka</b>St. Raphaël</span></button><button type="button" class="snd" data-snd="ocean" aria-pressed="false" aria-label="Prehrať: Ranný oceán, Maldivy"><span><b>Ranný oceán</b>Maldivy</span></button><button type="button" class="snd" data-snd="vietor" aria-pressed="false" aria-label="Prehrať: Vietor v stromoch, San Casciano"><span><b>Vietor v stromoch</b>San Casciano</span></button><button type="button" class="snd" data-snd="praha" aria-pressed="false" aria-label="Prehrať: Štyri ráno, Praha"><span><b>Štyri ráno</b>Praha</span></button></div></div>
 
 <!--ZVUKY:end-->
+<!--VETA:start-->
 
-<div class="trio duo"><div><h3>Breathune je len sprievodca</h3><p>Čísla na obrazovke nie sú skúška. Zadrž dych, len kým ti je to príjemné. Jedno kolo si oddýchni v nádychu, druhé vo výdychu, alebo ho celé vynechaj. Smie to tak byť a je to tak správne.</p></div><div><h3>Dýchajte spolu na veľkej obrazovke</h3><p>TV alebo projektor má od verzie 5.2 vlastný obraz: motív, odpočet a fázy dychu, ktoré sa posúvajú ako text piesne. Telefón ostáva ovládačom. iPhone a iPad pripojíš cez AirPlay alebo káblom, Android bezdrôtovo alebo káblom, ak to telefón vie. Je to aj v Lite. Na Androide už teraz, na iPhone a iPade po vydaní verzie 5.2 v App Store.</p></div></div>
+<div class="way"><h3>Dýchaj po svojom.<br>Smie to tak byť.</h3><p>Čísla na obrazovke nie sú skúška. Zadrž dych, len kým ti je to príjemné. Jedno kolo si oddýchni v nádychu, druhé vo výdychu, alebo ho celé vynechaj. Breathune je len sprievodca.</p></div>
 
-    </div>
+<!--VETA:end-->
+</div>
   </div>
 </section>
 
-<section class="chapter" id="snore">
+<section class="chapter dark dusk" id="snore">
   <div class="wrap">
     <div class="chapter-head">
       <span class="no">02</span>
@@ -499,7 +527,7 @@
         
       </ul>
 
-      <figure class="night">
+      <div class="side"><figure class="night">
         <figcaption class="sk">Ilustračná ukážka · priebeh noci</figcaption>
         
         <div class="nudges"><i style="left:26%"></i><i style="left:41%"></i><i style="left:59%"></i></div>
@@ -517,6 +545,12 @@
           
         </div>
       </figure>
+<!--NOCI:start-->
+
+<a class="nights3" href="#download"><span class="moons" aria-hidden="true"><i></i><i></i><i></i></span><b>Tri noci na vyskúšanie</b><span>V Lite Breathune sleduje Night Guard chrápanie tri noci bez poplatku (na iPhone od verzie 5.2). Ráno uvidíš skóre noci aj jej priebeh.</span><em>Stiahnuť Lite</em></a>
+
+<!--NOCI:end-->
+</div>
     </div>
     <p class="note indent sk">Snore No More je wellness prevencia, nie liečba. Ak v noci prestávaš dýchať alebo sa budíš s lapaním po dychu, vyhľadaj lekára.</p>
     
@@ -599,7 +633,9 @@
           
           <tr class="sk"><th scope="row">Night Guard, rozbor noci a export</th><td class="yes">tri noci, na iPhone od verzie 5.2</td><td class="yes">áno</td></tr>
           
+          <tr class="sk"><th scope="row">Dych na TV alebo projektore</th><td class="yes">áno, na iPhone od verzie 5.2</td><td class="yes">áno, na iPhone od verzie 5.2</td></tr>
           <tr class="sk"><th scope="row">Apple Watch a Wear OS</th><td>nie</td><td class="yes">áno</td></tr>
+          
           
           <tr class="sk"><th scope="row">História</th><td>7 dní</td><td class="yes">neobmedzene</td></tr>
           
@@ -627,6 +663,7 @@
           <tr><th scope="row">Apple Watch</th><td>watchOS 10 a novší, s iPhonom. Vedenie dychu, tep a jemné ťuknutie pri chrápaní.</td></tr>
           <tr><th scope="row">Android</th><td>Android 12 a novší. Všetky programy, tréning aj Night Guard.</td></tr>
           <tr><th scope="row">Wear OS</th><td>S telefónom s Androidom. Vedenie dychu a tep. Ťuknutie pri chrápaní zatiaľ nemá.</td></tr>
+          <tr><th scope="row">TV a projektor</th><td>Z iPhonu a iPadu cez AirPlay alebo káblom, z Androidu bezdrôtovo alebo káblom, ak to telefón vie (na iPhone od verzie 5.2).</td></tr>
           <tr><th scope="row">Mac</th><td>Na Mac s čipom Apple M1 a novším sa dá nainštalovať z App Store, appka na ňom však nie je overená.</td></tr>
           <tr><th scope="row">Lite Breathune</th><td>iPhone a Android, bez hodiniek.</td></tr>
         </tbody>
@@ -652,6 +689,7 @@
       <details class="sk"><summary>Nahráva sa v noci zvuk?</summary><p>Nie. Night Guard spracuje zvuk len v pamäti telefónu, neukladá ho ani neposiela. Zapíše sa čas, dĺžka a sila.</p></details>
       <details class="sk"><summary>Čo znamená skóre noci?</summary><p>Číslo od 0 do 100. Polovicu tvorí podiel noci bez chrápania, zvyšok počet epizód za hodinu a to, koľko z nich bolo hlasných. Od 85 je noc pokojná, od 60 do 84 s miernym chrápaním, nižšie hlučná. O spánkovom apnoe skóre nič nehovorí a vysoké číslo ho nevylučuje. Telefón nechaj na nabíjačke na nočnom stolíku, spodným okrajom k posteli, nie pod vankúšom.</p></details>
       <details class="sk"><summary>Funguje Breathune aj bez hodiniek?</summary><p>Áno. Všetky programy, tréning aj Night Guard bežia v telefóne. Hodinky pridajú tep, vedenie dychu na zápästí a jemné ťuknutie pri chrápaní.</p></details>
+      <details class="sk"><summary>Ako dostanem dych na TV?</summary><p>Na iPhone a iPade otvor Ovládacie centrum, ťukni na Zrkadlenie obrazovky a vyber TV. Na Androide použi premietanie obrazovky v telefóne, napríklad Smart View. Dá sa aj káblom. Potom otvor cvičenie, TV počas neho ukáže len dych. Na Androide už teraz, na iPhone a iPade po vydaní verzie 5.2 v App Store. <a href="/support/#tv">Celý návod</a></p></details>
       <details class="sk"><summary>Čo dostanem na Androide?</summary><p>Breathune má na Androide všetkých šesť programov, vlastné rytmy, osemtýždňový tréning aj Night Guard. Hodinky s Wear OS vedú dych a merajú tep, ťuknutie pri chrápaní zatiaľ nemajú. Lite Breathune má Šikutovu metódu, Relaxáciu <span style="white-space:nowrap">4-7-8</span> a tri noci s Night Guard, cviky proti chrápaniu sú v Lite zatiaľ len na iPhone.</p></details>
       <details class="sk"><summary>Dá sa Breathune používať bez pozerania na displej alebo s väčším písmom?</summary><p>Áno. Cvičením ťa môže viesť hlas alebo len jemné chvenie. Na iPhone appka podporuje VoiceOver, väčšie písmo zo systému aj nastavenie Obmedziť pohyb.</p></details>
       <details class="sk"><summary>Čo je v cene Breathune?</summary><p>Šesť programov, vlastné rytmy, osemtýždňový tréning proti chrápaniu, Night Guard s rozborom noci a appka pre hodinky. Platíš raz, bez predplatného a bez reklám. Nákup platí v obchode, kde si ho urobíš, medzi App Store a Google Play sa neprenáša.</p></details>
@@ -659,6 +697,7 @@
       <details class="sk"><summary>Nespím v izbe sám. Čo s tým?</summary><p>Povedz druhému vopred, že telefón v noci počúva. Zvuk sa síce neukladá, ale zapíše sa aj jeho chrápanie a telefón nerozozná, kto z vás chrápe.</p></details>
       <details class="sk"><summary>Ako údaje zmažem alebo prenesiem na nový telefón?</summary><p>Cvičenia zmažeš v Histórii, noci v Nočnej histórii a odinštalovanie zmaže všetko. Na nový telefón ich môže preniesť systémová záloha (iCloud alebo Google), ak ju máš zapnutú. Medzi iPhonom a Androidom sa neprenášajú.</p></details>
       <details class="sk"><summary>V noci prestávam dýchať. Pomôže mi Breathune?</summary><p>Najprv choď k lekárovi. Môže ísť o spánkové apnoe a to Breathune nevie zistiť ani liečiť. Rozbor noci mu môžeš ukázať ako doplnok.</p></details>
+      
       
       
       
