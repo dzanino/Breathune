@@ -414,6 +414,18 @@ footer .fine{font-size:13px}
 .cols p{font-size:16px;color:var(--muted)}
 .cin-note{margin-top:40px;text-align:center;font-size:15px;color:var(--muted);text-wrap:balance}
 
+/* Apple TV: snímka z appky a text vedľa seba */
+.atv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:72px;padding-top:72px;border-top:1px solid var(--line);scroll-margin-top:64px}
+.atv .tv{width:auto;margin:0 0 26px}
+.atv .tv img{display:block;width:100%;height:auto;border-radius:7px}
+.atv h3{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.01em;margin:10px 0 14px;text-wrap:balance}
+.atv p{font-size:17px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.atv .kicker{font-size:13px;color:var(--accent)}
+.atv ul{list-style:none;margin:18px 0 0;padding:0}
+.atv li{padding:11px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5;color:var(--muted)}
+.atv li b{color:var(--ink)}
+.atv .when{margin-top:12px;font-size:15px;color:var(--ink)}
+
 /* Šesť motívov */
 .themes{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:52px 0 0;padding:0;text-align:center}
 .themes img{width:100%;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
@@ -447,6 +459,8 @@ footer .fine{font-size:13px}
   .cols div{padding:18px 0}
   .cols div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
   .cin-note{margin-top:18px}
+  .atv{grid-template-columns:1fr;gap:24px;margin-top:40px;padding-top:44px}
+  .atv .tv{margin:0}
   .themes{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}
   .way{margin-top:56px}
   .dusk{margin-top:64px;padding:64px 0}
