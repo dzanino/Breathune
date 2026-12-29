@@ -48,3 +48,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://breathune.eu/sitemap.xml
+Sitemap: https://breathune.eu/sitemap.txt
