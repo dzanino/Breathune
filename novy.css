@@ -468,14 +468,15 @@ footer .fine{font-size:13px}
 /* Otázka otvorená priamym odkazom neostane pod hornou lištou */
 details[id]{scroll-margin-top:84px}
 
-/* Breath Share pri autorovi: dva kruhy dýchajú v tom istom rytme (breath_share.py) */
+/* Breath Share pri autorovi: dva kruhy dýchajú v tom istom rytme (breath_share.py).
+   Trieda sa volá kruhy, lebo .pair patrí časti „Dve appky, jedna noc“ (zhoda názvov ju 30. 12. 2026 rozbila). */
 .share{display:grid;grid-template-columns:148px minmax(0,1fr);gap:26px;align-items:center;margin:32px 0 28px;padding:28px 30px;max-width:46em;border-radius:var(--radius);background:var(--soft);scroll-margin-top:84px}
 .share h3{font-size:clamp(25px,3vw,32px);margin-top:6px;text-wrap:balance}
 .author .share .kicker{margin-top:0;color:var(--accent)}
 .share p.small{margin-top:14px}
-.pair{position:relative;height:104px}
-.pair i{position:absolute;top:0;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 50% 42%,var(--orb-a),var(--orb-b));opacity:.82;transform:scale(.5);animation:breathe 12s cubic-bezier(.45,.05,.55,.95) infinite}
-.pair i:first-child{left:0}
-.pair i:last-child{right:0}
-@media (max-width:640px){.share{grid-template-columns:1fr;gap:16px;padding:24px 22px}.pair{width:148px}}
-@media (prefers-reduced-motion:reduce){.pair i{animation:none;transform:scale(.78)}}
+.kruhy{position:relative;height:104px}
+.kruhy i{position:absolute;top:0;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 50% 42%,var(--orb-a),var(--orb-b));opacity:.82;transform:scale(.5);animation:breathe 12s cubic-bezier(.45,.05,.55,.95) infinite}
+.kruhy i:first-child{left:0}
+.kruhy i:last-child{right:0}
+@media (max-width:640px){.share{grid-template-columns:1fr;gap:16px;padding:24px 22px}.kruhy{width:148px}}
+@media (prefers-reduced-motion:reduce){.kruhy i{animation:none;transform:scale(.78)}}

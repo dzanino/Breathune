@@ -257,7 +257,7 @@ body.sc{
 .sc .toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px;}
 .sc .toc a{padding:9px 14px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);}
 .sc .toc a:hover{background:var(--card);}
-.sc .use-demo:focus-visible,.sc .guide-card:focus-visible,.sc .toc a:focus-visible,
+.sc .use-demo:focus-visible,.sc .guide-card:focus-visible,.sc .toc a:focus-visible{outline:2px solid var(--sc-teal);outline-offset:3px;border-radius:12px;}
 @media (max-width:900px){.sc .story-in{grid-template-columns:minmax(0,1fr);gap:20px;padding:30px 24px;}}
 @media (max-width:520px){.sc .guide-cards{grid-template-columns:1fr;}}
 
