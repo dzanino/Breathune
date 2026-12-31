@@ -362,6 +362,10 @@ footer .fine{font-size:13px}
 .shots5 figure{margin:0}
 .shots5 img,.shots5 video{display:block;width:100%;height:auto;aspect-ratio:480/1043;object-fit:cover;border-radius:26px;border:1px solid var(--line);background:#05070F}
 .shots5 figcaption{font-size:15px;line-height:1.45;color:var(--muted);margin-top:12px;text-wrap:balance}
+/* Druhý rad z Androidu: posledný stĺpec sú dvoje okrúhle hodinky vo výške telefónu */
+.look h3{font-size:clamp(22px,2.6vw,30px);margin-top:56px;text-wrap:balance}
+.shots5 .ciferniky{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:480/1043}
+.shots5 .ciferniky img{aspect-ratio:1;border-radius:50%}
 .vid{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:26px}
 .vid:focus-visible,.snd:focus-visible,.shots5:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .vid::after{content:"";position:absolute;right:12px;top:7%;width:34px;height:34px;box-sizing:border-box;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(5,7,15,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='%23fff'%3E%3Cpath d='M14 11l12 7-12 7z'/%3E%3C/svg%3E") center/100%}
