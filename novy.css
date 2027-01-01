@@ -8,7 +8,7 @@
 /* Nálady */
 :root{ /* bez skriptu: svetlá Tichá kniha */
   --bg:#ECEEE9; --bg-grad:none;
-  --ink:#1D221D; --muted:#5B6159; --accent:#3F6F4A; --accent-ink:#F4F7F2;
+  --ink:#1D221D; --muted:#5B6159; --accent:#3B6946; --accent-ink:#F4F7F2;
   --card:#F7F8F4; --line:#D6DAD1; --soft:rgba(63,111,74,.10);
   --orb-a:#5E9A6B; --orb-b:#3F6F4A; --orb-glow:rgba(63,111,74,.18);
   --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif;
@@ -34,7 +34,7 @@
 }
 :root[data-mood="book"]{
   --bg:#ECEEE9; --bg-grad:none;
-  --ink:#1D221D; --muted:#5B6159; --accent:#3F6F4A; --accent-ink:#F4F7F2;
+  --ink:#1D221D; --muted:#5B6159; --accent:#3B6946; --accent-ink:#F4F7F2;
   --card:#F7F8F4; --line:#D6DAD1; --soft:rgba(63,111,74,.10);
   --orb-a:#5E9A6B; --orb-b:#3F6F4A; --orb-glow:rgba(63,111,74,.18);
   --radius:14px; color-scheme:light;
@@ -232,9 +232,9 @@ p{margin:0}
 .get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
 .store{display:grid;gap:2px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--ink);background:var(--card)}
 .store.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.store small{font-size:13px;opacity:.8}
+.store small{font-size:13px;opacity:.9}
 .store strong{font-size:18px}
-.store em{font-style:normal;font-size:14px;opacity:.85}
+.store em{font-style:normal;font-size:14px;opacity:.92}
 .android .get .store:nth-child(1){order:2}
 .android .get .store:nth-child(2){order:1}
 .android .get .store:nth-child(3){order:4}

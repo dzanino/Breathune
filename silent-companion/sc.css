@@ -113,10 +113,10 @@ body.sc{
 .sc .chat-feed{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;}
 .sc .bub{max-width:82%;padding:10px 14px;border-radius:18px;animation:lineIn .4s ease both;}
 .sc .bub .tr{font-weight:600;font-size:15px;line-height:1.4;}
-.sc .bub .or{font-size:12.5px;opacity:.72;margin-top:3px;}
+.sc .bub .or{font-size:12.5px;opacity:.88;margin-top:3px;}
 .sc .bub.me{align-self:flex-end;background:var(--sc-accent);color:var(--accent-ink);border-bottom-right-radius:6px;}
 .sc .bub.other{align-self:flex-start;background:var(--card);color:var(--ink);border-bottom-left-radius:6px;}
-.sc .bub .who{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:3px;}
+.sc .bub .who{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-bottom:3px;}
 .sc .chat-ctrl{display:flex;justify-content:space-between;gap:10px;margin-top:16px;}
 .sc .chat-ctrl button{flex:1;font:600 14px/1 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;padding:13px 10px;border-radius:14px;border:1px solid var(--line);
   background:var(--card);color:var(--ink);}
