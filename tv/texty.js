@@ -28,7 +28,8 @@ var TEXTY = {
   "day": "Krátka pauza uprostred dňa",
   "evening": "Čas spomaliť pred spaním",
   "controls": "Stredom ovládača cvičenie pozastavíš, tlačidlom Späť ho ukončíš.",
-  "more": "Ďalšie cvičenia, motívy a zvuky nájdeš v aplikácii Breathune."
+  "more": "Ďalšie cvičenia, motívy a zvuky nájdeš v aplikácii Breathune.",
+  "thanks": "Ďakujeme, že dýchaš s nami. Ty ďakovať nemusíš, hlavne nech je ti dobre. A ak nás chceš potešiť, napíš pár slov v App Store alebo Google Play."
  },
  "en": {
   "inhale": "Breathe in",
@@ -58,7 +59,8 @@ var TEXTY = {
   "day": "A short pause in your day",
   "evening": "Time to slow down before sleep",
   "controls": "Press the center of the remote to pause, Back to end.",
-  "more": "Find more exercises, themes and sounds in the Breathune app."
+  "more": "Find more exercises, themes and sounds in the Breathune app.",
+  "thanks": "Thank you for breathing with us. No need to thank us back, as long as you feel at ease. And if you’d like to make our day, leave a few words on the App Store or Google Play."
  },
  "cs": {
   "inhale": "Nádech",
@@ -88,7 +90,8 @@ var TEXTY = {
   "day": "Krátká pauza uprostřed dne",
   "evening": "Čas zpomalit před spaním",
   "controls": "Středem ovladače cvičení pozastavíš, tlačítkem Zpět ho ukončíš.",
-  "more": "Další cvičení, motivy a zvuky najdeš v aplikaci Breathune."
+  "more": "Další cvičení, motivy a zvuky najdeš v aplikaci Breathune.",
+  "thanks": "Děkujeme, že dýcháš s námi. Ty děkovat nemusíš, hlavně ať je ti dobře. A jestli nás chceš potěšit, napiš pár slov v App Store nebo Google Play."
  },
  "de": {
   "inhale": "Einatmen",
@@ -118,7 +121,8 @@ var TEXTY = {
   "day": "Eine kurze Pause am Tag",
   "evening": "Zeit, vor dem Schlafen langsamer zu werden",
   "controls": "Drücke die Mitte der Fernbedienung für eine Pause, Zurück zum Beenden.",
-  "more": "Weitere Übungen, Motive und Klänge findest du in der App Breathune."
+  "more": "Weitere Übungen, Motive und Klänge findest du in der App Breathune.",
+  "thanks": "Danke, dass du mit uns atmest. Du musst dich nicht bedanken, Hauptsache, es geht dir gut. Und wenn du uns eine Freude machen möchtest, schreib ein paar Worte im App Store oder bei Google Play."
  },
  "fr": {
   "inhale": "Inspire",
@@ -148,7 +152,8 @@ var TEXTY = {
   "day": "Une petite pause dans ta journée",
   "evening": "L’heure de ralentir avant de dormir",
   "controls": "Appuie au centre de la télécommande pour faire une pause, sur Retour pour terminer.",
-  "more": "Retrouve d’autres exercices, thèmes et sons dans l’app Breathune."
+  "more": "Retrouve d’autres exercices, thèmes et sons dans l’app Breathune.",
+  "thanks": "Merci de respirer avec nous. Pas besoin de nous remercier, l’essentiel est que tu te sentes bien. Et si tu veux nous faire plaisir, laisse quelques mots sur l’App Store ou Google Play."
  },
  "it": {
   "inhale": "Inspira",
@@ -178,7 +183,8 @@ var TEXTY = {
   "day": "Una breve pausa nella giornata",
   "evening": "È ora di rallentare prima di dormire",
   "controls": "Premi il centro del telecomando per mettere in pausa, Indietro per terminare.",
-  "more": "Trovi altri esercizi, temi e suoni nell’app Breathune."
+  "more": "Trovi altri esercizi, temi e suoni nell’app Breathune.",
+  "thanks": "Grazie perché respiri con noi. Non serve ringraziarci, l’importante è che tu stia bene. E se vuoi farci felici, lascia due parole sull’App Store o su Google Play."
  },
  "pl": {
   "inhale": "Wdech",
@@ -208,7 +214,8 @@ var TEXTY = {
   "day": "Krótka przerwa w ciągu dnia",
   "evening": "Czas zwolnić przed snem",
   "controls": "Naciśnij środek pilota, aby wstrzymać, Wstecz, aby zakończyć.",
-  "more": "Więcej ćwiczeń, motywów i dźwięków znajdziesz w aplikacji Breathune."
+  "more": "Więcej ćwiczeń, motywów i dźwięków znajdziesz w aplikacji Breathune.",
+  "thanks": "Dziękujemy, że oddychasz z nami. Ty dziękować nie musisz, najważniejsze, żeby było ci dobrze. A jeśli chcesz sprawić nam radość, napisz kilka słów w App Store albo Google Play."
  },
  "es": {
   "inhale": "Inspira",
@@ -238,7 +245,8 @@ var TEXTY = {
   "day": "Una pausa breve en mitad del día",
   "evening": "Hora de bajar el ritmo antes de dormir",
   "controls": "Pulsa el centro del mando para pausar y Atrás para terminar.",
-  "more": "Encuentra más ejercicios, temas y sonidos en la app Breathune."
+  "more": "Encuentra más ejercicios, temas y sonidos en la app Breathune.",
+  "thanks": "Gracias por respirar con nosotros. No hace falta que nos lo agradezcas, lo importante es que estés a gusto. Y si quieres alegrarnos el día, deja unas palabras en el App Store o en Google Play."
  },
  "pt": {
   "inhale": "Inspire",
@@ -268,6 +276,7 @@ var TEXTY = {
   "day": "Uma pausa curta no meio do dia",
   "evening": "Hora de desacelerar antes de dormir",
   "controls": "Pressione o centro do controle para pausar e Voltar para encerrar.",
-  "more": "Encontre mais exercícios, temas e sons no app Breathune."
+  "more": "Encontre mais exercícios, temas e sons no app Breathune.",
+  "thanks": "Obrigado por respirar com a gente. Não precisa agradecer, o importante é você se sentir bem. E se quiser nos deixar felizes, escreva algumas palavras na App Store ou no Google Play."
  }
 };

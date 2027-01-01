@@ -157,7 +157,7 @@
     if (!moving) {
       $("message").querySelector("h2").textContent = now === 3 ? T.finished : T.name;
       $("message").querySelector(".info").textContent = tidy(now === 3 ? T.done : T.rounds + ": 1\u00A0 · \u00A02\u00A0" + T.min);
-      $("message").querySelector(".safety").textContent = now === 3 ? "" : tidy(T.safety);
+      $("message").querySelector(".safety").textContent = tidy(now === 3 ? T.thanks : T.safety);
     }
     var list = now === 0 ? [[T.start, begin, 1]] : now === 2 ? [[T.resume, resume, 1], [T.next, function () { enter(s.index + 1); }], [T.end, close]] : now === 3 ? [[T.again, begin, 1], [T.close, close]] : [];
     var box = $("controls").querySelector(".buttons");
