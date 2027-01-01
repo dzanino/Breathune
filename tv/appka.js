@@ -45,7 +45,7 @@ if (!/(^|\.)breathune\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) 
   function begin() {
     s.started = true; s.finished = false; s.running = true;
     Zvuk.wake();
-    saver(false);
+    Bdenie.check();
     Meranie.session();
     enter(0);
   }
@@ -53,13 +53,13 @@ if (!/(^|\.)breathune\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) 
     s.running = false; s.finished = true;
     Zvuk.stopBreath();
     Zvuk.finish();
-    saver(true);
+    Bdenie.touch();
     Meranie.done();
     show();
   }
-  function pause() { if (!s.running) return; s.running = false; Zvuk.stopBreath(); saver(true); show(); }
-  function resume() { if (!s.started || s.running || s.finished) return; s.running = true; saver(false); Meranie.skip(); if (!s.elapsed) Zvuk.phase(phase().type, phase().duration); show(); }
-  function close() { s.open = s.started = s.running = s.finished = false; Zvuk.stopBreath(); saver(true); go("home"); }
+  function pause() { if (!s.running) return; s.running = false; Zvuk.stopBreath(); Bdenie.touch(); show(); }
+  function resume() { if (!s.started || s.running || s.finished) return; s.running = true; Bdenie.check(); Meranie.skip(); if (!s.elapsed) Zvuk.phase(phase().type, phase().duration); show(); }
+  function close() { s.open = s.started = s.running = s.finished = false; Zvuk.stopBreath(); Bdenie.touch(); go("home"); }
   function playPause() { if (!s.open) return; if (!s.started || s.finished) begin(); else if (s.running) pause(); else resume(); }
   function tick(dt) {
     if (!s.open || !s.started || s.finished) return null;
@@ -130,9 +130,35 @@ if (!/(^|\.)breathune\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) 
       state: function () { return state + (context ? ", " + context.state : ""); }
     };
   })();
-  function saver(on) {
-    try { webapis.appcommon.setScreenSaver(on ? webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_ON : webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_OFF); } catch (e) {  }
-  }
+  var Bdenie = (function () {
+    var IDLE = 10 * 60 * 1000, film = $("film"), lock = null, asking = false, refused = !navigator.wakeLock, until = 0, app = null;
+    var tv = TEST && query.has("film") || /\bTV\b|SmartTV|Tizen|Web0S|webOS|BRAVIA|AFT[A-Z]|HbbTV|VIDAA/i.test(navigator.userAgent);
+    function wanted() { return !document.hidden && (s.running || performance.now() < until); }
+    function ask() {
+      if (lock || asking || refused) return;
+      asking = true;
+      navigator.wakeLock.request("screen").then(function (x) {
+        asking = false; lock = x;
+        x.addEventListener("release", function () { if (lock === x) lock = null; });
+        check();
+      }, function () { asking = false; refused = true; check(); });
+    }
+    function check() {
+      var on = wanted();
+      if (on) ask(); else if (lock) { var old = lock; lock = null; old.release().catch(function () { }); }
+      if (on && (tv || refused)) { if (film.paused) { var p = film.play(); if (p) p.catch(function () { }); } } else if (!film.paused) film.pause();
+      if (app !== on) {
+        app = on;
+        try { webapis.appcommon.setScreenSaver(webapis.appcommon.AppCommonScreenSaverState[on ? "SCREEN_SAVER_OFF" : "SCREEN_SAVER_ON"]); } catch (e) {  }
+      }
+    }
+    setInterval(check, 5000);
+    return {
+      check: check,
+      touch: function () { until = performance.now() + IDLE; check(); },
+      state: function () { return (wanted() ? "bdie" : "nebdie") + ", žiadosť " + (lock ? "áno" : refused ? "nejde" : "nie") + ", film " + (film.paused ? "nie" : "áno " + film.currentTime.toFixed(1)); }
+    };
+  })();
   function set(element, on, name) { element.classList.toggle(name || "on", on); }
   function words(box, text) {
     var old = box.querySelector("p.on");
@@ -252,6 +278,7 @@ if (!/(^|\.)breathune\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) 
     if (now - last < 300) return;
     last = now;
     Zvuk.wake();
+    Bdenie.touch();
     if (screen === "gate") { enterFromGate(); return; }
     if (skipIntro()) return;
     if (screen === "session" && s.running) { pause(); return; }
@@ -271,6 +298,7 @@ if (!/(^|\.)breathune\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) 
   }
   document.addEventListener("keydown", function (e) {
     var k = e.keyCode;
+    if (screen !== "gate") Bdenie.touch();
     if (k === 13 || k === 32) { if (!e.repeat) press(); e.preventDefault(); return; }
     if (k === 10009 || k === 27 || k === 8) { if (!back() && onTv) tizen.application.getCurrentApplication().exit(); e.preventDefault(); return; }
     if (k === 10252 || k === 415 || k === 19) { Zvuk.wake(); if (k !== 415 || !s.running) if (k !== 19 || s.running) playPause(); e.preventDefault(); return; }
@@ -282,7 +310,7 @@ if (!/(^|\.)breathune\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) 
   document.addEventListener("click", function (e) { press(e.target.closest ? e.target.closest("button") : null, true); });
   document.addEventListener("mouseover", function (e) { var b = e.target.closest && e.target.closest("button"); if (b && b !== focused) focus(b); });
   window.addEventListener("popstate", function () { if (screen === "session") { back(); if (screen === "session") history.pushState(1, ""); } });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); else Meranie.skip(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); else Meranie.skip(); Bdenie.check(); });
   if (onTv) try { ["MediaPlayPause", "MediaPlay", "MediaPause"].forEach(function (k) { tizen.tvinputdevice.registerKey(k); }); } catch (e) {  }
   var introFrom = -1, leaveFrom = -1, leaveLength = 1, clock = 0, homeAt = 0;
   function intro() {
@@ -335,7 +363,7 @@ if (!/(^|\.)breathune\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) 
         if (tested < 2000) return;
         slow = rate(recent) < 48 ? slow + 1 : 0;
         if (slow === 2 && quality > 0.6 && !query.has("plne")) { quality = quality === 1 ? 0.8 : 0.6; resize(); slow = 0; }
-        if (TEST) TEST.report("priebeh", stats(recent), Zvuk.state());
+        if (TEST) TEST.report("priebeh", stats(recent), Zvuk.state() + "; " + Bdenie.state());
         tested = 0; recent = [];
       },
       done: function () { if (TEST) TEST.report("cvičenie", stats(all), Zvuk.state()); },
@@ -382,9 +410,9 @@ if (!/(^|\.)breathune\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) 
       $("hints").style.top = Math.round(Obraz.hintY()) + "px";
       if (TEST) TEST.report("štart", null, Zvuk.state());
       requestAnimationFrame(frame);
-      if (onTv) intro(); else go("gate");
+      if (onTv) { Bdenie.touch(); intro(); } else go("gate");
       if (TEST && query.has("rovno")) { s.open = true; go("session"); }
     }).catch(fail);
   } catch (e) { fail(e); }
-  if (TEST && query.has("rovno")) window.skuska = { s: s, enter: enter, begin: begin, pause: pause, choose: choose, go: go, theme: nextTheme, plan: function () { return PLAN; }, obraz: Obraz };
+  if (TEST && query.has("rovno")) window.skuska = { s: s, enter: enter, begin: begin, pause: pause, choose: choose, go: go, bdenie: Bdenie, theme: nextTheme, plan: function () { return PLAN; }, obraz: Obraz };
 })();
