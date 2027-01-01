@@ -1,21 +1,13 @@
-/*
- * Obraz skúšobnej verzie: prepis kreslenia z Android TV (android/tv/.../gl: TvGl, TvScene, TvMotion, TvIntroScene).
- * Motív Jar a úvod so Šikutovou vlnou. Rozmery sú v bodoch obrazovky 1920 x 1080.
- */
+/*! © 2026-2027 Ján Šikuta, breathune.eu. Všetky práva vyhradené. All rights reserved. */
 var Obraz = (function () {
   "use strict";
   var W = 1920, H = 1080, STRIDE = 16, SOLID = 1000, EDGE = 1.6, PI = Math.PI;
-  var MESH = 0, GLOW = 1, OVAL = 2, SPRITE = 3, PETAL = 4;
-  var PETAL_SIDE = 0.12, PETAL_END = 0.07;
+  var MESH = 0, GLOW = 1, OVAL = 2, SPRITE = 3;
   var sin = Math.sin, cos = Math.cos, abs = Math.abs, min = Math.min, max = Math.max, exp = Math.exp, floor = Math.floor, sqrt = Math.sqrt;
-
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function mix(a, b, k) { return a + (b - a) * k; }
   function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
   function wrap(x) { return x - floor(x); }
-
-  // MARK: Programy pre grafický čip (rovnaké ako v Androide)
-
   var VARY = "varying vec2 q; varying vec4 a; varying vec4 b; varying vec4 p; varying vec2 n;\n";
   var VERTEX = "attribute vec2 aPos; attribute vec2 aQ; attribute vec4 aA; attribute vec4 aB; attribute vec4 aP;\n" +
     "uniform vec2 uSize; uniform float uNoise;\n" + VARY +
@@ -34,16 +26,11 @@ var Obraz = (function () {
     " gl_FragColor = grain(pre(c));\n}",
     "float ellipse(vec2 l, vec2 r) { float k = length(l / r); return k * (k - 1.0) / max(length(l / (r * r)), 0.0002); }\n" +
     "void main() { float d = ellipse(q, p.xy - p.z); gl_FragColor = pre(vec4(a.rgb, a.a * (1.0 - smoothstep(-p.z, p.z, d)))); }",
-    "void main() { gl_FragColor = texture2D(uTex, q) * a; }",
-    "void main() {\n vec4 t = texture2D(uTex, q); vec4 c = mix(a, b, clamp(p.x, 0.0, 1.0)); c.rgb *= t.r * 1.25;\n" +
-    " vec4 o = pre(c) * t.g; float e = t.a * 0.25; o = o * (1.0 - e) + vec4(e); float s = b.a * t.b;\n" +
-    " gl_FragColor = (o + vec4(b.rgb * 0.20 * s, s) * (1.0 - o.a)) * p.w;\n}"
+    "void main() { gl_FragColor = texture2D(uTex, q) * a; }"
   ];
   var SPREAD = "void main() { vec4 g = texture2D(uGrainTex, n); gl_FragColor = vec4(texture2D(uTex, q).rgb + (g.r + g.a - 1.0) * uGrain, 1.0); }";
-
   var gl = null, webgl2 = false;
   var NAMES = ["aPos", "aQ", "aA", "aB", "aP"], PARTS = [2, 2, 4, 4, 4];
-
   function program(fragment) {
     var id = gl.createProgram();
     [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, HEAD + fragment]].forEach(function (x) {
@@ -62,8 +49,6 @@ var Obraz = (function () {
     return { id: id, size: gl.getUniformLocation(id, "uSize"), noise: gl.getUniformLocation(id, "uNoise"),
       scale: gl.getUniformLocation(id, "uScale"), grain: gl.getUniformLocation(id, "uGrain") };
   }
-
-  /** Vrcholy jednej snímky a poradie kreslenia. Pole je pripravené vopred, pri kreslení nevznikajú nové objekty. */
   function Batch(capacity) {
     this.d = new Float32Array(capacity * STRIDE);
     this.at = 0;
@@ -112,13 +97,9 @@ var Obraz = (function () {
       }
     }
   };
-
   var programs, spread, noise, canvas = null, soft, sharp, introBatch, whole, tex = {};
   var CIRCLE = 96, COS = new Float32Array(97), SIN = new Float32Array(97);
   for (var c = 0; c <= CIRCLE; c++) { COS[c] = cos(2 * PI * c / CIRCLE); SIN[c] = sin(2 * PI * c / CIRCLE); }
-
-  // MARK: Obrázky
-
   function texture(filter, small, wrapping) {
     var id = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, id);
@@ -128,8 +109,6 @@ var Obraz = (function () {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrapping);
     return id;
   }
-
-  /** Obrázok s farbou vynásobenou krytím, ako ho čaká miešanie. */
   function picture(source, mips) {
     var id = texture(gl.LINEAR, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR, gl.CLAMP_TO_EDGE);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -139,7 +118,6 @@ var Obraz = (function () {
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     return id;
   }
-
   function grainTexture() {
     var id = texture(gl.NEAREST, gl.NEAREST, gl.REPEAT), bytes = new Uint8Array(64 * 64 * 2), seed = 7;
     for (var i = 0; i < bytes.length; i++) { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; bytes[i] = seed >>> 23; }
@@ -147,35 +125,6 @@ var Obraz = (function () {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE_ALPHA, 64, 64, 0, gl.LUMINANCE_ALPHA, gl.UNSIGNED_BYTE, bytes);
     return id;
   }
-
-  /** Lupeň: R vyklenutie a žilky, G obrys, B tieň pod ním, A svetlý okraj (výpočet z TvPictures.petal). */
-  function petalTexture() {
-    var w = 256, h = 512, wide = 200, long = 330, bytes = new Uint8Array(w * h * 4), at = 0;
-    function byte(x) { return clamp(floor(x * 255 + 0.5), 0, 255); }
-    for (var j = 0; j < h; j++) {
-      var uy = (j + 0.5) / h * (1 + 2 * PETAL_END) - PETAL_END, y = clamp(uy, 0, 1), half;
-      if (y >= 0.06) {
-        var t = clamp((0.96 - sqrt(max(0.96 * 0.96 - 0.08 * (1 - y), 0))) / 0.04, 0, 1);
-        half = 0.5 - ((1 - t) * (1 - t) * 0.5 - 0.08 * t * (1 - t) + 0.40 * t * t);
-      } else half = 0.1 * sqrt(clamp((y - 0.005) / 0.055, 0, 1));
-      for (var i = 0; i < w; i++) {
-        var ux = (i + 0.5) / w * (1 + 2 * PETAL_SIDE) - PETAL_SIDE;
-        var d = max((abs(ux - 0.5) - half) * wide * 0.96, max(0.005 - uy, uy - 1) * long);
-        var inside = clamp(0.5 - d, 0, 1), edge = inside * clamp(1 - abs(d + 0.8) / 1.2, 0, 1) * 0.14;
-        var s = clamp((ux - 0.5) / max(half, 0.02), -1.3, 1.3), f = s * 3.5 + 0.5;
-        var vein = smooth(0.72, 1, abs(f - floor(f) - 0.5) * 2) * smooth(0, 0.25, y), fold = exp(-s * s * 90) * smooth(0.05, 0.35, y);
-        var shade = (1 - 0.10 * s - 0.05 * s * s) * (1 - 0.055 * vein) * (1 - 0.10 * fold);
-        var shadow = 0.38 * exp(-max(d, 0) / 6) * (1 - inside);
-        bytes[at++] = byte(shade / 1.25); bytes[at++] = byte(inside); bytes[at++] = byte(shadow); bytes[at++] = byte(edge / 0.25);
-      }
-    }
-    var id = texture(gl.LINEAR, gl.LINEAR_MIPMAP_LINEAR, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    return id;
-  }
-
-  /** Plátno mimo obrazovky pre mäkké vrstvy, ak sa dá, s jemnejšími odtieňmi. */
   function softCanvas(width, height) {
     function make(inner, type) {
       var t = texture(gl.LINEAR, gl.LINEAR, gl.CLAMP_TO_EDGE), frame = gl.createFramebuffer();
@@ -196,9 +145,6 @@ var Obraz = (function () {
     }
     return made || make(gl.RGBA, gl.UNSIGNED_BYTE);
   }
-
-  // MARK: Náhoda s pevným semienkom (rovnaká postupnosť ako v Androide), spočítaná raz
-
   function dice(seed, count) {
     var s = BigInt(seed), out = [];
     for (var i = 0; i < count; i++) {
@@ -207,32 +153,38 @@ var Obraz = (function () {
     }
     return out;
   }
-  var BREEZE = (function () {
-    var d = dice(4242, 24 * 6), at = 0, list = [];
-    function next(a, b) { var x = d[at++]; return a === undefined ? x : a + (b - a) * x; }
-    for (var i = 0; i < 24; i++) {
-      var o = { whole: i % 3 === 0, depth: next() };
-      o.speed = (o.whole ? 13 : 20) + 16 * o.depth;
-      o.phase = next() * 6.28; o.way = next(); o.y = next();
-      o.spin = next(0.10, 0.22) * (i % 2 === 0 ? 1 : -1);
-      if (!o.whole) o.roll = next(0.6, 1.2);
-      list.push(o);
-    }
+  function draws(seed, count, ranges, skip) {
+    var d = dice(seed, (skip || 0) + count * ranges.length), at = skip || 0, list = [];
+    for (var i = 0; i < count; i++) list.push(ranges.map(function (r) { return r ? r[0] + (r[1] - r[0]) * d[at++] : d[at++]; }));
     return list;
-  })();
-
-  // MARK: Pohyb: dych, presun kruhu a oblúk priebehu (TvMotion)
-
+  }
+  var HAZE = draws(606, 10, [0, 0, 0, 0, [0.050, 0.105], [0.05, 0.12], 0]);
+  var DROPS = draws(8723, 84, [0, 0, 0, 0]);
+  var RUNS = draws(8723, 6, [[0.06, 0.94], [0.04, 0.66], [40, 170], [2.4, 4.4]], 84 * 4);
+  var GLINTS = draws(9090, 18, [0, 0, [0.5, 1.1], [0.004, 0.011]]);
+  var CRYSTALS = draws(20260619, 30, [0, 0, 0, [0.012, 0.034], 0, [0.35, 0.75]]);
+  var FLAKES = draws(1224, 26, [0, 0, 0, 0, 0]);
   var CALM = 9.0, INTRO_LENGTH = 3.6;
-  var f = { cx: W / 2, cy: H / 2, unit: H * 0.62, stage: 0, fill: 0.5, hold: 0, progress: 0, ring: 0, lastRing: 0, time: 0 };
+  var f = { cx: W / 2, cy: H / 2, unit: H * 0.62, stage: 0, fill: 0.5, hold: 0, progress: 0, ring: 0, lastRing: 0, time: 0, fog: 0, frost: 0, top: [0.10, 0.40, 0.46], bottom: [0.03, 0.12, 0.18] };
   var clock = 0, active = 0, sessionFill = 0, index = -1, appear = 0;
   var FIGURE_X = 486, FIGURE_Y = 540, FIGURE_UNIT = 864;
-
   function resetClock() { clock = (Math.floor(Math.random() * 400) + 12 + 0.5) * CALM - INTRO_LENGTH; }
   function ease(v, target, rate, dt) { return v + (target - v) * (1 - exp(-dt * rate)); }
-
-  /** live = {fill, progress, index, hold} alebo null mimo cvičenia */
-  function step(dt, session, live, visible) {
+  var theme = "dew", leaving = null, arrive = 1;
+  function setTheme(name) { if (name === theme) return; leaving = theme; theme = name; arrive = 0; }
+  var wasHold = false, fogScale = 1, holdStart = -1;
+  function fog(hold) {
+    var clear = 1 - f.fill;
+    if (hold !== wasHold) {
+      if (hold) holdStart = max(0, clear * fogScale);
+      else { fogScale = clear > 0.05 ? min(1, (holdStart < 0 ? 1 : holdStart) * 0.56 / clear) : 1; holdStart = -1; }
+      wasHold = hold;
+    }
+    var p = f.progress;
+    f.fog = hold && holdStart >= 0 ? max(0, holdStart * (1 - 0.42 * p) + (0.05 * sin(p * 6.3) + 0.03 * sin(p * 11)) * holdStart) : max(0, clear * fogScale);
+    if (f.fill > 0.95) fogScale = 1;
+  }
+  function step(dt, session, live, visible, tint) {
     clock += dt;
     if (visible) appear = min(1, appear + dt / 0.7);
     f.stage = ease(f.stage, session ? 1 : 0, 3.2, dt);
@@ -251,19 +203,20 @@ var Obraz = (function () {
     f.ring = live ? max(k, f.ring - dt / 0.35) : max(0, f.ring - dt / 0.35);
     f.lastRing = max(0, f.lastRing - dt / 0.45);
     f.hold = ease(f.hold, live && live.hold ? 1 : 0, 7, dt);
+    for (var i = 0; i < 3; i++) { f.top[i] = ease(f.top[i], tint[0][i], 2.5, dt); f.bottom[i] = ease(f.bottom[i], tint[1][i], 2.5, dt); }
+    arrive = min(1, arrive + dt / 1.1);
+    if (arrive >= 1) leaving = null;
+    fog(!!(live && live.hold));
+    f.frost += (f.fog - f.frost) * (1 - Math.pow(1 - (f.fog > f.frost ? 0.35 : 0.08), dt * 30));
   }
-
-  // MARK: Motív Jar (TvScene)
-
-  var P = [0.55, 0.80, 0.48, 0.95, 0.72, 0.80, 0.99, 0.93, 0.68, 0.80, 0.92, 0.78];
-  var fade = 1;
-
-  function glow(out, x, y, rx, ry, r, g, b, alpha, softness, r2, g2, b2, alpha2, mid) {
+  var COLORS = { dew: [0.14, 0.60, 0.64, 0.18, 0.66, 0.54, 0.22, 0.72, 0.74, 0.30, 0.74, 0.62], winter: [0.62, 0.76, 0.88, 0.74, 0.84, 0.92, 0.52, 0.64, 0.78, 0.86, 0.92, 0.97] };
+  var P = COLORS.dew, fade = 1;
+  function glow(out, x, y, rx, ry, angle, r, g, b, alpha, softness, r2, g2, b2, alpha2, mid) {
     out.use(GLOW, null);
     out.a(r, g, b, alpha * fade);
     out.b(r2 || 0, g2 || 0, b2 || 0, (alpha2 || 0) * fade);
     out.p(softness, mid || 0, 0, 0);
-    out.quad(x, y, rx, ry, 1, 0, -1, -1, 1, 1);
+    out.quad(x, y, rx, ry, angle ? cos(angle) : 1, angle ? sin(angle) : 0, -1, -1, 1, 1);
   }
   function oval(x, y, hw, hh, r, g, b, alpha, softness) {
     sharp.use(OVAL, null);
@@ -295,7 +248,6 @@ var Obraz = (function () {
       oval(x + sin(to * 2 * PI) * r, y - cos(to * 2 * PI) * r, half + 0.5, half + 0.5, 1, 1, 1, alpha * 0.8, 0.5);
     }
   }
-  /** Dychová vlna: linka po obvode elipsy, farba prechádza z a do b a späť. */
   function wave(x, y, w, h, angle, ia, aa, ib, ba, line) {
     var co = cos(angle), si = sin(angle), half = line / 2, out = half + EDGE;
     var px0 = 0, py0 = 0, nx0 = 0, ny0 = 0, r0 = 0, g0 = 0, b0 = 0, a0 = 0;
@@ -320,76 +272,169 @@ var Obraz = (function () {
     }
   }
   var CORNERS = [0, 1, 2, 1, 3, 2];
-
-  function petals(d, count, offset, sway, ia, ib) {
-    var len = d / 2 * (0.48 + 0.60 * f.fill), wide = d * (0.22 + 0.08 * f.fill);
-    sharp.use(PETAL, tex.petal);
-    sharp.a(P[ia], P[ia + 1], P[ia + 2], 0.98);
-    sharp.b(P[ib], P[ib + 1], P[ib + 2], 0.93);
-    var hw = wide * (0.5 + PETAL_SIDE), hh = len * (0.5 + PETAL_END);
-    for (var i = 0; i < count; i++) {
-      var an = (i / count * 360 + offset + sway) * PI / 180, r = len / 2 - d * 0.04, co = cos(an), si = sin(an);
-      var x = f.cx + si * r, y = f.cy - co * r;
-      for (var j = 0; j < 6; j++) {
-        var k = CORNERS[j], u = k & 1, v = k >> 1, lx = hw * (2 * u - 1), ly = hh * (2 * v - 1);
-        sharp.p(v ? 1 + PETAL_END : -PETAL_END, 0, 0, fade);
-        sharp.v(x + lx * co - ly * si, y + lx * si + ly * co, u, v);
-      }
+  function band(out, x, y, r0, r1, step, a0, a1, e0, e1, half) {
+    out.use(MESH, null);
+    half = half || SOLID; e0 = e0 || 0; e1 = e1 || 0;
+    var k0 = a0 * fade, k1 = a1 * fade;
+    function point(i, r, k, e) { out.p(e, half, 0, 0); out.a(k, k, k, k); out.v(x + COS[i] * r, y + SIN[i] * r, 0, 0); }
+    for (var i = 0; i < CIRCLE; i += step) {
+      var j = i + step;
+      point(i, r1, k1, e1); point(j, r1, k1, e1); point(i, r0, k0, e0);
+      if (r0 > 0) { point(i, r0, k0, e0); point(j, r1, k1, e1); point(j, r0, k0, e0); }
     }
   }
-
-  function spring() {
-    var light = appear * appear * (3 - 2 * appear), x = f.cx, y = f.cy, u = f.unit, t = f.time, open = f.fill, i;
-    soft.begin(); sharp.begin();
-    fade = light;
+  function vertical(top, a, bottom, b) {
     soft.use(MESH, null); soft.p(0, SOLID, 0, 0);
-    for (i = 0; i < 6; i++) {
-      var k = CORNERS[i], low = k >> 1;
-      mesh(soft, k & 1 ? W : 0, low ? H : 0, low ? 0.07 : 0.10, low ? 0.14 : 0.16, low ? 0.16 : 0.14, 1);
+    for (var i = 0; i < 6; i++) {
+      var k = CORNERS[i], low = k >> 1, c = low ? bottom : top;
+      mesh(soft, k & 1 ? W : 0, low ? H : 0, c[0], c[1], c[2], low ? b : a);
     }
-    glow(soft, x, y, u * 0.62, u * 0.62, P[0], P[1], P[2], 0.22 + 0.28 * open, 1);
-    // vlny dychu
-    var grow = 0.7 + 0.6 * open;
-    for (i = 0; i < 6; i++) {
-      var w = u * (0.30 + i * 0.13) * grow / 2, h = u * (0.26 + i * 0.11) * grow / 2, an = (t * (4 + i * 2.5) + i * 20) * PI / 180, ia = i % 4 * 3;
-      if (i % 2 === 0) {
-        var ga = 0.06 + 0.10 * open, r = min(120, h), ic = (i + 2) % 4 * 3;
-        glow(soft, x, y, r, r, P[ia], P[ia + 1], P[ia + 2], ga, 0, P[ic], P[ic + 1], P[ic + 2], ga * 0.4, 0.5);
+  }
+  function tone(into, r, g, b) {
+    var keep = 1 - f.fog * 0.22, gray = r * 0.213 + g * 0.715 + b * 0.072;
+    into[0] = (gray + (r - gray) * keep) * 0.90; into[1] = (gray + (g - gray) * keep) * 0.90; into[2] = (gray + (b - gray) * keep) * 0.90;
+  }
+  var TOP = [0, 0, 0], BOTTOM = [0, 0, 0], C = [0, 0, 0];
+  function blob(i, bx, by, scale, speed, phase) {
+    var d = f.unit * scale, r = d * 0.56;
+    tone(C, P[i], P[i + 1], P[i + 2]);
+    glow(soft, f.cx + (bx + sin(f.time * speed + phase) * 0.10) * d, f.cy + (by + cos(f.time * speed * 0.8 + phase) * 0.10) * d, r, r, 0, C[0], C[1], C[2], 0.55, 0.6);
+  }
+  function backdrop() {
+    tone(TOP, f.top[0], f.top[1], f.top[2]);
+    tone(BOTTOM, f.bottom[0], f.bottom[1], f.bottom[2]);
+    vertical(TOP, 1, BOTTOM, 1);
+    blob(0, -0.22, -0.20, 0.75, 0.050, 0);
+    blob(3, 0.24, 0.16, 0.65, 0.040, 1.7);
+    blob(6, -0.12, 0.30, 0.70, 0.035, 3.1);
+    blob(9, 0.18, -0.28, 0.55, 0.045, 4.6);
+  }
+  var SPOTS = [-0.06, -0.10, 0.48, 0.12, 0.10, 0.4, 0.46, 1.35, 0.75, -14, 0.10, 0.14, 0.40, 0.09, 0.13, 2.3, 0.36, 0.80, 1.30, 21,
+    0.02, 0.30, 0.32, 0.15, 0.08, 4.1, 0.30, 1.50, 0.70, 7, -0.16, -0.28, 0.28, 0.11, 0.12, 5.6, 0.24, 0.90, 1.20, -31];
+  var MISTS = [0.52, 0.56, 0.30, 0, 1, 0.80, 0.22, 0.28, 0.17, 1.7, 0.55, 0.90, 0.78, 0.24, 0.15, 3.1, 0.50, 0.72,
+    0.20, 0.78, 0.16, 4.4, 0.55, 0.85, 0.80, 0.74, 0.18, 2.3, 0.60, 0.78, 0.50, 0.13, 0.13, 5.2, 0.45, 0.66];
+  var HAZE_TOP = [0.20, 0.24, 0.26], HAZE_BOTTOM = [0.13, 0.17, 0.19];
+  function glass() {
+    var fg = f.fog, t = f.time, u = f.unit, aw = 2 * max(f.cx, W - f.cx), ah = 2 * max(f.cy, H - f.cy), ox = f.cx - aw / 2, oy = f.cy - ah / 2, i, r, ph;
+    vertical(HAZE_TOP, 0.10 + fg * 0.22, HAZE_BOTTOM, 0.10 + fg * 0.22);
+    if (fg <= 0.01) return;
+    for (i = 0; i < SPOTS.length; i += 10) {
+      var sx = SPOTS[i + 3], sy = SPOTS[i + 4];
+      ph = SPOTS[i + 5]; r = u * SPOTS[i + 2] * 1.10;
+      var dx = (sin(t * sx + ph) * 0.6 + sin(t * sx * 1.7 + ph * 2.1) * 0.4) * u * 0.06, dy = (cos(t * sy + ph) * 0.6 + cos(t * sy * 1.9 + ph * 1.3) * 0.4) * u * 0.06;
+      glow(soft, f.cx + SPOTS[i] * aw + dx, f.cy + SPOTS[i + 1] * ah + dy, r * SPOTS[i + 7], r * SPOTS[i + 8], SPOTS[i + 9] * PI / 180, 1, 1, 1, fg * SPOTS[i + 6] * 0.92, 0.75);
+    }
+    for (i = 0; i < MISTS.length; i += 6) {
+      ph = MISTS[i + 3];
+      mist(ox + MISTS[i] * aw + sin(t * 0.11 + ph) * u * 0.02, oy + MISTS[i + 1] * ah + cos(t * 0.09 + ph * 1.3) * u * 0.02,
+        u * MISTS[i + 2] * (0.75 + fg * 0.35) * 1.75, MISTS[i + 5], ph, 0.30 * fg * MISTS[i + 4] * (0.85 + 0.15 * sin(t * 0.21 + ph * 3.1)));
+    }
+    for (i = 0; i < 10; i++) {
+      var h = HAZE[i];
+      r = u * h[4];
+      glow(soft, ox + h[0] * aw + sin(t * 0.14 + h[1] * 6.3) * u * 0.015, oy + h[2] * ah + cos(t * 0.10 + h[3] * 6.3) * u * 0.015, r, r, 0, 1, 1, 1, fg * h[5] * (0.8 + 0.2 * sin(t * 0.3 + h[6] * 6.3)), 1);
+    }
+  }
+  function mist(x, y, r, squash, ph, alpha) {
+    soft.use(MESH, null); soft.p(0, SOLID, 0, 0);
+    var t = f.time, rings = 5, step = 4, mx = x - 0.13 * r, my = y - 0.09 * r * squash, last = 0;
+    function point(i, d, a) { var k = a * fade; soft.a(k, k, k, k); soft.v(mx + COS[i] * d, my + SIN[i] * d * squash, 0, 0); }
+    for (var i = 0; i <= CIRCLE; i += step) {
+      var th = 2 * PI * i / CIRCLE, w = 1 + sin(th * 3 + t * 0.50 + ph) * 0.16 + sin(th * 5 - t * 0.37 + ph * 2.1) * 0.10 + cos(th * 2 + t * 0.15 + ph) * 0.13, edge = r * w * 1.25 / 1.40;
+      if (i > 0) for (var k = 0; k < rings; k++) {
+        var f0 = k / rings, f1 = (k + 1) / rings, g0 = 1 - f0, g1 = 1 - f1, a0 = alpha * g0 * g0 * (3 - 2 * g0), a1 = alpha * g1 * g1 * (3 - 2 * g1), j = i - step;
+        point(j, last * f1, a1); point(i, edge * f1, a1); point(j, last * f0, a0);
+        if (k > 0) { point(j, last * f0, a0); point(i, edge * f1, a1); point(i, edge * f0, a0); }
       }
-      var a = 0.26 + 0.50 * open;
-      wave(x, y, w, h, an, ia, a, (i + 1) % 4 * 3, a * 0.55, 2.8);
+      last = edge;
     }
-    breeze(t, u);
-    // kvet
-    var d = u * 0.86, sway = sin(t * 0.5) * 2.5 * (1 + 0.6 * smooth(0.6, 1, sin(t * 0.13)));
-    petals(d, 8, 0, sway * 1.4, 0, 6);
-    petals(d * 0.66, 6, 22, -sway * 0.6, 9, 3);
-    var cr = d * 0.08 * (0.7 + 0.3 * open);
-    glow(sharp, x, y, cr + 26, cr + 26, P[0], P[1], P[2], 0.62, 1);
-    oval(x, y, cr + 1, cr + 1, 0.90, 0.58, 0.28, 1, 1);
-    glow(sharp, x, y, cr * 1.12, cr * 1.12, 0.99, 0.90, 0.55, 1, 0);
-    // oblúk priebehu fázy
-    if (f.lastRing > 0.01) arc(x, y, u * 0.39, 3, 1, 0.85 * f.lastRing * f.ring);
-    if (f.ring > 0.01 && f.progress > 0) arc(x, y, u * 0.39, 3, f.progress, 0.85 * f.ring);
+  }
+  function drop(x, y, r, alpha) { sprite(4, x, y, r * 1.45, r * 1.45, 0, alpha, 1); }
+  function drops() {
+    var fg = f.fog, i;
+    if (fg <= 0.05) return;
+    var on = smooth(0.05, 0.35, fg);
+    for (i = 0; i < DROPS.length; i++) {
+      var d = DROPS[i], grow = smooth(d[3] * 0.45, 1, fg);
+      drop(d[0] * W, d[1] * H, (2 + 13 * d[2] * d[2] * d[2]) * (0.45 + 0.65 * grow), on * (0.35 + 0.55 * grow));
+    }
+    if (fg <= 0.45) return;
+    var run = smooth(0.45, 1, fg);
+    for (i = 0; i < RUNS.length; i++) {
+      var o = RUNS[i], x = W * o[0], y = H * o[1], len = o[2] * run;
+      oval(x, y + len / 2, o[3] * 0.55, len / 2 + o[3], 1, 1, 1, 0.13 * run, o[3] * 0.5);
+      drop(x, y + len, o[3] * 2.1, run);
+    }
+  }
+  function glints() {
+    var clarity = 1 - f.fog;
+    if (clarity <= 0.15) return;
+    for (var i = 0; i < GLINTS.length; i++) {
+      var o = GLINTS[i], x = o[0] * W, y = H * (0.24 + 0.66 * o[1]), k = abs(sin(f.time * o[2] + x)), tw = (0.30 + 0.70 * k * k * k) * clarity, r = f.unit * o[3];
+      glow(sharp, x, y, r * 4.2, r * 4.2, 0, 1, 0.90, 0.66, 0.16 * tw, 1);
+      glow(sharp, x, y, r, r, 0, 1, 0.98, 0.90, 0.90 * tw, 1, 1, 0.93, 0.74, 0.55 * tw, 0.55);
+    }
+  }
+  function frost() {
+    var u = f.unit, ice = f.frost, t = f.time, from = u * (0.42 - ice * 0.18), to = u * 0.86, middle = (from + to) / 2, k = 0.4 + ice * 0.6, i;
+    band(soft, f.cx, f.cy, from, middle, 2, 0, 0.10 * k);
+    band(soft, f.cx, f.cy, middle, to, 2, 0.10 * k, 0.55 * k);
+    band(soft, f.cx, f.cy, to, to + 2600, 2, 0.55 * k, 0.55 * k);
+    for (i = 0; i < CRYSTALS.length; i++) {
+      var o = CRYSTALS[i], x = o[0] * W, y = o[1] * H, ex = (x - f.cx) / (W * 0.52), ey = (y - f.cy) / (H * 0.52), d = min(1, sqrt(ex * ex + ey * ey));
+      var grow = min(1, max(0, (ice - 0.15 * o[2]) / 0.85)) * Math.pow(d, 1.5), arm = u * o[3] * (0.35 + 0.65 * grow);
+      if (grow > 0.04) sprite(i % 4, x, y, arm, arm, o[4] * PI, o[5] * smooth(0.04, 0.5, grow), 0.90 + 0.18 * sin(t * 1.1 + x));
+    }
+    for (i = 0; i < FLAKES.length; i++) {
+      var q = FLAKES[i], depth = Math.pow(q[0], 1.6), phase = q[1] * 6.28, tilt = 0.62 + 0.38 * abs(sin(t * 0.5 + phase)), size = u * (0.006 + 0.017 * depth);
+      sprite(i % 4, q[2] * W + (sin(t * 0.42 + phase) * 0.6 + sin(t * 0.17 + phase * 2) * 0.4) * u * 0.05, wrap(t * (11 + 22 * depth) / (H * 1.14) + q[3]) * H * 1.14 - H * 0.07,
+        size * tilt, size, t * (0.12 + 0.10 * q[4]) + phase, 0.30 + 0.48 * depth, 0.92 + 0.16 * tilt);
+    }
+  }
+  function waves(dim) {
+    var u = f.unit, open = f.fill, grow = 0.7 + 0.6 * open, a = (0.26 + 0.50 * open) * dim;
+    for (var i = 0; i < 6; i++) {
+      var w = u * (0.30 + i * 0.13) * grow / 2, h = u * (0.26 + i * 0.11) * grow / 2, an = (f.time * (4 + i * 2.5) + i * 20) * PI / 180, ia = i % 4 * 3;
+      if (i % 2 === 0) {
+        var ga = (0.06 + 0.10 * open) * dim, r = min(120, h), ic = (i + 2) % 4 * 3;
+        glow(soft, f.cx, f.cy, r, r, 0, P[ia], P[ia + 1], P[ia + 2], ga, 0, P[ic], P[ic + 1], P[ic + 2], ga * 0.4, 0.5);
+      }
+      wave(f.cx, f.cy, w, h, an, ia, a, (i + 1) % 4 * 3, a * 0.55, 2.8);
+    }
+  }
+  var HALO_STEPS = [-54, -38, -24, -10, 0, 10, 24, 38, 54, 78];
+  function orb() {
+    var r = f.unit * 0.30 * (0.55 + f.fill * 0.45), x = f.cx, y = f.cy, inner = r - 8, bend = r * 1.0667 / 2;
+    function body(q) { var g = q / (r * 1.0667); return g < 0.5 ? 0.92 - 0.62 * (g * 2) : 0.30 - 0.26 * (g * 2 - 1); }
+    band(sharp, x, y, 0, bend, 2, body(0), body(bend));
+    band(sharp, x, y, bend, inner, 2, body(bend), body(inner));
+    band(sharp, x, y, inner, r + EDGE, 1, body(inner), body(r), 0, 8 + EDGE, 8);
+    var light = (0.5 * f.fill + 0.1) * 0.22, last = -78, lastA = 0;
+    for (var i = 0; i < HALO_STEPS.length; i++) {
+      var e = HALO_STEPS[i], a = abs(e) >= 78 ? 0 : light * exp(-(e / 34) * (e / 34));
+      if (r + last > 0) band(sharp, x, y, r + last, r + e, 2, lastA, a);
+      last = e; lastA = a;
+    }
+    arc(x, y, r, 1.2 + 1.3 * f.hold, 1, 0.5 + 0.4 * f.hold);
+  }
+  function motif(name, light, background) {
+    P = COLORS[name];
+    fade = background; backdrop();
+    fade = light; glass();
+    waves(0.18 + 0.82 * f.fill);
+    if (name === "winter") frost(); else glints();
+    drops();
+    orb();
+    if (f.lastRing > 0.01) arc(f.cx, f.cy, f.unit * 0.39, 3, 1, 0.85 * f.lastRing * f.ring);
+    if (f.ring > 0.01 && f.progress > 0) arc(f.cx, f.cy, f.unit * 0.39, 3, f.progress, 0.85 * f.ring);
+  }
+  function scene() {
+    var k = arrive * arrive * (3 - 2 * arrive), light = appear * appear * (3 - 2 * appear);
+    soft.begin(); sharp.begin();
+    if (leaving) motif(leaving, 1 - k, 1);
+    motif(theme, k * light, leaving ? k : light);
     shade();
   }
-
-  function breeze(t, u) {
-    for (var i = 0; i < 24; i++) {
-      var o = BREEZE[i], way = wrap(t * o.speed / (W * 1.12) + o.way), x = way * W * 1.12 - W * 0.06;
-      var y = (o.y * 1.30 - 0.30 + way * (o.whole ? 0.30 : 0.22)) * H + sin(t * 0.55 + o.phase) * u * 0.05 + sin(t * 0.23 + o.phase * 2) * u * 0.04;
-      if (o.whole) {
-        var r = u * (0.021 + 0.019 * o.depth), lean = 0.86 + 0.14 * cos(t * 0.6 + o.phase);
-        sprite((i / 3 | 0) % 5, x, y, r * lean, r, t * o.spin + o.phase, 0.94, 0.72 + 0.24 * o.depth + 0.06 * lean);
-      } else {
-        var roll = t * o.roll + o.phase, face = max(0.14, abs(cos(roll))), q = u * (0.011 + 0.012 * o.depth), kind = i % 4 === 1 ? 1 : i % 4 === 3 ? 2 : 0;
-        sprite(5 + kind, x, y, q * face, q * (0.82 + 0.18 * cos(roll * 0.7)), t * o.spin * 2.2 + o.phase + sin(roll) * 0.4,
-          0.90, (0.66 + 0.36 * abs(cos(roll - 0.4))) * (0.76 + 0.24 * o.depth));
-      }
-    }
-  }
-
-  /** Stmavenie pod textom: na úvode hore a dole, pri cvičení vpravo. */
   var SHADE = [0, 0.38, 0.42, 0.46, 0.50, 0.54, 0.58, 0.62, 1];
   function shade() {
     fade = 1;
@@ -404,12 +449,8 @@ var Obraz = (function () {
       corner(x0, y0); corner(x1, y0); corner(x0, y1); corner(x1, y0); corner(x1, y1); corner(x0, y1);
     }
   }
-
-  // MARK: Fázy pod sebou ako text piesne (TvPhaseColumn, StagePlan). Kreslí ich čip, aby pohyb nič nezdržalo.
-
   var COLUMN_LEFT = 950.4, COLUMN_WIDTH = 915.6, COLUMN_Y = 464.4, MAX_PHASE = 167.4, FONT = "";
   var labels = {}, font = MAX_PHASE, rows = {};
-
   function makeLabels(names, family) {
     FONT = family;
     for (var old in labels) ["sharp", "near", "far"].forEach(function (k) { gl.deleteTexture(labels[old][k]); });
@@ -419,6 +460,7 @@ var Obraz = (function () {
     names.forEach(function (n) { widest = max(widest, measure.measureText(n).width); });
     font = min(MAX_PHASE, COLUMN_WIDTH / widest * 100 * 0.98);
     names.forEach(function (n) {
+      if (labels[n]) return;
       var margin = Math.ceil(font * 0.18), set = {};
       [["sharp", 0], ["near", 0.022], ["far", 0.04]].forEach(function (x) {
         var el = document.createElement("canvas"), g = el.getContext("2d");
@@ -435,14 +477,11 @@ var Obraz = (function () {
   }
   function opacity(o) { return o === 0 ? 1 : o === 1 ? 0.46 : o === 2 ? 0.26 : o === -1 ? 0.18 : 0; }
   function rowY(o) { return o === 0 ? 0 : o < 0 ? 0.98 * o : 1.42 + 0.80 * (o - 1); }
-
-  /** Pružina bez odrazu. */
   function spring1(row, key, target, w, dt) {
     var e = row[key] - target, v = row["v" + key], c = v + w * e, k = exp(-w * dt);
     row[key] = target + (e + c * dt) * k;
     row["v" + key] = (v - w * c * dt) * k;
   }
-  /** column = {names, index, paused, alpha} */
   function drawColumn(column, dt) {
     if (!column) { rows = {}; return; }
     var first = max(0, column.index - 2), last = min(column.names.length - 1, column.index + 3), w = column.paused ? 17.9 : 8.98, id;
@@ -463,9 +502,6 @@ var Obraz = (function () {
       }
     }
   }
-
-  // MARK: Úvod so Šikutovou vlnou (TvIntroScene)
-
   function bezier(k, x1, y1, x2, y2) {
     var x = clamp(k, 0, 1);
     if (x === 0 || x === 1) return x;
@@ -487,7 +523,6 @@ var Obraz = (function () {
   var CURVE = [24, 25, 29, 29, 25, 29, 36, 36, 27, 18, 14, 13, 14, 18, 26, 35, 42, 45, 42, 33, 21, 11, 7, 6, 7, 10, 16, 26, 37, 47, 51, 52, 49, 39, 25, 11, 2, -2, -2, -2,
     0, 6, 14, 25, 37, 47, 54, 56, 57, 54, 48, 37, 24, 10, -2, -4, 6, 23, 39, 45, 37, 18, -4, -24, -35, -33, -18, 4, 30, 53, 72, 82, 81, 73, 58, 38, 22];
   function curve(x) { var at = clamp((x + 960) / 1137 * (CURVE.length - 1), 0, CURVE.length - 1), i = min(floor(at), CURVE.length - 2); return mix(CURVE[i], CURVE[i + 1], at - i); }
-
   function plain(t, x, y, half, alpha) {
     if (alpha <= 0) return;
     introBatch.use(SPRITE, t); introBatch.a(alpha, alpha, alpha, alpha);
@@ -542,9 +577,6 @@ var Obraz = (function () {
     var spark = keys(flown, [0, 0.08, 0.62, 0.92], [0, 1, 1, 0], false) * fading;
     if (spark > 0) rings(cx + head * breath, cy + curve(head) * breath, 115, SPARK, spark);
   }
-
-  // MARK: Snímka
-
   function uniforms(pixels, grain) {
     var scale = pixels / W;
     for (var i = 0; i < programs.length; i++) {
@@ -556,17 +588,13 @@ var Obraz = (function () {
       if (p.grain) gl.uniform1f(p.grain, grain / 255);
     }
   }
-
-  /**
-   * s = {dt, session, live, column, introTime, introOut}; introTime < 0 = úvod už nie je.
-   */
   function draw(s) {
     var showsIntro = s.introTime >= 0 && s.introOut < 1, covered = showsIntro && s.introOut <= 0;
-    step(s.dt, s.session, s.live, !covered);
+    step(s.dt, s.session, s.live, !covered, s.tint);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, noise);
     gl.disable(gl.BLEND);
     if (!covered) {
-      spring();
+      scene();
       drawColumn(s.column, s.dt);
       gl.bindFramebuffer(gl.FRAMEBUFFER, canvas.frame);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -597,7 +625,6 @@ var Obraz = (function () {
     }
     if (showsIntro) { intro(s.introTime, s.introOut); introBatch.draw(); }
   }
-
   function load(name) {
     return new Promise(function (done, fail) {
       var i = new Image();
@@ -606,7 +633,6 @@ var Obraz = (function () {
       i.src = DATA[name];
     });
   }
-
   function start(element, names, family) {
     var options = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: "high-performance" };
     gl = element.getContext("webgl2", options);
@@ -617,7 +643,7 @@ var Obraz = (function () {
     spread = program(SPREAD);
     noise = grainTexture();
     canvas = softCanvas(480, 270);
-    soft = new Batch(600); sharp = new Batch(9000); introBatch = new Batch(3000);
+    soft = new Batch(16000); sharp = new Batch(24000); introBatch = new Batch(3000);
     for (var i = 0; i < 5; i++) gl.enableVertexAttribArray(i);
     var d = new Float32Array(6 * STRIDE);
     CORNERS.forEach(function (k, n) { d[n * STRIDE] = (k & 1) * W; d[n * STRIDE + 1] = (k >> 1) * H; d[n * STRIDE + 2] = k & 1; d[n * STRIDE + 3] = 1 - (k >> 1); });
@@ -629,17 +655,14 @@ var Obraz = (function () {
     return Promise.all(["back", "ball", "wave", "line", "sprites"].map(load)).then(function (all) {
       tex.back = picture(all[0]); tex.ball = picture(all[1]); tex.wave = picture(all[2]); tex.line = picture(all[3]);
       tex.sprites = picture(all[4], true);
-      tex.petal = petalTexture();
       makeLabels(names, family);
     });
   }
-
   function info() {
     var e = gl.getExtension("WEBGL_debug_renderer_info");
     return { webgl: webgl2 ? 2 : 1, chip: String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER)), fine: canvas.fine,
       size: gl.drawingBufferWidth + "x" + gl.drawingBufferHeight, error: gl.getError() };
   }
-
-  return { start: start, draw: draw, labels: makeLabels, info: info, part: part, softly: softly, bezier: bezier, resetClock: resetClock, INTRO_LENGTH: INTRO_LENGTH,
+  return { start: start, draw: draw, labels: makeLabels, theme: setTheme, info: info, part: part, softly: softly, bezier: bezier, resetClock: resetClock, INTRO_LENGTH: INTRO_LENGTH,
     hintY: function () { return COLUMN_Y + font * 0.74; }, frame: f, vertices: function () { return (soft.at + sharp.at) / STRIDE; } };
 })();

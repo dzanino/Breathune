@@ -4,12 +4,14 @@
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://breathune.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Lite Breathune TV</title>
-<meta name="description" content="Relaxácia 4-7-8 priamo v prehliadači televízora. Bez inštalácie a bez účtu. Relaxation 4-7-8 in your TV browser.">
+<meta name="description" content="Šikutova metóda a Relaxácia 4-7-8 priamo v prehliadači televízora. Bez inštalácie a bez účtu. Calm breathing in your TV browser.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://breathune.eu/tv/">
 <meta name="theme-color" content="#030d15">
+<meta name="author" content="Ján Šikuta">
+<meta name="copyright" content="© 2026-2027 Ján Šikuta">
 <link rel="icon" href="/tv/icon.png">
-<link rel="stylesheet" href="/tv/styl.css?v=b486fb4a">
+<link rel="stylesheet" href="/tv/styl.css?v=5b110f47">
 </head>
 <body>
 <div id="stage">
@@ -19,14 +21,19 @@
     <p class="name">Lite Breathune</p>
     <h1 id="title"></h1>
     <div class="cards">
-      <button class="card" id="open">
-        <span class="head"><svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true"><path d="M16.2,14.6A6.6,6.6 0 0,1 9.4,5.2 7.4,7.4 0 1,0 18.6,15.1a6.6,6.6 0 0,1 -2.4,-0.5z"/><path d="M17.4,2.6l0.7,1.7 1.7,0.7 -1.7,0.7 -0.7,1.7 -0.7,-1.7 -1.7,-0.7 1.7,-0.7z"/><path d="M21,7.4l0.45,1.15 1.15,0.45 -1.15,0.45 -0.45,1.15 -0.45,-1.15 -1.15,-0.45 1.15,-0.45z"/></svg><b data-t="name"></b></span>
-        <span class="sub" data-t="sub"></span>
+      <button class="card" id="sikuta">
+        <span class="head"><svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true"><path class="line" d="M12,2.8v8.2" stroke-width="2"/><path class="line" d="M12,11c0,1.6 -1.2,2.4 -2.6,2.8M12,11c0,1.6 1.2,2.4 2.6,2.8" stroke-width="1.7"/><path d="M9.6,8.9c-1.1,0 -2.3,0.9 -3.3,2.7c-1.5,2.6 -2.5,5.4 -2.6,7.6c-0.1,1.6 0.8,2.3 2.6,2.3c1.9,0 3.5,-0.9 4.3,-2.2c0.6,-0.9 0.9,-2 0.9,-3.6V11.4C11.5,9.7 10.8,8.9 9.6,8.9z"/><path d="M14.4,8.9c1.1,0 2.3,0.9 3.3,2.7c1.5,2.6 2.5,5.4 2.6,7.6c0.1,1.6 -0.8,2.3 -2.6,2.3c-1.9,0 -3.5,-0.9 -4.3,-2.2c-0.6,-0.9 -0.9,-2 -0.9,-3.6V11.4C12.5,9.7 13.2,8.9 14.4,8.9z"/></svg><b data-t="sikuta"></b></span>
+        <span class="sub" data-t="sikutaSub"></span>
+      </button>
+      <button class="card" id="relax">
+        <span class="head"><svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true"><path d="M16.2,14.6A6.6,6.6 0 0,1 9.4,5.2 7.4,7.4 0 1,0 18.6,15.1a6.6,6.6 0 0,1 -2.4,-0.5z"/><path d="M17.4,2.6l0.7,1.7 1.7,0.7 -1.7,0.7 -0.7,1.7 -0.7,-1.7 -1.7,-0.7 1.7,-0.7z"/><path d="M21,7.4l0.45,1.15 1.15,0.45 -1.15,0.45 -0.45,1.15 -0.45,-1.15 -1.15,-0.45 1.15,-0.45z"/></svg><b data-t="relax"></b></span>
+        <span class="sub" data-t="relaxSub"></span>
       </button>
     </div>
     <div class="row">
-      <button id="language"></button>
-      <p class="note"><span data-t="more"></span><b>breathune.eu</b></p>
+      <button id="theme" class="setting"><small data-t="theme"></small><span></span></button>
+      <button id="language" class="setting"><small data-t="language"></small><span></span></button>
+      <p class="note"><span data-t="more"></span><span class="own"><b>breathune.eu</b><i>© Ján Šikuta</i></span></p>
     </div>
   </section>
 
@@ -42,9 +49,9 @@
   <section id="names"><p id="app-name">Lite Breathune</p><p id="motto" data-t="free"></p></section>
   <section id="gate" class="screen"><img src="/tv/icon.png" alt="" width="200" height="200"><p>Lite Breathune</p><button id="enter"></button></section>
 </div>
-<script src="/tv/data.js?v=0e3d3f9e"></script>
-<script src="/tv/texty.js?v=72d52399"></script>
-<script src="/tv/obraz.js?v=9bff28c3"></script>
-<script src="/tv/appka.js?v=dd25935a"></script>
+<script src="/tv/data.js?v=cb164687"></script>
+<script src="/tv/texty.js?v=5510a3e9"></script>
+<script src="/tv/obraz.js?v=5a558f4f"></script>
+<script src="/tv/appka.js?v=15e8c04a"></script>
 </body>
 </html>
