@@ -484,3 +484,17 @@ details[id]{scroll-margin-top:84px}
 .kruhy i:last-child{right:0}
 @media (max-width:640px){.share{grid-template-columns:1fr;gap:16px;padding:24px 22px}.kruhy{width:148px}}
 @media (prefers-reduced-motion:reduce){.kruhy i{animation:none;transform:scale(.78)}}
+
+/* Banner na breathune.eu/tv v časti o televízore */
+.tvskus{display:grid;grid-template-columns:250px minmax(0,1fr) auto;gap:36px;align-items:center;margin-top:44px;padding:22px 36px 22px 22px;border:1px solid var(--accent);border-radius:var(--radius);background:linear-gradient(100deg,#16251F 0%,#0B1730 62%);color:var(--ink);text-decoration:none;scroll-margin-top:84px}
+.tvskus img{display:block;width:100%;height:auto;border-radius:12px}
+.tvskus .kicker{color:var(--accent)}
+.tvskus h3{font-size:clamp(25px,2.7vw,34px);line-height:1.15;letter-spacing:-.01em;margin:8px 0 10px;text-wrap:balance}
+.tvskus p{font-size:17px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.tvskus .drobne{margin-top:8px;font-size:15px}
+.tvskus .kam{text-align:center}
+.tvskus .kam b{display:block;font-size:clamp(24px,2.4vw,30px);letter-spacing:-.01em;white-space:nowrap}
+.tvskus .btn{margin-top:16px}
+.tvskus:hover .btn{filter:brightness(1.05)}
+@media (max-width:980px){.tvskus{grid-template-columns:150px minmax(0,1fr);gap:20px 24px;padding:20px}.tvskus .kam{grid-column:1/-1}}
+@media (max-width:560px){.tvskus{grid-template-columns:1fr;padding:18px 18px 24px;text-align:center}.tvskus img{width:190px;margin:0 auto}}

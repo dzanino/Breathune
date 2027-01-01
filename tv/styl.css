@@ -1,0 +1,56 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { position: fixed; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent; background: #030d15; color: #fff; }
+body, button { font-family: "SamsungOneUI", "SamsungOne", "Samsung Sans", "Helvetica Neue", Roboto, Arial, sans-serif; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+#obraz { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.screen { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; visibility: hidden; transition: opacity 0.45s linear, visibility 0s linear 0.45s; }
+.screen.on { opacity: 1; visibility: visible; transition: opacity 0.45s linear; }
+
+#home { padding: 64px 96px; display: flex; flex-direction: column; }
+#home .name { font-size: 34px; font-weight: 600; opacity: 0.85; line-height: 1.22; }
+#home h1 { font-size: 76px; font-weight: 700; line-height: 1.22; margin-top: 2px; }
+.cards { margin-top: auto; display: flex; gap: 40px; }
+button { appearance: none; border: 1.5px solid rgba(255, 255, 255, 0.22); background: rgba(0, 0, 0, 0.34); color: #fff; border-radius: 28px;
+  padding: 20px 32px; font-size: 32px; font-weight: 600; line-height: 1.22; text-align: left; outline: none; cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease; }
+button.focus { background: rgba(255, 255, 255, 0.96); color: #08243a; border-color: transparent; transform: scale(1.04); }
+button svg { fill: currentColor; flex: none; }
+.card { width: 1000px; border-radius: 36px; padding: 34px 40px 38px; display: flex; flex-direction: column; justify-content: flex-start; }
+.card .head { display: flex; align-items: center; gap: 20px; font-size: 46px; min-height: 56px; }
+.card .sub { font-size: 29px; font-weight: 500; opacity: 0.82; margin-top: 12px; }
+.row { margin-top: 44px; display: flex; gap: 40px; align-items: center; }
+.row button { min-width: 250px; font-size: 29px; text-align: center; }
+.note b { font-weight: 700; margin-left: 14px; white-space: nowrap; }
+.note { font-size: 27px; font-weight: 500; opacity: 0.8; line-height: 1.3; max-width: 1150px; }
+
+.column { position: absolute; left: 950px; width: 916px; }
+#count { position: absolute; left: 486px; top: 540px; transform: translate(-50%, -50%); font-size: 199px; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 21px rgba(0, 0, 0, 0.4); }
+#status { top: 71px; font-size: 43px; font-weight: 600; opacity: 0.85; line-height: 1.22; }
+#hints, #footer { height: 110px; }
+#hints p, #footer p { position: absolute; left: 0; width: 100%; font-weight: 500; opacity: 0; transition: opacity 0.2s linear; }
+#hints p { font-size: 43px; top: 0; transform: translateY(-50%); line-height: 1.22; white-space: nowrap; }
+#hints p.on { opacity: 0.88; transition: opacity 0.4s linear 0.2s; }
+#footer { top: 916px; }
+#footer p { font-size: 43px; bottom: 0; line-height: 1.22; }
+#footer p.on { opacity: 0.92; transition: opacity 0.4s linear 0.2s; }
+#message { top: 410px; transform: translateY(-50%); }
+#message h2 { white-space: nowrap; font-size: 96px; font-weight: 700; line-height: 1.22; }
+#message .info { font-size: 50px; font-weight: 500; opacity: 0.88; margin-top: 30px; line-height: 1.22; }
+#message .safety { font-size: 37px; opacity: 0.85; margin-top: 43px; line-height: 1.22; }
+#controls { top: 815px; transform: translateY(-50%); }
+#controls .buttons { display: flex; gap: 24px; }
+#controls button { display: flex; align-items: center; gap: 14px; }
+#controls .tip { font-size: 29px; font-weight: 500; opacity: 0.8; margin-top: 24px; line-height: 1.22; }
+.hidden { visibility: hidden !important; }
+.gone { display: none !important; }
+
+#names { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; text-align: center; pointer-events: none; }
+#names p { position: absolute; left: 0; width: 100%; opacity: 0; will-change: transform, opacity; }
+#app-name { top: 844px; font-size: 64px; font-weight: 600; line-height: 1.22; }
+#motto { top: 933px; font-size: 31px; font-weight: 500; line-height: 1.22; }
+#gate { background: #030d15; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+#gate img { border-radius: 46px; }
+#gate p { font-size: 64px; font-weight: 600; margin: 34px 0 54px; }
+#gate button { display: flex; align-items: center; gap: 16px; font-size: 42px; padding: 24px 54px; }
+#meter { position: absolute; right: 54px; top: 54px; font: 500 21px/1.4 monospace; max-width: 660px; text-align: right; background: rgba(0, 0, 0, 0.5); border-radius: 14px; padding: 10px 18px; display: none; }
+#meter.on { display: block; }
