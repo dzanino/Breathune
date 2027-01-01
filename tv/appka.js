@@ -183,6 +183,7 @@ if (!/(^|\.)breathune\.eu$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) 
     words($("footer"), tidy(!moving || !phase().hold ? T.free : phase().type === "holdIn" ? T.release : T.releaseOut));
     if (now === stage) return;
     stage = now;
+    set($("phone"), now === 3);
     set($("controls"), now === 1, "hidden");
     set($("controls").querySelector(".tip"), now !== 0, "gone");
     if (!moving) {

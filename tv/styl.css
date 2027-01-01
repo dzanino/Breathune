@@ -33,6 +33,11 @@ button svg { fill: currentColor; flex: none; }
 
 .column { position: absolute; left: 950px; width: 916px; }
 #count { position: absolute; left: 486px; top: 540px; transform: translate(-50%, -50%); font-size: 199px; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 21px rgba(0, 0, 0, 0.4); }
+#phone { position: absolute; left: 86px; top: 140px; width: 800px; text-align: center; color: #fff; text-decoration: none; opacity: 0; visibility: hidden; }
+#phone.on { opacity: 1; visibility: visible; transition: opacity 1.6s linear 2.5s, visibility 0s linear 2.5s; }
+#phone svg { display: block; width: 480px; height: 480px; margin: 0 auto; border-radius: 36px; background: #e6efec; fill: #062a30; }
+#phone b { display: block; font-size: 50px; font-weight: 700; line-height: 1.22; margin-top: 34px; }
+#phone span { display: block; font-size: 33px; font-weight: 500; line-height: 1.3; margin-top: 12px; opacity: 0.9; white-space: pre-line; }
 #status { top: 71px; font-size: 43px; font-weight: 600; opacity: 0.85; line-height: 1.22; }
 #hints, #footer { height: 110px; }
 #hints p, #footer p { position: absolute; left: 0; width: 100%; font-weight: 500; opacity: 0; transition: opacity 0.2s linear; }
